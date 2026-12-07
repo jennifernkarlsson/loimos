@@ -29,7 +29,7 @@ function Home() {
             <p>Loimos är en ny plats för vedeldad bastu, kallbad och kvällar under bar himmel. Hit kommer du med vänner, familj eller nya bekanta för att värma upp, svalka av och stanna kvar vid elden.</p>
             <p>Här väntar värmen och någon att dela den med.</p>
           </div>
-          <img className="split__img" src="/images/intro.jpg" alt="Bara fötter som kliver över mossiga stenar i skogen" />
+          <img className="split__img" src="/images/intro.jpg" alt="Bara fötter som kliver över en mossig sten bland ormbunkar i skogen" />
         </section>
 
         <section className="section section--cream three-cards" id="bastu" aria-label="Det här kan du boka">

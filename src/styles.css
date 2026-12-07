@@ -407,7 +407,7 @@ button { font: inherit; color: inherit; }
 /* Startsidan enligt Figma (Refined) */
 .hero { min-height: 532px; }
 .split--intro { min-height: 400px; grid-template-columns: 1fr 600px; grid-template-rows: minmax(400px, auto); }
-.split--intro .split__img { height: 400px; min-height: 100%; }
+.split--intro .split__img { height: 400px; min-height: 100%; object-position: center 48%; }
 .split--intro .split__text { max-width: none; }
 .three-cards .card img { aspect-ratio: 379 / 240; }
 .three-cards .card__body { gap: 16px; padding: 24px 32px 32px; }
