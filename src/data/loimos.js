@@ -103,7 +103,7 @@ export const places = [
   { name: 'Paviljongen', x: 45.83, y: 34.1, text: 'Dansbana under tak för fest och musik.', to: '/hela-loimos' },
   { name: 'Logen', x: 67.58, y: 25.0, text: 'Långbord och scen för middagar, bröllop och möten.', to: '/hela-loimos' },
   { name: 'Grillplatsen', x: 46.83, y: 69.9, text: 'Eld under bar himmel efter bastun.', to: '/camping' },
-  { name: 'Bastun', x: 58.83, y: 44.9, text: 'Vedeldad bastu, gemensam eller privat.', to: '/boka', search: { typ: 'bastu' } },
+  { name: 'Bastun', x: 58.83, y: 44.9, text: 'Vedeldad bastu, gemensam eller privat.', to: '/bastutradgard' },
   { name: 'Tjärnen', x: 67.75, y: 73.0, text: 'Dopp från bryggan i den stilla tjärnen.', to: '/boka', search: { typ: 'bastu' } },
   { name: 'Kallbadet', x: 79.83, y: 58.0, text: 'Tre kallbadstunnor och utedusch.', to: '/boka', search: { typ: 'bastu' } },
   { name: 'Utekök', x: 80.08, y: 36.1, text: 'Grill, vedugn och långbord utomhus.', to: '/hela-loimos' },
