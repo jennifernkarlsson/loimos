@@ -82,7 +82,7 @@ function MapSection() {
         <img src="/images/karta.jpg" alt="Tecknad karta över Loimos med stranden, logen, bastun, tjärnen och grillplatsen" />
         <ul className="map__pins">
           {places.map((p, i) => (
-            <li key={p.name} className={'pin' + (open === i ? ' is-open' : '') + (p.x > 70 ? ' pin--right' : '')}
+            <li key={p.name} className={'pin' + (open === i ? ' is-open' : '') + (p.x > 70 ? ' pin--right' : '') + (p.y > 50 ? ' pin--up' : '')}
               style={{ left: p.x + '%', top: p.y + '%' }}
               onMouseEnter={() => show(i)} onMouseLeave={hide}>
               <button type="button" aria-expanded={open === i} aria-controls={'pin-' + i}
@@ -91,9 +91,12 @@ function MapSection() {
                 <span className="sr-only">{p.name}</span>
               </button>
               <div className="pin__card" id={'pin-' + i} onFocus={() => show(i)}>
-                <h3>{p.name}</h3>
-                <p>{p.text}</p>
-                <Link to={p.to} search={p.search} onBlur={hide}>Läs mer om {p.name.toLowerCase()} →</Link>
+                <img src={'/images/' + p.img} alt="" />
+                <div className="pin__text">
+                  <h3>{p.name}</h3>
+                  <p>{p.text}</p>
+                </div>
+                {p.cta && <Link to={p.to} search={p.search} onBlur={hide}>{p.cta} <span aria-hidden="true">→</span></Link>}
               </div>
             </li>
           ))}

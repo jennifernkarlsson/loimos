@@ -495,3 +495,16 @@ button { font: inherit; color: inherit; }
 .garden-book { scroll-margin-top: 24px; }
 .garden-book__blur { background-image: url('/images/bastu-inne.jpg'); }
 @media (max-width: 760px) { .page-hero__back { margin-left: 0; } }
+
+/* Kartpopup enligt Figma-komponenten "Kartpopup" */
+.pin__card { width: 240px; padding: 16px; gap: 16px; }
+.pin.is-open .pin__card { display: grid; gap: 16px; }
+.pin__card img { width: 100%; aspect-ratio: 208 / 139; object-fit: cover; display: block; }
+.pin__text { display: grid; gap: 4px; }
+.pin__card h3 { font: 600 24px/28px var(--serif); color: var(--ink); }
+.pin__card p { margin: 0; font-size: 14px; line-height: 20px; color: var(--ink); }
+/* Orange från Figma (#CD7F35) är för ljus mot krämvitt (2,8:1). Mörkare ton ger 5,1:1. */
+.pin__card a { min-height: 44px; margin: -14px 0 -14px; font: 500 12px/16px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #9A5518; text-decoration: none; }
+.pin__card a:hover { text-decoration: underline; }
+.pin--up .pin__card { top: auto; bottom: 100%; margin: 0 0 4px; }
+.pin--up .pin__card::before { top: auto; bottom: -16px; }

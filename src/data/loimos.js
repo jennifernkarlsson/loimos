@@ -96,17 +96,19 @@ export const events = [
   { id: 'e4', date: '2027-03-07', day: '7', weekday: 'SÖN', month: 'Mars 2027', title: 'Skotervåffel-café', time: '11:00', place: 'Gårdshuset', text: 'Våfflor och kaffe för dig som kommer över isen.', price: 'Fri entré', image: '/images/hela-loimos.jpg' },
 ]
 
+// Kartans punkter. Texterna bygger på briefen. Bilderna är tillfälliga stämningsbilder
+// tills det finns riktiga foton av varje plats. cta saknas = ingen länk i rutan.
 export const places = [
-  { name: 'Stranden', x: 16.75, y: 19.0, text: 'Sandstrand och havsdopp några steg från gården.', to: '/event' },
-  { name: 'Gårdshuset', x: 32.75, y: 35.0, text: 'Samlingsplatsen med café och fika.', to: '/event' },
-  { name: 'Yogastudion', x: 44.75, y: 24.8, text: 'Yoga, meditation och rörelse i lugn takt.', to: '/upplevelser' },
-  { name: 'Paviljongen', x: 45.83, y: 34.1, text: 'Dansbana under tak för fest och musik.', to: '/hela-loimos' },
-  { name: 'Logen', x: 67.58, y: 25.0, text: 'Långbord och scen för middagar, bröllop och möten.', to: '/hela-loimos' },
-  { name: 'Grillplatsen', x: 46.83, y: 69.9, text: 'Eld under bar himmel efter bastun.', to: '/camping' },
-  { name: 'Bastun', x: 58.83, y: 44.9, text: 'Vedeldad bastu, gemensam eller privat.', to: '/bastutradgard' },
-  { name: 'Tjärnen', x: 67.75, y: 73.0, text: 'Dopp från bryggan i den stilla tjärnen.', to: '/boka', search: { typ: 'bastu' } },
-  { name: 'Kallbadet', x: 79.83, y: 58.0, text: 'Tre kallbadstunnor och utedusch.', to: '/boka', search: { typ: 'bastu' } },
-  { name: 'Utekök', x: 80.08, y: 36.1, text: 'Grill, vedugn och långbord utomhus.', to: '/hela-loimos' },
+  { name: 'Stranden', x: 16.75, y: 19.0, img: 'plats-stranden.jpg', text: 'Här möter skogen havet. Ta ett dopp eller sitt en stund och lyssna på vågorna.', cta: 'Se event på sanden', to: '/event' },
+  { name: 'Gårdshuset', x: 32.75, y: 35.0, img: 'event-2.jpg', text: 'Boende på gården: en lägenhet med tre rum och kök.', cta: 'Fråga om boende', to: '/hela-loimos' },
+  { name: 'Yogastudion', x: 44.75, y: 24.8, img: 'paket-reset.jpg', text: 'Yoga, meditation och rörelse i lugn takt. Ingår i flera av våra paket.', cta: 'Se paketen', to: '/upplevelser' },
+  { name: 'Paviljongen', x: 45.83, y: 34.1, img: 'event-3.jpg', text: 'Dansbana under tak för fest, musik och disco.', cta: 'Boka hela Loimos', to: '/hela-loimos' },
+  { name: 'Logen', x: 67.58, y: 25.0, img: 'hela-loimos.jpg', text: 'Dansloge med långbord och scen för middagar, möten och bröllop.', cta: 'Boka hela Loimos', to: '/hela-loimos' },
+  { name: 'Grillplatsen', x: 46.83, y: 69.9, img: 'kort-upplevelser.jpg', text: 'Mat över öppen eld under bar himmel, nära tältplatserna.', cta: 'Boka camping', to: '/camping' },
+  { name: 'Basturna', x: 58.83, y: 44.9, img: 'bastu-stuga.jpg', text: 'Två vedeldade bastur inspirerade av Norrland och Japan.', cta: 'Läs mer om bastun', to: '/bastutradgard' },
+  { name: 'Tjärnen', x: 67.75, y: 73.0, img: 'event-1.jpg', text: 'Ett svalt dopp från bryggan mellan bastupassen.', cta: 'Boka bastu', to: '/bastutradgard' },
+  { name: 'Kallbadet', x: 79.83, y: 58.0, img: 'kort-hela-loimos.jpg', text: 'Kallbadstunnor och utedusch, några steg från basturna.', cta: 'Boka bastu', to: '/bastutradgard' },
+  { name: 'Utekök', x: 80.08, y: 36.1, img: 'camping.jpg', text: 'Grill och vedugn under bar himmel. Här bakar vi pizza.', cta: 'Boka hela Loimos', to: '/hela-loimos' },
 ]
 
 // Exempelbokningar som admin visar.
