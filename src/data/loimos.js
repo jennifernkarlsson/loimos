@@ -1,0 +1,156 @@
+// All exempeldata för Loimos samlad på ett ställe.
+
+export const sauna = {
+  shared: { id: 'gemensam', label: 'Gemensam plats', price: 195, unit: 'per person', text: 'Dela den vedeldade bastun med andra gäster.' },
+  private: { id: 'hela', label: 'Hela bastun', price: 1400, unit: 'för upp till 8 personer', text: 'Privat för ditt sällskap, upp till 8 personer.' },
+  maxPeople: 8,
+  times: ['15:00', '17:00', '19:00', '21:00'],
+  passLength: '2 timmar',
+}
+
+export const camping = { price: 150, unit: 'per person och dygn', maxPeople: 6 }
+
+export const packages = [
+  {
+    id: 'reset',
+    name: 'Reset',
+    label: '1 dygn · övernattning',
+    audience: 'För dig själv',
+    lead: 'Ett dygn för att landa i kroppen, med natur, rörelse och bastu.',
+    text: 'Du vistas en dag i naturen, balanserar nervsystemet med focusing somatics och svettas ut all stress i den vedeldade bastun.',
+    includes: ['Övernattning på Prästgården', 'Gruppklass i focusing somatics', 'Vedeldad bastu och kallbad', 'Välkomstbubbel', 'Picknickväska till lunchvandringen', 'Vegetarisk middag', 'Cykel och karta över vandringslederna'],
+    price: 2400, unit: 'per person', perPerson: true, bookable: true,
+    image: '/images/paket-reset.jpg',
+    dates: [
+      { id: '2026-06-13', label: 'Lör 13 – sön 14 juni', left: 4 },
+      { id: '2026-06-27', label: 'Lör 27 – sön 28 juni', left: 8 },
+      { id: '2026-07-11', label: 'Lör 11 – sön 12 juli', left: 0 },
+    ],
+  },
+  {
+    id: 'romantisk-getaway',
+    name: 'Romantisk getaway',
+    label: '1 natt · för två',
+    audience: 'För två',
+    lead: 'Lämna mobilerna på färjan och kom fram till en varm bastu.',
+    text: 'Äventyret börjar redan i Norrfjärden. Ni lämnar mobilerna och får en digitalkamera, en klocka, ett spel och en bok att skriva ner era minnen i. På Holmön väntar en uppvärmd bastu, kallbad och ett mysigt boende.',
+    includes: ['Enskild bastu och kallbad', 'Morgonrockar och tofflor', 'Övernattning', 'Picknickkorg till dagsvandringen', 'Cyklar', 'En flaska bubbel', 'Middag på Novas Hamnkrog'],
+    price: 4250, unit: 'för två', perPerson: false, fixedPeople: 2, bookable: true,
+    image: '/images/paket-romantik.jpg',
+    dates: [
+      { id: '2026-06-19', label: 'Fre 19 – lör 20 juni', left: 2 },
+      { id: '2026-07-03', label: 'Fre 3 – lör 4 juli', left: 3 },
+      { id: '2026-08-14', label: 'Fre 14 – lör 15 augusti', left: 3 },
+    ],
+  },
+  {
+    id: 'kalaset-mitt-pa-dan',
+    name: 'Kalaset mitt på dan',
+    label: 'Dagsutflykt · för gänget eller jobbet',
+    audience: 'För gruppen',
+    lead: 'Starta festen till lunch och var hemma innan kvällen.',
+    text: 'Ni kommer ut med morgonfärjan, får en guidad tur på ön och sedan väntar varm bastu, vedugnspizza och lunchdisco. Färjan hem går 16:45.',
+    includes: ['Kaffe och smörgås vid ankomst', 'Guidad tur om öns natur och historia', 'Bastubad', 'Vedugnspizza', 'DJ, disco och karaoke'],
+    price: 420, unit: 'per person', perPerson: true, bookable: true,
+    image: '/images/paket-kalaset.jpg',
+    dates: [
+      { id: '2026-06-06', label: 'Lör 6 juni', left: 20 },
+      { id: '2026-08-22', label: 'Lör 22 augusti', left: 30 },
+    ],
+  },
+  {
+    id: 'sot-tand',
+    name: 'Söt tand',
+    label: 'Dagsutflykt · smaka på Holmön',
+    audience: 'För dig själv',
+    lead: 'Fyra smakstopp runt ön och middag över öppen eld på Loimos.',
+    text: 'Börja på Båtmuseet med Kvarkens hemrökta sik, cykla vidare mellan smakstoppen och avsluta med middag över öppen eld innan färjan går hem 18:45.',
+    includes: ['Hemrökt sik och rundvandring på Båtmuseet', 'Fyra smakstopp runt ön', 'Picknickkorg med kaffe och kaka', 'Cykel och vandringskarta', 'Middag över öppen eld'],
+    price: 580, unit: 'per person', perPerson: true, bookable: true,
+    image: '/images/paket-sot-tand.jpg',
+    dates: [
+      { id: '2026-07-18', label: 'Lör 18 juli', left: 10 },
+      { id: '2026-08-08', label: 'Lör 8 augusti', left: 12 },
+    ],
+  },
+  {
+    id: 'sa-mycket-battre',
+    name: 'Så mycket bättre',
+    label: 'Heldag · arbetslag',
+    audience: 'För företag',
+    lead: 'Möte vid långbordet, vildmatslunch vid havet och bastu innan middagen.',
+    text: 'Vi skräddarsyr dagen efter era önskemål. Skicka en förfrågan så återkommer vi med ett förslag och pris.',
+    includes: ['Frukost och möte i logen', 'Naturvandring med vilda kocken', 'Lunch över öppen eld', 'Bastu, kallbad eller vila vid brasan', 'Middag med livemusik'],
+    price: null, unit: 'pris på förfrågan', bookable: false,
+    image: '/images/paket-foretag.jpg',
+    dates: [],
+  },
+]
+
+export const getPackage = (id) => packages.find((p) => p.id === id)
+
+export const events = [
+  { id: 'e1', date: '2026-06-12', day: '12', weekday: 'FRE', month: 'Juni 2026', title: 'Pizza & bärs', time: '18:00', place: 'Uteköket', text: 'Vedugnspizza och lokal öl vid långbordet.', price: '250 kr', image: '/images/event-1.jpg' },
+  { id: 'e2', date: '2026-06-27', day: '27', weekday: 'LÖR', month: 'Juni 2026', title: 'Musik på sanden', time: '19:00', place: 'Stranden', text: 'Akustisk livemusik i solnedgången.', price: 'Fri entré', image: '/images/event-2.jpg' },
+  { id: 'e3', date: '2026-07-11', day: '11', weekday: 'LÖR', month: 'Juli 2026', title: 'Bastukväll med kallbad', time: '17:00', place: 'Bastuträdgården', text: 'Guidad vedeldad bastu och dopp i havet.', price: '195 kr', image: '/images/event-3.jpg' },
+  { id: 'e4', date: '2027-03-07', day: '7', weekday: 'SÖN', month: 'Mars 2027', title: 'Skotervåffel-café', time: '11:00', place: 'Gårdshuset', text: 'Våfflor och kaffe för dig som kommer över isen.', price: 'Fri entré', image: '/images/hela-loimos.jpg' },
+]
+
+export const places = [
+  { name: 'Stranden', x: 16.75, y: 19.0, text: 'Sandstrand och havsdopp några steg från gården.', to: '/event' },
+  { name: 'Gårdshuset', x: 32.75, y: 35.0, text: 'Samlingsplatsen med café och fika.', to: '/event' },
+  { name: 'Yogastudion', x: 44.75, y: 24.8, text: 'Yoga, meditation och rörelse i lugn takt.', to: '/upplevelser' },
+  { name: 'Paviljongen', x: 45.83, y: 34.1, text: 'Dansbana under tak för fest och musik.', to: '/hela-loimos' },
+  { name: 'Logen', x: 67.58, y: 25.0, text: 'Långbord och scen för middagar, bröllop och möten.', to: '/hela-loimos' },
+  { name: 'Grillplatsen', x: 46.83, y: 69.9, text: 'Eld under bar himmel efter bastun.', to: '/camping' },
+  { name: 'Bastun', x: 58.83, y: 44.9, text: 'Vedeldad bastu, gemensam eller privat.', to: '/boka', search: { typ: 'bastu' } },
+  { name: 'Tjärnen', x: 67.75, y: 73.0, text: 'Dopp från bryggan i den stilla tjärnen.', to: '/boka', search: { typ: 'bastu' } },
+  { name: 'Kallbadet', x: 79.83, y: 58.0, text: 'Tre kallbadstunnor och utedusch.', to: '/boka', search: { typ: 'bastu' } },
+  { name: 'Utekök', x: 80.08, y: 36.1, text: 'Grill, vedugn och långbord utomhus.', to: '/hela-loimos' },
+]
+
+// Exempelbokningar som admin visar.
+export const exampleBookings = [
+  { id: 'LOI-2041', type: 'bastu', title: 'Bastu · gemensam plats', date: '2026-06-13', time: '17:00', people: 2, total: 390, name: 'Anna Lindqvist', email: 'anna@exempel.se', phone: '070-111 22 33', message: '', createdAt: '2026-05-28T10:14:00' },
+  { id: 'LOI-2042', type: 'bastu', title: 'Bastu · hela bastun', date: '2026-06-13', time: '19:00', people: 6, total: 1400, name: 'Erik Sandberg', email: 'erik@exempel.se', phone: '070-222 33 44', message: 'Vi firar 40-årsdag.', createdAt: '2026-05-29T18:02:00' },
+  { id: 'LOI-2043', type: 'paket', title: 'Reset', date: '2026-06-13', time: '', people: 1, total: 2400, name: 'Sara Holm', email: 'sara@exempel.se', phone: '073-555 12 12', message: 'Vegetarian.', createdAt: '2026-05-30T09:41:00' },
+  { id: 'LOI-2044', type: 'camping', title: 'Camping · 3 nätter', date: '2026-07-10', time: '', people: 2, total: 900, name: 'Jonas Berg', email: 'jonas@exempel.se', phone: '076-987 65 43', message: '', createdAt: '2026-06-01T20:30:00' },
+  { id: 'LOI-2045', type: 'paket', title: 'Romantisk getaway', date: '2026-06-19', time: '', people: 2, total: 4250, name: 'Maja Ek', email: 'maja@exempel.se', phone: '070-444 88 99', message: 'Överraskning till min sambo!', createdAt: '2026-06-02T12:05:00' },
+  { id: 'LOI-2046', type: 'forfragan', title: 'Hela Loimos · Bröllop', date: '2026-08-22', time: '', people: 80, total: null, name: 'Lina och Oskar', email: 'lina@exempel.se', phone: '070-123 45 67', message: 'Vigsel på stranden, middag i logen.', createdAt: '2026-06-03T16:20:00' },
+]
+
+export const typeLabels = { bastu: 'Bastu', paket: 'Upplevelsepaket', camping: 'Camping', forfragan: 'Hela Loimos' }
+
+export const kr = (n) => (n == null ? 'På förfrågan' : n.toLocaleString('sv-SE') + ' kr')
+
+const months = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december']
+const days = ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag']
+export function formatDate(iso, withDay = true) {
+  if (!iso) return '–'
+  const d = new Date(iso + 'T12:00:00')
+  const s = `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`
+  return withDay ? `${days[d.getDay()][0].toUpperCase()}${days[d.getDay()].slice(1)} ${s}` : s
+}
+export function shortDate(iso) {
+  const d = new Date(iso + 'T12:00:00')
+  return { wd: days[d.getDay()].slice(0, 3), day: d.getDate(), month: months[d.getMonth()].slice(0, 3) }
+}
+
+// De kommande 14 dagarna som går att boka bastu.
+export function upcomingDays(count = 14) {
+  const out = []
+  const start = new Date()
+  start.setHours(12, 0, 0, 0)
+  for (let i = 1; i <= count; i++) {
+    const d = new Date(start)
+    d.setDate(start.getDate() + i)
+    out.push(d.toISOString().slice(0, 10))
+  }
+  return out
+}
+
+// Hittepå-beläggning så att vissa tider syns som fullbokade.
+export function isFull(date, time) {
+  const n = [...(date + time)].reduce((a, c) => a + c.charCodeAt(0), 0)
+  return n % 5 === 0
+}

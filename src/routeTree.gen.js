@@ -9,22 +9,43 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as UpplevelserRouteImport } from './routes/upplevelser'
+import { Route as HelaLoimosRouteImport } from './routes/hela-loimos'
+import { Route as EventRouteImport } from './routes/event'
+import { Route as CampingRouteImport } from './routes/camping'
+import { Route as BokaRouteImport } from './routes/boka'
+import { Route as BekraftelseRouteImport } from './routes/bekraftelse'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as UpplevelserIndexRouteImport } from './routes/upplevelser.index'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as UpplevelserPaketIdRouteImport } from './routes/upplevelser.$paketId'
+import { Route as AdminBokningBookingIdRouteImport } from './routes/admin.bokning.$bookingId'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-})
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => rootRouteImport,
-})
+const UpplevelserRoute = UpplevelserRouteImport.update({ id: '/upplevelser', path: '/upplevelser', getParentRoute: () => rootRouteImport })
+const HelaLoimosRoute = HelaLoimosRouteImport.update({ id: '/hela-loimos', path: '/hela-loimos', getParentRoute: () => rootRouteImport })
+const EventRoute = EventRouteImport.update({ id: '/event', path: '/event', getParentRoute: () => rootRouteImport })
+const CampingRoute = CampingRouteImport.update({ id: '/camping', path: '/camping', getParentRoute: () => rootRouteImport })
+const BokaRoute = BokaRouteImport.update({ id: '/boka', path: '/boka', getParentRoute: () => rootRouteImport })
+const BekraftelseRoute = BekraftelseRouteImport.update({ id: '/bekraftelse', path: '/bekraftelse', getParentRoute: () => rootRouteImport })
+const AdminRoute = AdminRouteImport.update({ id: '/admin', path: '/admin', getParentRoute: () => rootRouteImport })
+const IndexRoute = IndexRouteImport.update({ id: '/', path: '/', getParentRoute: () => rootRouteImport })
+const UpplevelserIndexRoute = UpplevelserIndexRouteImport.update({ id: '/', path: '/', getParentRoute: () => UpplevelserRoute })
+const AdminIndexRoute = AdminIndexRouteImport.update({ id: '/', path: '/', getParentRoute: () => AdminRoute })
+const UpplevelserPaketIdRoute = UpplevelserPaketIdRouteImport.update({ id: '/$paketId', path: '/$paketId', getParentRoute: () => UpplevelserRoute })
+const AdminBokningBookingIdRoute = AdminBokningBookingIdRouteImport.update({ id: '/bokning/$bookingId', path: '/bokning/$bookingId', getParentRoute: () => AdminRoute })
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren({ AdminIndexRoute, AdminBokningBookingIdRoute })
+const UpplevelserRouteWithChildren = UpplevelserRoute._addFileChildren({ UpplevelserIndexRoute, UpplevelserPaketIdRoute })
 
 const rootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AdminRoute: AdminRoute,
+  IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
+  BekraftelseRoute,
+  BokaRoute,
+  CampingRoute,
+  EventRoute,
+  HelaLoimosRoute,
+  UpplevelserRoute: UpplevelserRouteWithChildren,
 }
 export const routeTree = rootRouteImport._addFileChildren(rootRouteChildren)

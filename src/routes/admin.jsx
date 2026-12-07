@@ -1,15 +1,19 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link, Outlet } from '@tanstack/react-router'
 
+// Gemensam ram för /admin och /admin/bokning/<id>
 export const Route = createFileRoute('/admin')({
-  component: Admin,
-  head: () => ({ meta: [{ title: 'Admin · Fotoworkshopen' }] }),
+  component: AdminLayout,
+  head: () => ({ meta: [{ title: 'Admin · Loimos' }] }),
 })
 
-function Admin() {
+function AdminLayout() {
   return (
-    <>
-      <h1>Kurstillfällen</h1>
-      <p>Här bygger du arrangörens vy för tillfällen och bokningar.</p>
-    </>
+    <div className="admin">
+      <header className="admin__header">
+        <Link to="/admin" className="header__logo"><img src="/images/logo.png" alt="" width="28" height="28" /><span>LOIMOS</span><small>Admin</small></Link>
+        <Link to="/" className="admin__site">Till hemsidan →</Link>
+      </header>
+      <main id="innehall" className="admin__main"><Outlet /></main>
+    </div>
   )
 }
