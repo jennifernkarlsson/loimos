@@ -44,11 +44,11 @@ function Bastutradgard() {
             <p>Kom själv och dela värmen med andra gäster, eller boka hela bastun till ditt sällskap. För vänner, familj eller jobbet.</p>
             <a href="#boka" className="btn btn--brown">Visa bastupaket</a>
           </div>
-          <img className="garden-intro__img" src="/images/bastu-inne.jpg" alt="Bastu i trä med vedkamin och utsikt mot en dimmig sjö" />
+          <img className="garden-intro__img" src="/images/bastu-stuga.jpg" alt="Röd bastustuga bland björkar, med en badtunna i trä framför" />
         </section>
 
         <section className="garden-book" id="boka" aria-labelledby="boka-rubrik">
-          <img className="garden-book__img" src="/images/bastu-stuga.jpg" alt="Röd bastustuga bland björkar, med en badtunna i trä framför" />
+          <img className="garden-book__img" src="/images/bastu-inne.jpg" alt="Bastu i trä med vedkamin och utsikt mot en dimmig sjö" />
           <div className="garden-book__panel">
             <div className="garden-book__blur" aria-hidden="true" />
             <div className="garden-book__text">
