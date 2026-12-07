@@ -24,8 +24,10 @@ function Bastutradgard() {
           </Link>
           <div className="page-hero__text">
             <p className="eyebrow eyebrow--orange">Bastuträdgård</p>
-            <h1>Vedeldad bastuträdgård</h1>
-            <p className="page-hero__sub">Lugnare tempo, varm bastu och kallt hav.</p>
+            <div>
+              <h1>Vedeldad bastuträdgård</h1>
+              <p className="page-hero__sub">Lugnare tempo, varm bastu och kallt hav.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -40,12 +42,12 @@ function Bastutradgard() {
             <hr />
             <p>Bastun värms med ved, och havet ligger några steg bort. Här får dagen ta tid: värm upp, doppa dig i kallbadet och samlas kring elden efteråt.</p>
             <p>Kom själv och dela värmen med andra gäster, eller boka hela bastun till ditt sällskap. För vänner, familj eller jobbet.</p>
-            <Link to="/upplevelser" className="btn btn--brown">Visa bastupaket</Link>
+            <a href="#boka" className="btn btn--brown">Visa bastupaket</a>
           </div>
           <img className="garden-intro__img" src="/images/bastu-inne.jpg" alt="Bastu i trä med vedkamin och utsikt mot en dimmig sjö" />
         </section>
 
-        <section className="garden-book" aria-labelledby="boka-rubrik">
+        <section className="garden-book" id="boka" aria-labelledby="boka-rubrik">
           <img className="garden-book__img" src="/images/bastu-stuga.jpg" alt="Röd bastustuga bland björkar, med en badtunna i trä framför" />
           <div className="garden-book__panel">
             <div className="garden-book__blur" aria-hidden="true" />

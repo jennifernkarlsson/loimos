@@ -487,3 +487,11 @@ button { font: inherit; color: inherit; }
   .garden-book__panel { padding: 48px 24px; }
   .footer__row { flex-direction: column; }
 }
+
+/* Bastuträdgård: kompaktare hero och ankarlänk (Figma 2026-12-07 16:00) */
+.page-hero .header { padding-bottom: 0; }
+.page-hero__back { margin: 0 0 0 40px; min-height: 40px; }
+.page-hero__text { margin-top: 0; }
+.garden-book { scroll-margin-top: 24px; }
+.garden-book__blur { background-image: url('/images/bastu-inne.jpg'); }
+@media (max-width: 760px) { .page-hero__back { margin-left: 0; } }
