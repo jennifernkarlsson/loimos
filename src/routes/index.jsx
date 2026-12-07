@@ -39,7 +39,7 @@ function Home() {
               <div className="card__body">
                 <h3>Bastuträdgård</h3>
                 <p className="card__text">Vedeldad bastu för dig eller hela sällskapet, med kallbad intill.</p>
-                <Link to="/boka" search={{ typ: 'bastu' }} className="btn btn--outline-light">Läs mer om bastu</Link>
+                <Link to="/bastutradgard" className="btn btn--outline-light">Läs mer om bastu</Link>
               </div>
             </article>
             <article className="card">

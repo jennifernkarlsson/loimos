@@ -14,6 +14,7 @@ import { Route as HelaLoimosRouteImport } from './routes/hela-loimos'
 import { Route as EventRouteImport } from './routes/event'
 import { Route as CampingRouteImport } from './routes/camping'
 import { Route as BokaRouteImport } from './routes/boka'
+import { Route as BastutradgardRouteImport } from './routes/bastutradgard'
 import { Route as BekraftelseRouteImport } from './routes/bekraftelse'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
@@ -26,6 +27,7 @@ const UpplevelserRoute = UpplevelserRouteImport.update({ id: '/upplevelser', pat
 const HelaLoimosRoute = HelaLoimosRouteImport.update({ id: '/hela-loimos', path: '/hela-loimos', getParentRoute: () => rootRouteImport })
 const EventRoute = EventRouteImport.update({ id: '/event', path: '/event', getParentRoute: () => rootRouteImport })
 const CampingRoute = CampingRouteImport.update({ id: '/camping', path: '/camping', getParentRoute: () => rootRouteImport })
+const BastutradgardRoute = BastutradgardRouteImport.update({ id: '/bastutradgard', path: '/bastutradgard', getParentRoute: () => rootRouteImport })
 const BokaRoute = BokaRouteImport.update({ id: '/boka', path: '/boka', getParentRoute: () => rootRouteImport })
 const BekraftelseRoute = BekraftelseRouteImport.update({ id: '/bekraftelse', path: '/bekraftelse', getParentRoute: () => rootRouteImport })
 const AdminRoute = AdminRouteImport.update({ id: '/admin', path: '/admin', getParentRoute: () => rootRouteImport })
@@ -41,6 +43,7 @@ const UpplevelserRouteWithChildren = UpplevelserRoute._addFileChildren({ Uppleve
 const rootRouteChildren = {
   IndexRoute,
   AdminRoute: AdminRouteWithChildren,
+  BastutradgardRoute,
   BekraftelseRoute,
   BokaRoute,
   CampingRoute,

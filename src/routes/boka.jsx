@@ -12,6 +12,7 @@ export const Route = createFileRoute('/boka')({
     typ: ['bastu', 'paket', 'camping'].includes(s.typ) ? s.typ : 'bastu',
     paket: typeof s.paket === 'string' ? s.paket : undefined,
     datum: typeof s.datum === 'string' ? s.datum : undefined,
+    sort: s.sort === 'hela' ? 'hela' : undefined,
   }),
   head: () => ({ meta: [{ title: 'Boka · Loimos' }] }),
 })
@@ -25,17 +26,17 @@ function nightsBetween(a, b) {
 }
 
 function Booking() {
-  const { typ, paket, datum } = Route.useSearch()
+  const { typ, paket, datum, sort } = Route.useSearch()
   // key gör att flödet börjar om när man byter typ eller paket via menyn.
-  return <BookingFlow key={typ + (paket || '')} typ={typ} paket={paket} datum={datum} />
+  return <BookingFlow key={typ + (paket || '') + (sort || '')} typ={typ} paket={paket} datum={datum} sort={sort} />
 }
 
-function BookingFlow({ typ, paket, datum }) {
+function BookingFlow({ typ, paket, datum, sort }) {
   const navigate = useNavigate()
   const pkg = typ === 'paket' ? getPackage(paket) : null
   const [step, setStep] = useState(1)
   const [choice, setChoice] = useState({
-    date: datum || '', time: '', kind: 'gemensam', people: pkg?.fixedPeople || 2, arrive: '', leave: '',
+    date: datum || '', time: '', kind: sort || 'gemensam', people: pkg?.fixedPeople || 2, arrive: '', leave: '',
   })
   const [contact, setContact] = useState({ name: '', email: '', phone: '', message: '', terms: false })
   const [errors, setErrors] = useState({})

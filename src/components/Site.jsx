@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 
 const menu = [
-  { to: '/', hash: 'bastu', label: 'Bastuträdgård' },
+  { to: '/bastutradgard', label: 'Bastuträdgård' },
   { to: '/upplevelser', label: 'Upplevelser' },
   { to: '/event', label: 'Event' },
   { to: '/', hash: 'kontakt', label: 'Kontakta oss' },
@@ -43,41 +43,39 @@ export function SiteHeader({ variant = 'solid', showCta = true }) {
   )
 }
 
+// Smal sidfot enligt Figma-komponenten "Sidfot – smal v2".
 export function SiteFooter() {
-  const cols = [
-    ['Loimos', [['Om gården', '/', 'innehall'], ['Utforska Loimos', '/', 'karta'], ['Hitta hit', '/', 'kontakt'], ['Kontakta oss', '/', 'kontakt']]],
-    ['Bastu', [['Gemensam bastu', '/boka'], ['Hela bastun', '/boka'], ['Kallbad', '/boka'], ['Priser', '/boka']]],
-    ['Upplevelser', [['Upplevelsepaket', '/upplevelser'], ['Aktiviteter', '/upplevelser'], ['För företag', '/hela-loimos'], ['Camping', '/camping']]],
-    ['Event', [['Eventkalender', '/event'], ['Hela Loimos', '/hela-loimos'], ['Bröllop & fest', '/hela-loimos']]],
-  ]
   return (
-    <footer className="footer" id="kontakt">
-      <div className="footer__top">
+    <footer className="footer footer--slim" id="kontakt">
+      <div className="footer__row">
         <div className="footer__brand">
           <p className="footer__logo">LOIMOS</p>
-          <p>Vedeldad bastu, kallbad och havet intill. På Holmön i Västerbotten.</p>
-          <div className="footer__social">
-            <a href="https://instagram.com" aria-label="Loimos på Instagram">IG</a>
-            <a href="https://facebook.com" aria-label="Loimos på Facebook">FB</a>
-          </div>
+          <p>Vedeldad bastu och kallbad på Holmön.</p>
         </div>
-        {cols.map(([h, links]) => (
-          <div key={h}>
-            <h2>{h}</h2>
-            <ul>
-              {links.map(([l, to, hash]) => (
-                <li key={l}><Link to={to} hash={hash} search={to === '/boka' ? { typ: 'bastu' } : undefined}>{l}</Link></li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <div>
+          <h2><Link to="/bastutradgard">Bastuträdgården</Link></h2>
+          <ul>
+            <li>Gemensam bastu 195 kr / pers</li>
+            <li>Hela bastun 1 400 kr</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Hitta hit</h2>
+          <ul>
+            <li>Loimos, Holmön</li>
+            <li>Färja från Norrfjärden, ca 45 min</li>
+          </ul>
+        </div>
         <div>
           <h2>Kontakt</h2>
           <ul>
-            <li>Loimos, Holmön</li>
             <li><a href="tel:+46700000000">070-000 00 00</a></li>
             <li><a href="mailto:hej@loimos.se">hej@loimos.se</a></li>
           </ul>
+        </div>
+        <div className="footer__social">
+          <a href="https://instagram.com" aria-label="Loimos på Instagram">IG</a>
+          <a href="https://facebook.com" aria-label="Loimos på Facebook">FB</a>
         </div>
       </div>
       <div className="footer__bottom">
