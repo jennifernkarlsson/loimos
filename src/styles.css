@@ -176,7 +176,8 @@ button { font: inherit; color: inherit; }
 
 /* Sidfot */
 .footer { background: var(--footer); color: var(--muted); padding: 80px var(--px) 32px; }
-.footer__top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 48px; }
+.footer__top { display: grid; grid-template-columns: 280px repeat(5, 1fr); gap: 40px; }
+.footer__legal { display: flex; flex-wrap: wrap; gap: 24px; }
 .footer__logo { font: 400 24px/32px var(--serif); letter-spacing: .3em; color: var(--light); margin-bottom: 16px; }
 .footer__brand p { margin-bottom: 16px; }
 .footer__social { display: flex; gap: 12px; }
@@ -340,7 +341,8 @@ button { font: inherit; color: inherit; }
   .booking__grid, .pkg, .venue { grid-template-columns: 1fr; gap: 40px; }
   .booking__side, .pkg__book { position: static; }
   .sauna__grid { gap: 48px; }
-  .footer__top { grid-template-columns: 1fr 1fr; }
+  .footer__top { grid-template-columns: repeat(3, 1fr); }
+  .footer__brand { grid-column: 1 / -1; }
   .admin-table thead { display: none; }
   .admin-table, .admin-table tbody, .admin-table tr, .admin-table td { display: block; width: 100%; }
   .admin-table tr { border-bottom: 1px solid var(--line); padding: 12px 0; }
@@ -377,7 +379,7 @@ button { font: inherit; color: inherit; }
   .map__list { display: flex; }
   .banner { padding: 80px var(--px); }
   .footer { padding: 56px var(--px) 32px; }
-  .footer__top { grid-template-columns: 1fr; gap: 32px; }
+  .footer__top { grid-template-columns: 1fr 1fr; gap: 32px; }
   .intro-band { padding: 64px 20px; }
   .intro-band h1 { font-size: 36px; line-height: 44px; }
   .pkg-hero { height: 360px; }
@@ -401,3 +403,13 @@ button { font: inherit; color: inherit; }
   .field--search input { min-width: 0; }
   .admin-table td { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* Startsidan enligt Figma (Refined) */
+.hero { min-height: 532px; }
+.split--intro { min-height: 400px; grid-template-columns: 1fr 600px; grid-template-rows: minmax(400px, auto); }
+.split--intro .split__img { height: 400px; min-height: 100%; }
+.split--intro .split__text { max-width: none; }
+.three-cards .card img { aspect-ratio: 379 / 240; }
+.three-cards .card__body { gap: 16px; padding: 24px 32px 32px; }
+@media (max-width: 1100px) { .split--intro { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .split--intro { grid-template-columns: 1fr; grid-template-rows: auto; } .split--intro .split__img { height: auto; } }
