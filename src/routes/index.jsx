@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { SiteFooter, SiteHeader } from '../components/Site'
 import { places } from '../data/loimos'
@@ -70,6 +70,10 @@ function Home() {
 
 function MapSection() {
   const [open, setOpen] = useState(null)
+  const timer = useRef(null)
+  // Liten fördröjning så att man hinner flytta pekaren från punkten ner till rutan.
+  const show = (i) => { clearTimeout(timer.current); setOpen(i) }
+  const hide = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(null), 250) }
   return (
     <section className="map" id="karta" aria-labelledby="karta-rubrik">
       <h2 id="karta-rubrik">Utforska gården</h2>
@@ -78,15 +82,18 @@ function MapSection() {
         <img src="/images/karta.jpg" alt="Tecknad karta över Loimos med stranden, logen, bastun, tjärnen och grillplatsen" />
         <ul className="map__pins">
           {places.map((p, i) => (
-            <li key={p.name} className={'pin' + (open === i ? ' is-open' : '')} style={{ left: p.x + '%', top: p.y + '%' }}
-              onMouseEnter={() => setOpen(i)} onMouseLeave={() => setOpen(null)}>
-              <button type="button" aria-expanded={open === i} aria-controls={'pin-' + i} onClick={() => setOpen(open === i ? null : i)}>
-                <span className="pin__dot" aria-hidden="true" /><span className="pin__label">{p.name}</span>
+            <li key={p.name} className={'pin' + (open === i ? ' is-open' : '') + (p.x > 70 ? ' pin--right' : '')}
+              style={{ left: p.x + '%', top: p.y + '%' }}
+              onMouseEnter={() => show(i)} onMouseLeave={hide}>
+              <button type="button" aria-expanded={open === i} aria-controls={'pin-' + i}
+                onFocus={() => show(i)} onClick={() => setOpen(open === i ? null : i)}>
+                <span className="pin__dot" aria-hidden="true" />
+                <span className="sr-only">{p.name}</span>
               </button>
-              <div className="pin__card" id={'pin-' + i}>
+              <div className="pin__card" id={'pin-' + i} onFocus={() => show(i)}>
                 <h3>{p.name}</h3>
                 <p>{p.text}</p>
-                <Link to={p.to} search={p.search}>Läs mer →</Link>
+                <Link to={p.to} search={p.search} onBlur={hide}>Läs mer om {p.name.toLowerCase()} →</Link>
               </div>
             </li>
           ))}

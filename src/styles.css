@@ -413,3 +413,15 @@ button { font: inherit; color: inherit; }
 .three-cards .card__body { gap: 16px; padding: 24px 32px 32px; }
 @media (max-width: 1100px) { .split--intro { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) { .split--intro { grid-template-columns: 1fr; grid-template-rows: auto; } .split--intro .split__img { height: auto; } }
+
+/* Kartpunkter: bara en punkt tills man hovrar, klickar eller tabbar dit */
+.pin { transform: translate(-50%, -50%); z-index: 2; }
+.pin.is-open { z-index: 6; }
+.pin button { width: 44px; height: 44px; justify-content: center; border-radius: 50%; }
+.pin__dot { width: 18px; height: 18px; box-shadow: 0 0 0 6px rgba(205,127,53,.35); }
+.pin button:hover .pin__dot, .pin.is-open .pin__dot { transform: scale(1.25); background: var(--orange); }
+.pin__card { top: 100%; margin-top: 4px; }
+/* Osynlig brygga mellan punkt och ruta så att hovret inte bryts */
+.pin__card::before { content: ''; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+.pin--right .pin__card { left: auto; right: -20px; transform: none; }
+.pin__card a { display: inline-flex; align-items: center; min-height: 44px; }
