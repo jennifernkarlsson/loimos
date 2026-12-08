@@ -7,32 +7,42 @@ export const Route = createFileRoute('/camping')({
   head: () => ({ meta: [{ title: 'Camping · Loimos' }] }),
 })
 
+// Följer Figma-ramen "Camping (ett kort)": topp som Bastuträdgård och en enda panel.
 function Camping() {
   return (
     <>
-      <SiteHeader />
-      <main id="innehall">
-        <section className="pkg-hero">
-          <img src="/images/camping.jpg" alt="" />
-          <div className="pkg-hero__text">
+      <div className="page-hero">
+        <SiteHeader variant="over" showCta={false} />
+        <div className="page-hero__inner">
+          <div className="page-hero__text">
             <p className="eyebrow eyebrow--orange">Camping</p>
-            <h1>Somna vid havet</h1>
+            <div>
+              <h1>Tälta på Loimos</h1>
+              <p className="page-hero__sub">Under trädkronorna, nära bastun och havet.</p>
+            </div>
           </div>
-        </section>
-        <section className="section section--cream">
-          <div className="container pkg">
-            <div className="pkg__main">
-              <p className="pkg__lead">Slå upp tältet på gården, några steg från bastun, tjärnen och stranden. Kvällen avslutas vid elden.</p>
-              <h2 className="eyebrow eyebrow--orange">Det här ingår</h2>
-              <ul className="includes">
-                <li>Tältplats på gården</li><li>Dusch och toalett</li><li>Tillgång till utekök och grillplats</li><li>Ved till elden</li>
+        </div>
+      </div>
+
+      <main id="innehall">
+        <section className="garden-book camping-panel" aria-labelledby="taltplats">
+          <img className="garden-book__img" src="/images/camping-talt.jpg" alt="Tält i skogen under ljusslingor, med en lägereld och två kaffemuggar på en stock" />
+          <div className="garden-book__panel">
+            <div className="garden-book__blur" style={{ backgroundImage: "url('/images/camping-talt.jpg')" }} aria-hidden="true" />
+            <div className="garden-book__text">
+              <p className="garden-book__eyebrow">Tältplats</p>
+              <h2 id="taltplats">En plats för tältet</h2>
+              <p>Slå upp tältet på gräset mellan träden, några steg från bastun, tjärnen och stranden. Dusch, toalett och utekök finns på gården, och ved till elden ingår. Upp till sex personer per tältplats, du betalar på plats och avbokar fritt fram till 24 timmar innan.</p>
+              <ul className="garden-book__list">
+                <li>
+                  <div>
+                    <h3>Tältplats</h3>
+                    <p>{kr(camping.price)} {camping.unit}</p>
+                  </div>
+                  <Link to="/boka" search={{ typ: 'camping' }} className="btn btn--light">Välj datum</Link>
+                </li>
               </ul>
             </div>
-            <aside className="pkg__book">
-              <p className="pkg__price"><strong>{kr(camping.price)}</strong> <span>{camping.unit}</span></p>
-              <p>Välj ankomst, avresa och hur många ni är. Priset räknas ut direkt.</p>
-              <Link to="/boka" search={{ typ: 'camping' }} className="btn btn--orange btn--block">Välj datum</Link>
-            </aside>
           </div>
         </section>
       </main>
