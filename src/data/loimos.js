@@ -111,12 +111,17 @@ export const getPackage = (id) => packages.find((p) => p.id === id)
 // Paketet och valt prisalternativ (t.ex. Kalaset med eller utan provning).
 export const getOption = (pkg, id) => pkg?.options?.find((o) => o.id === id) || pkg?.options?.[0]
 
+// Event enligt Figma-ramen "Event" (2026-12-08). Alla datum är lördagar 2027.
+// price: null = fri entré (ingen bokning, man kan spara i kalendern).
 export const events = [
-  { id: 'e1', date: '2026-06-12', day: '12', weekday: 'FRE', month: 'Juni 2026', title: 'Pizza & bärs', time: '18:00', place: 'Uteköket', text: 'Vedugnspizza och lokal öl vid långbordet.', price: '250 kr', image: '/images/event-1.jpg' },
-  { id: 'e2', date: '2026-06-27', day: '27', weekday: 'LÖR', month: 'Juni 2026', title: 'Musik på sanden', time: '19:00', place: 'Stranden', text: 'Akustisk livemusik i solnedgången.', price: 'Fri entré', image: '/images/event-2.jpg' },
-  { id: 'e3', date: '2026-07-11', day: '11', weekday: 'LÖR', month: 'Juli 2026', title: 'Bastukväll med kallbad', time: '17:00', place: 'Bastuträdgården', text: 'Guidad vedeldad bastu och dopp i havet.', price: '195 kr', image: '/images/event-3.jpg' },
-  { id: 'e4', date: '2027-03-07', day: '7', weekday: 'SÖN', month: 'Mars 2027', title: 'Skotervåffel-café', time: '11:00', place: 'Gårdshuset', text: 'Våfflor och kaffe för dig som kommer över isen.', price: 'Fri entré', image: '/images/hela-loimos.jpg' },
+  { id: 'musik-pa-sanden', date: '2027-08-07', time: '19:00', end: '22:00', title: 'Musik på sanden', place: 'Stranden', price: null, unit: '', cta: 'Spara i kalendern', text: 'Akustisk livemusik på stranden medan solen går ner över havet. Ta med en filt och något att dricka.', image: '/images/event-musik-pa-sanden.jpg' },
+  { id: 'vaffel-och-skoterfest', date: '2027-08-14', time: '11:00', end: '15:00', title: 'Våffel- och skoterfest', place: 'Gårdshuset', price: null, unit: '', cta: 'Spara i kalendern', text: 'Våfflor, kaffe och brasa i Gårdshuset.', image: '/images/plats-gardshuset.jpg' },
+  { id: 'pizza-och-bars', date: '2027-08-28', time: '18:00', end: '22:00', title: 'Pizza och bärs', place: 'Uteköket', price: 250, unit: 'per person', count: 'Antal personer', cta: 'Boka plats', text: 'Vedugnspizza och lokal öl vid långbordet.', image: '/images/plats-utekok.jpg' },
+  { id: 'dans-i-logen', date: '2027-09-04', time: '20:00', end: '01:00', title: 'Dans i logen', place: 'Logen', price: 295, unit: 'per person', count: 'Antal personer', cta: 'Boka biljett', text: 'Livemusik och dans under takbjälkarna.', image: '/images/plats-logen.jpg' },
+  { id: 'bouleturnering', date: '2027-09-25', time: '13:00', end: '17:00', title: 'Bouleturnering', place: 'Gårdsplanen', price: 150, unit: 'per lag', count: 'Antal lag (två personer per lag)', cta: 'Anmäl lag', text: 'Spela i lag om två. Vinnarlaget får middag för två.', image: '/images/plats-paviljongen.jpg' },
 ]
+
+export const getEvent = (id) => events.find((e) => e.id === id)
 
 // Kartans punkter. Texterna bygger på briefen, bilderna kommer från Figma (Kartpopups – alla platser).
 // cta saknas = ingen länk i rutan.
@@ -144,7 +149,7 @@ export const exampleBookings = [
   { id: 'LOI-2046', type: 'forfragan', title: 'Hela Loimos · Bröllop', date: '2026-08-22', time: '', people: 80, total: null, name: 'Lina och Oskar', email: 'lina@exempel.se', phone: '070-123 45 67', message: 'Vigsel på stranden, middag i logen.', createdAt: '2026-06-03T16:20:00' },
 ]
 
-export const typeLabels = { bastu: 'Bastu', paket: 'Upplevelsepaket', camping: 'Camping', forfragan: 'Hela Loimos' }
+export const typeLabels = { bastu: 'Bastu', paket: 'Upplevelsepaket', camping: 'Camping', event: 'Event', forfragan: 'Hela Loimos' }
 
 export const kr = (n) => (n == null ? 'På förfrågan' : n.toLocaleString('sv-SE') + ' kr')
 

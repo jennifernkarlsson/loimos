@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { Counter, SiteFooter, SiteHeader, Stepper, Summary } from '../components/Site'
-import { camping, formatDate, getOption, getPackage, isFull, kr, sauna, shortDate, upcomingDays } from '../data/loimos'
+import { camping, formatDate, getEvent, getOption, getPackage, isFull, kr, sauna, shortDate, upcomingDays } from '../data/loimos'
 import { saveBooking } from '../data/bookingStore'
 
 // Ett gemensamt bokningsflöde för bastu, upplevelsepaket och camping:
@@ -9,7 +9,8 @@ import { saveBooking } from '../data/bookingStore'
 export const Route = createFileRoute('/boka')({
   component: Booking,
   validateSearch: (s) => ({
-    typ: ['bastu', 'paket', 'camping'].includes(s.typ) ? s.typ : 'bastu',
+    typ: ['bastu', 'paket', 'camping', 'event'].includes(s.typ) ? s.typ : 'bastu',
+    event: typeof s.event === 'string' ? s.event : undefined,
     paket: typeof s.paket === 'string' ? s.paket : undefined,
     datum: typeof s.datum === 'string' ? s.datum : undefined,
     sort: s.sort === 'hela' ? 'hela' : undefined,
@@ -18,8 +19,8 @@ export const Route = createFileRoute('/boka')({
   head: () => ({ meta: [{ title: 'Boka · Loimos' }] }),
 })
 
-const titles = { bastu: 'Boka bastu', paket: 'Boka upplevelse', camping: 'Boka camping' }
-const firstStep = { bastu: 'Välj tid', paket: 'Välj datum', camping: 'Välj datum' }
+const titles = { bastu: 'Boka bastu', paket: 'Boka upplevelse', camping: 'Boka camping', event: 'Boka event' }
+const firstStep = { bastu: 'Välj tid', paket: 'Välj datum', camping: 'Välj datum', event: 'Välj antal' }
 
 function nightsBetween(a, b) {
   if (!a || !b) return 0
@@ -27,14 +28,15 @@ function nightsBetween(a, b) {
 }
 
 function Booking() {
-  const { typ, paket, datum, sort, val } = Route.useSearch()
+  const { typ, paket, datum, sort, val, event } = Route.useSearch()
   // key gör att flödet börjar om när man byter typ eller paket via menyn.
-  return <BookingFlow key={typ + (paket || '') + (sort || '') + (val || '')} typ={typ} paket={paket} datum={datum} sort={sort} val={val} />
+  return <BookingFlow key={typ + (paket || '') + (sort || '') + (val || '') + (event || '')} typ={typ} paket={paket} datum={datum} sort={sort} val={val} event={event} />
 }
 
-function BookingFlow({ typ, paket, datum, sort, val }) {
+function BookingFlow({ typ, paket, datum, sort, val, event }) {
   const navigate = useNavigate()
   const pkg = typ === 'paket' ? getPackage(paket) : null
+  const ev = typ === 'event' ? getEvent(event) : null
   // Valt prisalternativ, t.ex. Kalaset med provning. Faller tillbaka på paketets grundpris.
   const opt = pkg && getOption(pkg, val)
   const price = opt && opt.price != null && !opt.request ? opt.price : pkg?.price
@@ -45,6 +47,19 @@ function BookingFlow({ typ, paket, datum, sort, val }) {
   })
   const [contact, setContact] = useState({ name: '', email: '', phone: '', message: '', terms: false })
   const [errors, setErrors] = useState({})
+
+  if (typ === 'event' && (!ev || ev.price == null)) {
+    return (
+      <>
+        <SiteHeader />
+        <main id="innehall" className="container narrow section">
+          <h1>Välj ett event först</h1>
+          <p><Link to="/event" className="btn btn--dark">Se alla event</Link></p>
+        </main>
+        <SiteFooter />
+      </>
+    )
+  }
 
   if (typ === 'paket' && (!pkg || !pkg.bookable)) {
     return (
@@ -84,6 +99,18 @@ function BookingFlow({ typ, paket, datum, sort, val }) {
       ['Datum', pkg.dates.find((d) => d.id === choice.date)?.label],
       ['Antal', choice.people + (choice.people === 1 ? ' person' : ' personer')],
       ['Pris', pkg.perPerson ? `${choice.people} × ${kr(price)}` : `${kr(price)} ${pkg.unit}`],
+    ]
+  } else if (typ === 'event') {
+    const isTeam = ev.unit === 'per lag'
+    const n = choice.people
+    total = ev.price * n
+    title = ev.title
+    rows = [
+      ['Event', ev.title],
+      ['Datum', formatDate(ev.date)],
+      ['Tid', `${ev.time} · ${ev.place}`],
+      ['Antal', isTeam ? n + (n === 1 ? ' lag' : ' lag') : n + (n === 1 ? ' person' : ' personer')],
+      ['Pris', `${n} × ${kr(ev.price)}`],
     ]
   } else {
     total = camping.price * choice.people * nights
@@ -131,8 +158,8 @@ function BookingFlow({ typ, paket, datum, sort, val }) {
   function confirm() {
     const booking = saveBooking({
       type: typ, title, total, people: choice.people,
-      date: typ === 'camping' ? choice.arrive : choice.date,
-      time: typ === 'bastu' ? choice.time : '',
+      date: typ === 'camping' ? choice.arrive : typ === 'event' ? ev.date : choice.date,
+      time: typ === 'bastu' ? choice.time : typ === 'event' ? ev.time : '',
       leave: typ === 'camping' ? choice.leave : undefined,
       name: contact.name.trim(), email: contact.email.trim(), phone: contact.phone.trim(), message: contact.message.trim(),
       rows,
@@ -150,6 +177,8 @@ function BookingFlow({ typ, paket, datum, sort, val }) {
         {step === 1 ? (
           typ === 'paket'
             ? <Link to="/upplevelser/$paketId" params={{ paketId: pkg.id }} className="back">← Tillbaka till {pkg.name}</Link>
+            : typ === 'event'
+              ? <Link to="/event" className="back">← Tillbaka till Event</Link>
             : typ === 'camping'
               ? <Link to="/camping" className="back">← Tillbaka till Camping</Link>
               : <Link to="/bastutradgard" className="back">← Tillbaka till Bastuträdgård</Link>
@@ -162,10 +191,11 @@ function BookingFlow({ typ, paket, datum, sort, val }) {
           <div className="booking__main">
             {step === 1 && (
               <>
-                <h1>{titles[typ]}{pkg ? `: ${pkg.name}` : ''}</h1>
+                <h1>{ev ? ev.title : titles[typ]}{pkg ? `: ${pkg.name}` : ''}</h1>
                 {typ === 'bastu' && <SaunaStep choice={choice} set={set} errors={errors} />}
                 {typ === 'paket' && <PackageStep pkg={pkg} choice={choice} set={set} errors={errors} optName={optName} price={price} />}
                 {typ === 'camping' && <CampingStep choice={choice} set={set} errors={errors} />}
+                {typ === 'event' && <EventStep ev={ev} choice={choice} set={set} />}
               </>
             )}
             {step === 2 && <ContactStep contact={contact} setContact={setContact} errors={errors} />}
@@ -276,6 +306,16 @@ function PackageStep({ pkg, choice, set, errors, optName, price }) {
       ) : (
         <Counter label="2. Antal personer" value={choice.people} max={12} onChange={(v) => set('people', v)} />
       )}
+    </>
+  )
+}
+
+function EventStep({ ev, choice, set }) {
+  return (
+    <>
+      <p className="lead">{ev.text}</p>
+      <p className="hint">{formatDate(ev.date)}, {ev.time} · {ev.place}. {kr(ev.price)} {ev.unit}.</p>
+      <Counter label={'1. ' + ev.count} value={choice.people} max={ev.unit === 'per lag' ? 8 : 12} onChange={(v) => set('people', v)} />
     </>
   )
 }
