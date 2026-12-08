@@ -7,9 +7,9 @@ const occasions = ['Bröllop', 'Företag', 'Retreat', 'Familjefest', 'Annat']
 
 // Det man kan välja till en dag på Loimos (Figma: Hela Loimos – idé B).
 const offer = [
-  { title: 'Lokal och teknik', items: ['Dukning', 'Projektor och whiteboard', 'Stolar och bord', 'Högtalare och mikrofon', 'Öppen golvyta för rörelse', 'Sittplatser ute i naturen'] },
-  { title: 'Mat och dryck', items: ['Fika, frukt och snacks', 'Lunchbuffé', 'Något från grillen', 'Mat över öppen eld', 'Middag, två eller tre rätter', 'Öppen bar'] },
-  { title: 'Aktiviteter', items: ['Pizzabakning i vedugn med Zanichellis', 'Golf på sanden med coachning', 'Gruppövningar med dramapedagog', 'Kreativ konstworkshop', 'Skapande dansworkshop', 'Dans för hälsa', 'Meditation', 'Yoga på klipporna', 'Naturvandring och cykeltur', 'Svamp, bär eller vilda växter', 'Berguddens fyr, Fjäderägg och Båtmuseet', 'Havsdopp och bastubad', 'Quiz, dart, biljard och brädspel', 'Femkamp och disco'] },
+  { title: 'Lokal och teknik', tab: 'Lokal', items: ['Dukning', 'Projektor och whiteboard', 'Stolar och bord', 'Högtalare och mikrofon', 'Öppen golvyta för rörelse', 'Sittplatser ute i naturen'] },
+  { title: 'Mat och dryck', tab: 'Mat och dryck', items: ['Fika, frukt och snacks', 'Lunchbuffé', 'Något från grillen', 'Mat över öppen eld', 'Middag, två eller tre rätter', 'Öppen bar'] },
+  { title: 'Aktiviteter', tab: 'Aktiviteter', items: ['Pizzabakning i vedugn', 'Golf på sanden', 'Dramapedagog', 'Konstworkshop', 'Dansworkshop', 'Dans för hälsa', 'Meditation', 'Yoga på klipporna', 'Naturvandring', 'Cykeltur', 'Svamp och bär', 'Berguddens fyr', 'Fjäderägg', 'Båtmuseet', 'Havsdopp och bastu', 'Quiz och brädspel', 'Dart och biljard', 'Femkamp och disco'] },
 ]
 
 export const Route = createFileRoute('/hela-loimos')({
@@ -91,15 +91,8 @@ function WholeVenue() {
                 <div className="garden-book__text">
                   <p className="garden-book__eyebrow">Bygg er dag</p>
                   <h2 id="bygg-er-dag">Välj det ni vill ha med</h2>
-                  <p>Öppna en kategori för att se vad ni kan välja. Skicka förfrågan med det ni vill ha, så hör vi av oss inom två dagar.</p>
-                  <div className="venue-acc">
-                    {offer.map((g) => (
-                      <details key={g.title} className="pkg-panel__includes">
-                        <summary>{g.title}</summary>
-                        <ul>{g.items.map((i) => <li key={i}>{i}</li>)}</ul>
-                      </details>
-                    ))}
-                  </div>
+                  <p>Se vad ni kan välja till lokal, mat och aktiviteter. Skicka förfrågan med det ni vill ha, så hör vi av oss inom två dagar.</p>
+                  <OfferTabs />
                   <ul className="garden-book__list">
                     <li>
                       <div>
@@ -146,6 +139,34 @@ function WholeVenue() {
       </main>
       <SiteFooter />
     </>
+  )
+}
+
+// Flikar i stället för dragspel: innehållet har alltid samma höjd, så bilden bredvid hoppar inte.
+function OfferTabs() {
+  const [tab, setTab] = useState(0)
+  const keys = (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      const n = (tab + (e.key === 'ArrowRight' ? 1 : offer.length - 1)) % offer.length
+      setTab(n)
+      document.getElementById('flik-' + n)?.focus()
+    }
+  }
+  return (
+    <div className="venue-tabs">
+      <div role="tablist" aria-label="Det här kan ni välja" className="venue-tabs__list" onKeyDown={keys}>
+        {offer.map((g, i) => (
+          <button key={g.title} id={'flik-' + i} role="tab" type="button" aria-selected={tab === i} aria-controls={'flikpanel-' + i} tabIndex={tab === i ? 0 : -1} onClick={() => setTab(i)}>
+            {g.tab}
+          </button>
+        ))}
+      </div>
+      {offer.map((g, i) => (
+        <ul key={g.title} id={'flikpanel-' + i} role="tabpanel" aria-labelledby={'flik-' + i} hidden={tab !== i} className="venue-tabs__panel">
+          {g.items.map((it) => <li key={it}>{it}</li>)}
+        </ul>
+      ))}
+    </div>
   )
 }
 
