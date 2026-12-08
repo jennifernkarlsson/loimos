@@ -9,10 +9,11 @@ export const Route = createFileRoute('/upplevelser/')({
 
 // Sidan följer Figma-ramen "Upplevelser" på sidan Refined:
 // samma topp och intro som Bastuträdgård, sedan en panel per paket.
-const list = packages.filter((p) => p.bookable).sort((a, b) => a.order - b.order)
+const list = packages.filter((p) => p.bookable || p.listed).sort((a, b) => a.order - b.order)
 
 function nextDates(pkg) {
-  return pkg.dates
+  if (pkg.dateNote) return pkg.dateNote
+  const list = pkg.dates
     .filter((d) => d.left > 0)
     .slice(0, 3)
     .map((d) => {
@@ -20,6 +21,7 @@ function nextDates(pkg) {
       return `${s.day} ${s.month}`
     })
     .join(' · ')
+  return list ? 'Nästa datum: ' + list : ''
 }
 
 function Packages() {
@@ -76,7 +78,7 @@ function PackagePanel({ pkg, flip }) {
           <p className="garden-book__eyebrow">{pkg.label}</p>
           <h2 id={headingId}>{pkg.name}</h2>
           <p>{pkg.summary}</p>
-          {dates && <p className="pkg-panel__dates">Nästa datum: {dates}</p>}
+          {dates && <p className="pkg-panel__dates">{dates}</p>}
           <ul className="garden-book__list">
             {pkg.options.map((o) => (
               <li key={o.id}>
@@ -84,7 +86,11 @@ function PackagePanel({ pkg, flip }) {
                   <h3>{o.name}</h3>
                   <p>{o.price != null ? `${kr(o.price)} ${o.unit}` : o.unit}</p>
                 </div>
-                {o.request ? (
+                {o.request === 'foretag' ? (
+                  <Link to="/hela-loimos" search={{ typ: 'Företag' }} className="btn btn--light" aria-label={`Skicka förfrågan om ${pkg.name}`}>
+                    Skicka förfrågan
+                  </Link>
+                ) : o.request ? (
                   <Link to="/hela-loimos" search={{ typ: 'Annat' }} className="btn btn--light" aria-label={`Fråga om boende till ${pkg.name}`}>
                     Fråga om boende
                   </Link>
