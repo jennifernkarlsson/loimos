@@ -150,7 +150,9 @@ function BookingFlow({ typ, paket, datum, sort, val }) {
         {step === 1 ? (
           typ === 'paket'
             ? <Link to="/upplevelser/$paketId" params={{ paketId: pkg.id }} className="back">← Tillbaka till {pkg.name}</Link>
-            : <Link to="/" className="back">← Till startsidan</Link>
+            : typ === 'camping'
+              ? <Link to="/camping" className="back">← Tillbaka till Camping</Link>
+              : <Link to="/bastutradgard" className="back">← Tillbaka till Bastuträdgård</Link>
         ) : (
           <button type="button" className="back" onClick={() => go(step - 1)}>← {step === 2 ? 'Ändra ' + firstStep[typ].replace('Välj ', '') : 'Ändra uppgifter'}</button>
         )}

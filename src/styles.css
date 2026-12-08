@@ -547,3 +547,7 @@ button { font: inherit; color: inherit; }
   .pkg-panel .garden-book__list li { flex-wrap: wrap; }
 }
 .lead + .hint { margin-bottom: 16px; }
+
+/* Sidor i huvudmenyn har ingen tillbaka-länk (den aktiva menypunkten visar var man är).
+   Lite luft mellan sidhuvud och rubrik på mobil när länken inte längre ligger där. */
+@media (max-width: 760px) { .page-hero__text { margin-top: 16px; } }

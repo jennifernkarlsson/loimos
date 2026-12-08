@@ -19,9 +19,6 @@ function Bastutradgard() {
       <div className="page-hero">
         <SiteHeader variant="over" showCta={false} />
         <div className="page-hero__inner">
-          <Link to="/" className="page-hero__back">
-            <span aria-hidden="true">←</span> Till startsidan
-          </Link>
           <div className="page-hero__text">
             <p className="eyebrow eyebrow--orange">Bastuträdgård</p>
             <div>
