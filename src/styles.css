@@ -651,3 +651,13 @@ button { font: inherit; color: inherit; }
   .home-venue .garden-book__list .btn { width: 100%; }
 }
 .home-venue .garden-book__list .btn { white-space: nowrap; justify-content: center; }
+
+/* Sex menyval får inte plats bredvid loggan under ~1280 px: hamburgermeny från 1279 px och nedåt. */
+@media (max-width: 1279px) {
+  .header__toggle { display: block; }
+  .header__nav { display: none; position: absolute; top: 80px; left: 12px; right: 12px; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 20px; background: var(--dark); box-shadow: 0 12px 24px rgba(0,0,0,.3); }
+  .header__nav.is-open { display: flex; }
+  .header__nav a:not(.btn) { padding: 16px 0; border-bottom: 1px solid #3A2E24; }
+  .header__cta { margin-top: 16px; }
+}
+@media (min-width: 761px) and (max-width: 1279px) { .header__nav { left: auto; width: 360px; right: 64px; } }

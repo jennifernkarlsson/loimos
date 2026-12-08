@@ -4,7 +4,9 @@ import { Link } from '@tanstack/react-router'
 const menu = [
   { to: '/bastutradgard', label: 'Bastuträdgård' },
   { to: '/upplevelser', label: 'Upplevelser' },
+  { to: '/camping', label: 'Camping' },
   { to: '/event', label: 'Event' },
+  { to: '/hela-loimos', label: 'Hela Loimos' },
   { to: '/', hash: 'kontakt', label: 'Kontakta oss' },
 ]
 
