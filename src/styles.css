@@ -601,3 +601,18 @@ button { font: inherit; color: inherit; }
 .event-item__date, .event-item__price, .event-item__link { padding-top: 6px; }
 .event-item__text .event-item__desc { margin-top: 8px; max-width: 560px; line-height: 26px; color: var(--ink, #33261C); }
 .event-item__link { padding-top: 10px; }
+
+/* Event: alla textstorlekar, radhöjder och avstånd på 4/8-rutnätet (Figma 2026-12-08).
+   Närhet: etikett + rubrik (8), sedan text (16), sedan tid och pris (32).
+   I listan: titel + tid (4), sedan beskrivning (16). Pris och länk ligger på titelns rad (36). */
+.event-next .garden-book__eyebrow { margin: 0 0 8px; }
+.event-next h2 { margin: 0 0 16px; }
+.event-next .garden-book__text > p:not(.garden-book__eyebrow) { margin: 0 0 32px; line-height: 24px; }
+.event-next .garden-book__list li { padding: 16px 0; }
+.event-next .garden-book__list p { margin: 4px 0 0; }
+.event-item { padding: 32px 0; align-items: start; }
+.event-item__date { gap: 4px; padding-top: 0; }
+.event-item__text h3 { margin: 0 0 4px; }
+.event-item__text .event-item__desc { margin-top: 16px; line-height: 24px; }
+.event-item__price, .event-item__link { padding-top: 0; line-height: 36px; }
+.event-upcoming h2 { margin-bottom: 32px; }
