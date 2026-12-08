@@ -727,3 +727,6 @@ button { font: inherit; color: inherit; }
 .venue-tabs__panel li::before { content: '—'; color: #E0A46B; }
 @media (max-width: 760px) { .venue-tabs__panel { height: auto; grid-template-columns: 1fr; } }
 .venue-tabs__list button { white-space: nowrap; }
+/* Lokal och Mat: en kolumn. Aktiviteter (fler än 9): två kolumner. Höjden är densamma. */
+.venue-tabs__panel { grid-template-columns: 1fr; }
+.venue-tabs__panel--two { grid-template-columns: 1fr 1fr; }

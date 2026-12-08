@@ -162,7 +162,7 @@ function OfferTabs() {
         ))}
       </div>
       {offer.map((g, i) => (
-        <ul key={g.title} id={'flikpanel-' + i} role="tabpanel" aria-labelledby={'flik-' + i} hidden={tab !== i} className="venue-tabs__panel">
+        <ul key={g.title} id={'flikpanel-' + i} role="tabpanel" aria-labelledby={'flik-' + i} hidden={tab !== i} className={'venue-tabs__panel' + (g.items.length > 9 ? ' venue-tabs__panel--two' : '')}>
           {g.items.map((it) => <li key={it}>{it}</li>)}
         </ul>
       ))}
