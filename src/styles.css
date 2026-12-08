@@ -626,3 +626,10 @@ button { font: inherit; color: inherit; }
   .pkg-panel .garden-book__panel, .event-next .garden-book__panel { padding: 64px 24px; }
   .pkg-panel .garden-book__img, .event-next .garden-book__img { height: auto; min-height: 320px; }
 }
+
+/* Sidfoten följer toppmenyns kanter: 64 px på dator, 20 px på mobil (samma som .header). */
+.footer, .footer--slim { padding-left: 64px; padding-right: 64px; }
+@media (max-width: 760px) { .footer, .footer--slim { padding-left: 20px; padding-right: 20px; } }
+/* Paketknappar: alla lika långa, även på surfplatta. */
+.pkg-panel .garden-book__list .btn { width: 196px; min-width: 196px; }
+@media (max-width: 760px) { .pkg-panel .garden-book__list .btn { width: 100%; min-width: 0; } }
