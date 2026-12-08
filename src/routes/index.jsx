@@ -43,7 +43,7 @@ function Home() {
               </div>
             </article>
             <article className="card">
-              <img src="/images/kort-upplevelser.jpg" alt="Gnistor från en eld i mörkret" />
+              <img src="/images/kort-upplevelser.jpg" alt="Badtunna på ett trädäck i skogen, upplyst av ljusslingor och lyktor" />
               <div className="card__body">
                 <h3>Upplevelser</h3>
                 <p className="card__text">Paket med bastu, mat och tid i naturen på Holmön.</p>
@@ -51,7 +51,7 @@ function Home() {
               </div>
             </article>
             <article className="card">
-              <img src="/images/kort-hela-loimos.jpg" alt="Två personer vid en vedeldad badtunna i skogen" />
+              <img src="/images/kort-hela-loimos.jpg" alt="Långbordsmiddag under ljusslingor i en skog" />
               <div className="card__body">
                 <h3>Hela Loimos</h3>
                 <p className="card__text">Bröllop, företagsdagar och retreats vid havet. Vi hjälper dig skräddarsy ett paket.</p>
