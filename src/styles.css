@@ -633,3 +633,21 @@ button { font: inherit; color: inherit; }
 /* Paketknappar: alla lika långa, även på surfplatta. */
 .pkg-panel .garden-book__list .btn { width: 196px; min-width: 196px; }
 @media (max-width: 760px) { .pkg-panel .garden-book__list .btn { width: 100%; min-width: 0; } }
+
+/* Startsidan: Hela Loimos-panelen före kartan, samma regler som paket- och eventpanelerna. */
+.home-venue.garden-book { padding: 0 0 96px; }
+.home-venue .garden-book__panel { padding: 112px 96px; align-items: flex-start; }
+.home-venue .garden-book__img { height: 0; min-height: 100%; }
+.home-venue .garden-book__text > p:not(.garden-book__eyebrow) { margin: 0 0 32px; line-height: 24px; }
+.home-venue .garden-book__eyebrow { margin: 0 0 8px; }
+.home-venue h2 { margin: 0 0 16px; }
+.home-venue .garden-book__list .btn { width: 196px; }
+@media (max-width: 1100px) { .home-venue .garden-book__panel { padding: 96px 48px; } }
+@media (max-width: 760px) {
+  .home-venue.garden-book { padding-bottom: 64px; }
+  .home-venue .garden-book__panel { padding: 64px 24px; }
+  .home-venue .garden-book__img { height: auto; min-height: 320px; }
+  .home-venue .garden-book__list li { flex-direction: column; align-items: stretch; gap: 12px; }
+  .home-venue .garden-book__list .btn { width: 100%; }
+}
+.home-venue .garden-book__list .btn { white-space: nowrap; justify-content: center; }

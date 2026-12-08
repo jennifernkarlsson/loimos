@@ -51,13 +51,35 @@ function Home() {
               </div>
             </article>
             <article className="card">
-              <img src="/images/kort-hela-loimos.jpg" alt="Långbordsmiddag under ljusslingor i en skog" />
+              <img src="/images/kort-camping.jpg" alt="Tält i skogen under ljusslingor, med en lägereld framför" />
               <div className="card__body">
-                <h3>Hela Loimos</h3>
-                <p className="card__text">Bröllop, företagsdagar och retreats vid havet. Vi hjälper dig skräddarsy ett paket.</p>
-                <Link to="/hela-loimos" className="btn btn--outline-light">Skicka förfrågan</Link>
+                <h3>Camping</h3>
+                <p className="card__text">Tälta på gården nära bastun och havet. Dusch, utekök och grillplats ingår.</p>
+                <Link to="/camping" className="btn btn--outline-light">Läs mer om camping</Link>
               </div>
             </article>
+          </div>
+        </section>
+
+        {/* Hela Loimos (Figma: Startsida – förslag B2): samma panel som "Boka bastu", före kartan. */}
+        <section className="garden-book home-venue" aria-labelledby="hela-loimos">
+          <img className="garden-book__img" src="/images/kort-hela-loimos.jpg" alt="Långbordsmiddag under ljusslingor i en skog" />
+          <div className="garden-book__panel">
+            <div className="garden-book__blur" style={{ backgroundImage: "url('/images/kort-hela-loimos.jpg')" }} aria-hidden="true" />
+            <div className="garden-book__text">
+              <p className="garden-book__eyebrow">Hela Loimos</p>
+              <h2 id="hela-loimos">Boka hela gården</h2>
+              <p>Logen, bastun, stranden och boendet blir era för en dag eller en helg. Här firar ni bröllop och fester, eller samlar arbetslaget för möten, retreat och vildmat vid havet.</p>
+              <ul className="garden-book__list">
+                <li>
+                  <div>
+                    <h3>Pris efter önskemål</h3>
+                    <p>Svar inom två dagar</p>
+                  </div>
+                  <Link to="/hela-loimos" className="btn btn--light">Skicka förfrågan</Link>
+                </li>
+              </ul>
+            </div>
           </div>
         </section>
 
