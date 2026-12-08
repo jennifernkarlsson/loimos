@@ -49,7 +49,7 @@ function Packages() {
               <em>eller skräddarsytt för er</em>
             </h2>
             <hr />
-            <p>Holmön har mycket att ge: skog, hav, god mat och lugn. Vi har samlat det i paket med bastu, mat och tid i naturen. Varje paket bokas på utvalda datum.</p>
+            <p>Loimos har mycket att ge: skog, hav, god mat och lugn. Vi har samlat det i paket med bastu, mat och tid i naturen. Varje paket bokas på utvalda datum.</p>
             <p>Har ni andra önskemål? Vi skräddarsyr gärna ett paket efter er, till exempel för ett bröllop, en företagsdag eller ett kalas.</p>
             <Link to="/hela-loimos" className="btn btn--brown">Skräddarsy ett paket</Link>
           </div>
