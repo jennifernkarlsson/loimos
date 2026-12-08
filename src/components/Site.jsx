@@ -53,13 +53,6 @@ export function SiteFooter() {
           <p>Vedeldad bastu och kallbad på Holmön.</p>
         </div>
         <div>
-          <h2><Link to="/bastutradgard">Bastuträdgården</Link></h2>
-          <ul>
-            <li>Gemensam bastu 195 kr / pers</li>
-            <li>Hela bastun 1 400 kr</li>
-          </ul>
-        </div>
-        <div>
           <h2>Hitta hit</h2>
           <ul>
             <li>Loimos, Holmön</li>
