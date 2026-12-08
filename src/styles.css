@@ -616,3 +616,13 @@ button { font: inherit; color: inherit; }
 .event-item__text .event-item__desc { margin-top: 16px; line-height: 24px; }
 .event-item__price, .event-item__link { padding-top: 0; line-height: 36px; }
 .event-upcoming h2 { margin-bottom: 32px; }
+
+/* Paket- och eventpaneler (Figma 2026-12-08): samma luft över och under texten (112 px),
+   panelen blir så hög som innehållet och bilden fyller samma höjd. */
+.pkg-panel .garden-book__panel, .event-next .garden-book__panel { padding: 112px 96px; align-items: flex-start; }
+.pkg-panel .garden-book__img, .event-next .garden-book__img { height: 0; min-height: 100%; }
+@media (max-width: 1100px) { .pkg-panel .garden-book__panel, .event-next .garden-book__panel { padding: 96px 48px; } }
+@media (max-width: 760px) {
+  .pkg-panel .garden-book__panel, .event-next .garden-book__panel { padding: 64px 24px; }
+  .pkg-panel .garden-book__img, .event-next .garden-book__img { height: auto; min-height: 320px; }
+}
