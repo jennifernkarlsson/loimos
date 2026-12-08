@@ -564,3 +564,9 @@ button { font: inherit; color: inherit; }
 .footer__info { display: flex; gap: 72px; align-items: flex-start; }
 @media (max-width: 1000px) { .footer__info { gap: 48px; } }
 @media (max-width: 760px) { .footer__info { flex-direction: column; gap: 24px; } }
+
+/* Sidfot: märket lika högt som de två raderna bredvid (LOIMOS + underrubrik = 60 px). */
+.footer--slim .footer__brand { display: flex; align-items: center; gap: 16px; }
+.footer--slim .footer__brand .footer__logo { margin-bottom: 8px; line-height: 32px; }
+.footer__mark { width: 60px; height: 60px; flex: none; }
+.footer--slim .footer__brand p:not(.footer__logo) { line-height: 20px; }

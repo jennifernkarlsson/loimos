@@ -49,8 +49,11 @@ export function SiteFooter() {
     <footer className="footer footer--slim" id="kontakt">
       <div className="footer__row">
         <div className="footer__brand">
-          <p className="footer__logo">LOIMOS</p>
-          <p>Vedeldad bastu och kallbad på Holmön.</p>
+          <img className="footer__mark" src="/images/logo-mark.png" alt="" width="60" height="60" />
+          <div>
+            <p className="footer__logo">LOIMOS</p>
+            <p>Vedeldad bastu och kallbad på Holmön.</p>
+          </div>
         </div>
         <div className="footer__info">
         <div>
