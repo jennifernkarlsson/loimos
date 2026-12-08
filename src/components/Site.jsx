@@ -52,6 +52,7 @@ export function SiteFooter() {
           <p className="footer__logo">LOIMOS</p>
           <p>Vedeldad bastu och kallbad på Holmön.</p>
         </div>
+        <div className="footer__info">
         <div>
           <h2>Hitta hit</h2>
           <ul>
@@ -69,6 +70,7 @@ export function SiteFooter() {
         <div className="footer__social">
           <a href="https://instagram.com" aria-label="Loimos på Instagram">IG</a>
           <a href="https://facebook.com" aria-label="Loimos på Facebook">FB</a>
+        </div>
         </div>
       </div>
       <div className="footer__bottom">
