@@ -35,7 +35,7 @@ function Home() {
         <section className="section section--cream three-cards" id="bastu" aria-label="Det här kan du boka">
           <div className="container card-grid">
             <article className="card">
-              <img src="/images/bastu-stuga.jpg" alt="Röd bastustuga bland björkar, med en badtunna i trä framför" />
+              <img src="/images/kort-bastu.jpg" alt="Röd bastustuga bland björkar, med en badtunna i trä framför" />
               <div className="card__body">
                 <h3>Bastuträdgård</h3>
                 <p className="card__text">Vedeldad bastu för dig eller hela sällskapet, med kallbad intill.</p>
