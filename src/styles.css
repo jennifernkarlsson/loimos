@@ -652,15 +652,6 @@ button { font: inherit; color: inherit; }
 }
 .home-venue .garden-book__list .btn { white-space: nowrap; justify-content: center; }
 
-/* Sex menyval får inte plats bredvid loggan under ~1280 px: hamburgermeny från 1279 px och nedåt. */
-@media (max-width: 1279px) {
-  .header__toggle { display: block; }
-  .header__nav { display: none; position: absolute; top: 80px; left: 12px; right: 12px; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 20px; background: var(--dark); box-shadow: 0 12px 24px rgba(0,0,0,.3); }
-  .header__nav.is-open { display: flex; }
-  .header__nav a:not(.btn) { padding: 16px 0; border-bottom: 1px solid #3A2E24; }
-  .header__cta { margin-top: 16px; }
-}
-@media (min-width: 761px) and (max-width: 1279px) { .header__nav { left: auto; width: 360px; right: 64px; } }
 
 /* Startsidan (Figma B2, 2026-12-08): 64 px mellan sektionerna. */
 .tagline { padding-top: 64px; padding-bottom: 64px; }
@@ -668,3 +659,21 @@ button { font: inherit; color: inherit; }
 .home-venue.garden-book { padding: 0 0 64px; }
 .map { padding-top: 64px; padding-bottom: 64px; }
 @media (max-width: 760px) { .tagline, .section.three-cards { padding-block: 48px; } .home-venue.garden-book { padding-bottom: 48px; } .map { padding-block: 48px; } }
+
+/* Undermeny för Upplevelser (Paket, Camping, Hela Loimos). */
+.submenu { position: relative; }
+.submenu__toggle { display: inline-flex; align-items: center; gap: 8px; padding: 14px 0; background: none; border: 0; color: inherit; cursor: pointer; font: 500 12px/16px var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.submenu__toggle svg { transition: transform .2s; }
+.submenu.is-open .submenu__toggle svg { transform: rotate(180deg); }
+.submenu__toggle:hover, .submenu.is-active .submenu__toggle { color: var(--orange); }
+.submenu__list { display: none; }
+.submenu.is-open .submenu__list { display: flex; flex-direction: column; }
+@media (min-width: 761px) {
+  .submenu__list { position: absolute; top: 100%; left: -24px; min-width: 200px; padding: 8px 24px; background: var(--dark); box-shadow: 0 12px 24px rgba(0,0,0,.3); z-index: 30; }
+  .submenu__list a { padding: 12px 0 !important; border-bottom: 1px solid #3A2E24; }
+  .submenu__list a:last-child { border-bottom: 0; }
+}
+@media (max-width: 760px) {
+  .submenu__toggle { width: 100%; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #3A2E24; }
+  .submenu__list a { padding-left: 16px !important; }
+}

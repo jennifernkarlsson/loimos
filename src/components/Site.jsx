@@ -1,14 +1,49 @@
-import { useState } from 'react'
-import { Link } from '@tanstack/react-router'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useRouterState } from '@tanstack/react-router'
 
 const menu = [
   { to: '/bastutradgard', label: 'Bastuträdgård' },
-  { to: '/upplevelser', label: 'Upplevelser' },
-  { to: '/camping', label: 'Camping' },
+  {
+    label: 'Upplevelser',
+    children: [
+      { to: '/upplevelser', label: 'Paket' },
+      { to: '/camping', label: 'Camping' },
+      { to: '/hela-loimos', label: 'Hela Loimos' },
+    ],
+  },
   { to: '/event', label: 'Event' },
-  { to: '/hela-loimos', label: 'Hela Loimos' },
   { to: '/', hash: 'kontakt', label: 'Kontakta oss' },
 ]
+
+// Upplevelser fäller ut Paket, Camping och Hela Loimos: en meny under knappen på dator,
+// ett dragspel (accordion) i mobilmenyn. Stängs med Esc eller när man klickar utanför.
+function SubMenu({ item, onNavigate }) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef(null)
+  const path = useRouterState({ select: (s) => s.location.pathname })
+  const active = item.children.some((c) => path === c.to || path.startsWith(c.to + '/'))
+  useEffect(() => {
+    if (!open) return
+    const close = (e) => { if (!ref.current?.contains(e.target)) setOpen(false) }
+    const esc = (e) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('pointerdown', close)
+    document.addEventListener('keydown', esc)
+    return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', esc) }
+  }, [open])
+  return (
+    <div className={'submenu' + (open ? ' is-open' : '') + (active ? ' is-active' : '')} ref={ref}>
+      <button type="button" className="submenu__toggle" aria-expanded={open} aria-controls="undermeny-upplevelser" onClick={() => setOpen(!open)}>
+        {item.label}
+        <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+      </button>
+      <div className="submenu__list" id="undermeny-upplevelser">
+        {item.children.map((c) => (
+          <Link key={c.label} to={c.to} activeOptions={{ exact: true }} onClick={() => { setOpen(false); onNavigate() }}>{c.label}</Link>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 // Toppmeny. variant="over" ligger ovanpå en bild, "solid" har mörk bakgrund.
 export function SiteHeader({ variant = 'solid', showCta = true }) {
@@ -30,7 +65,9 @@ export function SiteHeader({ variant = 'solid', showCta = true }) {
         <i /><i /><i />
       </button>
       <nav id="huvudmeny" aria-label="Huvudmeny" className={open ? 'header__nav is-open' : 'header__nav'}>
-        {menu.map((m) => (
+        {menu.map((m) => m.children ? (
+          <SubMenu key={m.label} item={m} onNavigate={() => setOpen(false)} />
+        ) : (
           <Link key={m.label} to={m.to} hash={m.hash} onClick={() => setOpen(false)} activeOptions={{ exact: true, includeHash: true }}>
             {m.label}
           </Link>
