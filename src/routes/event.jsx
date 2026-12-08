@@ -91,6 +91,7 @@ function EventPage() {
                   <div className="event-item__text">
                     <h3>{e.title}</h3>
                     <p>{e.time} · {e.place}</p>
+                    <p className="event-item__desc">{e.text}</p>
                   </div>
                   <p className="event-item__price">{priceText(e)}</p>
                   <Action e={e} className="event-item__link">{e.cta} <span aria-hidden="true">→</span></Action>

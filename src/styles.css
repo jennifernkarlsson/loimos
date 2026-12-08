@@ -596,3 +596,8 @@ button { font: inherit; color: inherit; }
   .event-next .garden-book__list .btn { width: 100%; }
   .event-item { align-items: start; }
 }
+/* Kort beskrivning (två rader) per event; datum, pris och länk linjerar med rubriken. */
+.event-item { align-items: start; }
+.event-item__date, .event-item__price, .event-item__link { padding-top: 6px; }
+.event-item__text .event-item__desc { margin-top: 8px; max-width: 560px; line-height: 26px; color: var(--ink, #33261C); }
+.event-item__link { padding-top: 10px; }
