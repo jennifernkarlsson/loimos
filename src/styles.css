@@ -730,3 +730,12 @@ button { font: inherit; color: inherit; }
 /* Lokal och Mat: en kolumn. Aktiviteter (fler än 9): två kolumner. Höjden är densamma. */
 .venue-tabs__panel { grid-template-columns: 1fr; }
 .venue-tabs__panel--two { grid-template-columns: 1fr 1fr; }
+
+/* Event: innehållet under toppen max 1000 px brett och centrerat. */
+.event-next.garden-book, .event-upcoming { width: min(100% - 2 * var(--px), 1000px); }
+.event-next .garden-book__panel { padding-left: 64px; padding-right: 64px; }
+.event-item { grid-template-columns: 96px 1fr 160px 180px; gap: 32px; }
+@media (max-width: 900px) { .event-item { grid-template-columns: 96px 1fr; gap: 8px 24px; } }
+@media (max-width: 760px) { .event-next .garden-book__panel { padding-left: 24px; padding-right: 24px; } }
+.event-next .garden-book__list h3, .event-next .garden-book__list .btn { white-space: nowrap; }
+.event-next .garden-book__list .btn { padding-left: 24px; padding-right: 24px; }
