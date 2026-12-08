@@ -572,7 +572,7 @@ button { font: inherit; color: inherit; }
 .footer--slim .footer__brand p:not(.footer__logo) { line-height: 20px; }
 
 /* Event enligt Figma-ramen "Event" (2026-12-08): nästa event i en panel, resten i en lista. */
-.event-next.garden-book { padding: 96px 0 0; }
+.event-next.garden-book { padding: 64px 0 0; }
 .event-upcoming { width: min(100% - 2 * var(--px), var(--max)); margin: 0 auto; padding: 96px 0 120px; }
 .event-upcoming h2 { margin: 0 0 24px; font: 400 32px/44px var(--serif); text-transform: uppercase; color: #704032; }
 .event-upcoming ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(112, 64, 50, .2); }
