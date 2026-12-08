@@ -661,3 +661,10 @@ button { font: inherit; color: inherit; }
   .header__cta { margin-top: 16px; }
 }
 @media (min-width: 761px) and (max-width: 1279px) { .header__nav { left: auto; width: 360px; right: 64px; } }
+
+/* Startsidan (Figma B2, 2026-12-08): 64 px mellan sektionerna. */
+.tagline { padding-top: 64px; padding-bottom: 64px; }
+.section.three-cards { padding-block: 64px; }
+.home-venue.garden-book { padding: 0 0 64px; }
+.map { padding-top: 64px; padding-bottom: 64px; }
+@media (max-width: 760px) { .tagline, .section.three-cards { padding-block: 48px; } .home-venue.garden-book { padding-bottom: 48px; } .map { padding-block: 48px; } }
