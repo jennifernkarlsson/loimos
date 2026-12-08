@@ -5,6 +5,13 @@ import { saveBooking } from '../data/bookingStore'
 
 const occasions = ['Bröllop', 'Företag', 'Retreat', 'Familjefest', 'Annat']
 
+// Det man kan välja till en dag på Loimos (Figma: Hela Loimos – idé B).
+const offer = [
+  { title: 'Lokal och teknik', items: ['Dukning', 'Projektor och whiteboard', 'Stolar och bord', 'Högtalare och mikrofon', 'Öppen golvyta för rörelse', 'Sittplatser ute i naturen'] },
+  { title: 'Mat och dryck', items: ['Fika, frukt och snacks', 'Lunchbuffé', 'Något från grillen', 'Mat över öppen eld', 'Middag, två eller tre rätter', 'Öppen bar'] },
+  { title: 'Aktiviteter', items: ['Pizzabakning i vedugn med Zanichellis', 'Golf på sanden med coachning', 'Gruppövningar med dramapedagog', 'Kreativ konstworkshop', 'Skapande dansworkshop', 'Dans för hälsa', 'Meditation', 'Yoga på klipporna', 'Naturvandring och cykeltur', 'Svamp, bär eller vilda växter', 'Berguddens fyr, Fjäderägg och Båtmuseet', 'Havsdopp och bastubad', 'Quiz, dart, biljard och brädspel', 'Femkamp och disco'] },
+]
+
 export const Route = createFileRoute('/hela-loimos')({
   component: WholeVenue,
   validateSearch: (s) => ({ typ: occasions.includes(s.typ) ? s.typ : undefined }),
@@ -39,7 +46,7 @@ function WholeVenue() {
 
   return (
     <>
-      <SiteHeader />
+      {sent && <SiteHeader />}
       <main id="innehall">
         {sent ? (
           <section className="container narrow section confirm">
@@ -50,20 +57,66 @@ function WholeVenue() {
             <Link to="/" className="btn btn--dark">Till startsidan</Link>
           </section>
         ) : (
-          <div className="container section venue">
-            <div className="venue__info">
-              <Link to="/" className="back">← Till startsidan</Link>
-              <p className="eyebrow">Hela Loimos</p>
-              <h1>Boka hela gården</h1>
-              <p className="lead">För bröllop, jubileer, företagsdagar och retreats vid havet. Berätta vad ni planerar så återkommer vi inom två dagar med ett förslag.</p>
-              <img src="/images/hela-loimos.jpg" alt="" />
-              <h2 className="eyebrow">På gården finns</h2>
-              <ul className="includes includes--dark">
-                <li>Dansloge och dansbana</li><li>Fullt rustat restaurangkök</li><li>Utekök med grill och vedugn</li><li>Två scener</li><li>Bastu och kallbad</li><li>Strandnära</li>
-              </ul>
+          <>
+            <div className="page-hero">
+              <SiteHeader variant="over" showCta={false} />
+              <div className="page-hero__inner">
+                <div className="page-hero__text">
+                  <p className="eyebrow eyebrow--orange">Hela Loimos</p>
+                  <div>
+                    <h1>Boka hela Loimos</h1>
+                    <p className="page-hero__sub">För arbetslaget, bröllopet eller festen.</p>
+                  </div>
+                </div>
+              </div>
             </div>
+
+            <section className="garden-intro">
+              <div className="garden-intro__text">
+                <h2 className="garden-intro__title">
+                  För företaget,
+                  <em>en dag ute på Holmön</em>
+                </h2>
+                <hr />
+                <p>Ta med arbetslaget på en dag ute på Holmön. Kombinera arbete med återhämtning och roliga aktiviteter som stärker gruppen.</p>
+                <p>Vi skräddarsyr dagen efter era behov. Välj lokal, mat och aktiviteter nedan, så sätter vi ihop dagen åt er.</p>
+              </div>
+              <img className="garden-intro__img" src="/images/kort-hela-loimos.jpg" alt="Långbordsmiddag under ljusslingor i en skog" />
+            </section>
+
+            <section className="garden-book venue-panel" aria-labelledby="bygg-er-dag">
+              <img className="garden-book__img" src="/images/paket-foretag.jpg" alt="Kock som lagar mat över öppen eld framför ett tält" />
+              <div className="garden-book__panel">
+                <div className="garden-book__blur" style={{ backgroundImage: "url('/images/paket-foretag.jpg')" }} aria-hidden="true" />
+                <div className="garden-book__text">
+                  <p className="garden-book__eyebrow">Bygg er dag</p>
+                  <h2 id="bygg-er-dag">Välj det ni vill ha med</h2>
+                  <p>Öppna en kategori för att se vad ni kan välja. Skicka förfrågan med det ni vill ha, så hör vi av oss inom två dagar.</p>
+                  <div className="venue-acc">
+                    {offer.map((g) => (
+                      <details key={g.title} className="pkg-panel__includes">
+                        <summary>{g.title}</summary>
+                        <ul>{g.items.map((i) => <li key={i}>{i}</li>)}</ul>
+                      </details>
+                    ))}
+                  </div>
+                  <ul className="garden-book__list">
+                    <li>
+                      <div>
+                        <h3>Pris efter önskemål</h3>
+                        <p>Svar inom två dagar</p>
+                      </div>
+                      <a href="#forfragan" className="btn btn--light">Skicka förfrågan</a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <section className="venue-form" id="forfragan">
             <form className="venue__form form" onSubmit={submit} noValidate>
-              <h2>Intresseanmälan</h2>
+              <h2>Skicka förfrågan</h2>
+              <p className="hint">Berätta vad ni vill ha med, datum och hur många ni är.</p>
               <fieldset className="field">
                 <legend>Typ av tillfälle</legend>
                 <div className="chips" id="h-occasion" tabIndex={-1}>
@@ -84,10 +137,11 @@ function WholeVenue() {
                 <label htmlFor="h-message">Berätta mer <span className="optional">(valfritt)</span></label>
                 <textarea id="h-message" rows={4} placeholder="Mat, boende, aktiviteter …" value={v.message} onChange={(e) => set('message', e.target.value)} />
               </div>
-              <button type="submit" className="btn btn--orange btn--block">Skicka intresseanmälan</button>
+              <button type="submit" className="btn btn--orange btn--block">Skicka förfrågan</button>
               <p className="hint">Ingen bokning görs ännu. Vi kontaktar dig först.</p>
             </form>
-          </div>
+            </section>
+          </>
         )}
       </main>
       <SiteFooter />

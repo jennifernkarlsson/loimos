@@ -693,3 +693,22 @@ button { font: inherit; color: inherit; }
   .camping-panel .garden-book__img { height: auto; min-height: 320px; }
   .camping-panel .garden-book__list li { flex-direction: column; align-items: stretch; gap: 12px; }
 }
+
+/* Hela Loimos (Figma idé B): intro, en panel med dragspel, sedan formuläret. */
+.venue-panel.garden-book { padding: 0 0 64px; }
+.venue-panel .garden-book__panel { padding: 112px 96px; align-items: flex-start; }
+.venue-panel .garden-book__img { height: 0; min-height: 100%; }
+.venue-panel .garden-book__eyebrow { margin: 0 0 8px; }
+.venue-panel h2 { margin: 0 0 16px; }
+.venue-panel .garden-book__text > p:not(.garden-book__eyebrow) { margin: 0 0 32px; line-height: 24px; }
+.venue-acc { border-top: 1px solid rgba(244, 244, 244, .3); margin-bottom: 32px; }
+.venue-panel .garden-book__list .btn { padding-left: 24px; padding-right: 24px; white-space: nowrap; }
+.venue-form { width: min(100% - 2 * var(--px), 720px); margin: 0 auto; padding: 0 0 96px; scroll-margin-top: 24px; }
+@media (max-width: 1100px) { .venue-panel .garden-book__panel { padding: 96px 48px; } }
+@media (max-width: 760px) {
+  .venue-panel.garden-book { padding-bottom: 48px; }
+  .venue-panel .garden-book__panel { padding: 64px 24px; }
+  .venue-panel .garden-book__img { height: auto; min-height: 320px; }
+  .venue-panel .garden-book__list li { flex-direction: column; align-items: stretch; gap: 12px; }
+  .venue-form { padding-bottom: 64px; }
+}
