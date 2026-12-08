@@ -34,7 +34,7 @@ function Packages() {
           <div className="page-hero__text">
             <p className="eyebrow eyebrow--orange">Upplevelser</p>
             <div>
-              <h1>Upplevelser på Holmön</h1>
+              <h1>Upplevelser på Loimos</h1>
               <p className="page-hero__sub">Bastu, mat och tid i naturen, samlat i färdiga paket.</p>
             </div>
           </div>
