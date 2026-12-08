@@ -551,3 +551,11 @@ button { font: inherit; color: inherit; }
 /* Sidor i huvudmenyn har ingen tillbaka-länk (den aktiva menypunkten visar var man är).
    Lite luft mellan sidhuvud och rubrik på mobil när länken inte längre ligger där. */
 @media (max-width: 760px) { .page-hero__text { margin-top: 16px; } }
+
+/* Paketpanelerna: alla knappar lika breda och på en rad, så att de linjerar under varandra. */
+.pkg-panel .garden-book__list li > div { flex: 1; min-width: 0; }
+.pkg-panel .garden-book__list .btn { flex: 0 0 auto; min-width: 196px; white-space: nowrap; justify-content: center; text-align: center; }
+@media (max-width: 760px) {
+  .pkg-panel .garden-book__list li { flex-direction: column; align-items: stretch; gap: 12px; }
+  .pkg-panel .garden-book__list .btn { min-width: 0; width: 100%; }
+}
