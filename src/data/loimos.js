@@ -126,6 +126,7 @@ export const places = [
   { name: 'Yogastudion', x: 44.75, y: 24.8, img: 'plats-yogastudion.jpg', text: 'Yoga, meditation och rörelse i lugn takt. Ingår i flera av våra paket.', cta: 'Se paketen', to: '/upplevelser' },
   { name: 'Paviljongen', x: 45.83, y: 34.1, img: 'plats-paviljongen.jpg', text: 'Dansbana under tak för fest, musik och disco.', cta: 'Boka hela Loimos', to: '/hela-loimos' },
   { name: 'Logen', x: 67.58, y: 25.0, img: 'plats-logen.jpg', text: 'Dansloge med långbord och scen för middagar, möten och bröllop.', cta: 'Boka hela Loimos', to: '/hela-loimos' },
+  { name: 'Tältplatsen', x: 40.6, y: 83.0, img: 'plats-taltplatsen.jpg', text: 'Tälta på gräset mellan träden, med grillplatsen och havet nära.', cta: 'Boka tältplats', to: '/boka', search: { typ: 'camping' } },
   { name: 'Grillplatsen', x: 46.83, y: 69.9, img: 'plats-grillplatsen.jpg', text: 'Mat över öppen eld under bar himmel, nära tältplatserna.', cta: 'Boka camping', to: '/camping' },
   { name: 'Basturna', x: 58.83, y: 44.9, img: 'plats-basturna.jpg', text: 'Två vedeldade bastur inspirerade av Norrland och Japan.', cta: 'Läs mer om bastun', to: '/bastutradgard' },
   { name: 'Tjärnen', x: 67.75, y: 73.0, img: 'plats-tjarnen.jpg', text: 'Ett svalt dopp från bryggan mellan bastupassen.', cta: 'Boka bastu', to: '/bastutradgard' },
