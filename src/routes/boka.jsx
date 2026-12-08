@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { Counter, SiteFooter, SiteHeader, Stepper, Summary } from '../components/Site'
-import { camping, formatDate, getPackage, isFull, kr, sauna, shortDate, upcomingDays } from '../data/loimos'
+import { camping, formatDate, getOption, getPackage, isFull, kr, sauna, shortDate, upcomingDays } from '../data/loimos'
 import { saveBooking } from '../data/bookingStore'
 
 // Ett gemensamt bokningsflöde för bastu, upplevelsepaket och camping:
@@ -13,6 +13,7 @@ export const Route = createFileRoute('/boka')({
     paket: typeof s.paket === 'string' ? s.paket : undefined,
     datum: typeof s.datum === 'string' ? s.datum : undefined,
     sort: s.sort === 'hela' ? 'hela' : undefined,
+    val: typeof s.val === 'string' ? s.val : undefined,
   }),
   head: () => ({ meta: [{ title: 'Boka · Loimos' }] }),
 })
@@ -26,14 +27,18 @@ function nightsBetween(a, b) {
 }
 
 function Booking() {
-  const { typ, paket, datum, sort } = Route.useSearch()
+  const { typ, paket, datum, sort, val } = Route.useSearch()
   // key gör att flödet börjar om när man byter typ eller paket via menyn.
-  return <BookingFlow key={typ + (paket || '') + (sort || '')} typ={typ} paket={paket} datum={datum} sort={sort} />
+  return <BookingFlow key={typ + (paket || '') + (sort || '') + (val || '')} typ={typ} paket={paket} datum={datum} sort={sort} val={val} />
 }
 
-function BookingFlow({ typ, paket, datum, sort }) {
+function BookingFlow({ typ, paket, datum, sort, val }) {
   const navigate = useNavigate()
   const pkg = typ === 'paket' ? getPackage(paket) : null
+  // Valt prisalternativ, t.ex. Kalaset med provning. Faller tillbaka på paketets grundpris.
+  const opt = pkg && getOption(pkg, val)
+  const price = opt && opt.price != null && !opt.request ? opt.price : pkg?.price
+  const optName = opt && pkg.options.length > 1 && !opt.request ? opt.name : ''
   const [step, setStep] = useState(1)
   const [choice, setChoice] = useState({
     date: datum || '', time: '', kind: sort || 'gemensam', people: pkg?.fixedPeople || 2, arrive: '', leave: '',
@@ -72,13 +77,13 @@ function BookingFlow({ typ, paket, datum, sort }) {
       ['Pris', choice.kind === 'hela' ? kr(sauna.private.price) : `${choice.people} × ${kr(sauna.shared.price)}`],
     ]
   } else if (typ === 'paket') {
-    total = pkg.perPerson ? pkg.price * choice.people : pkg.price
-    title = pkg.name
+    total = pkg.perPerson ? price * choice.people : price
+    title = pkg.name + (optName ? ' · ' + optName : '')
     rows = [
-      ['Paket', pkg.name],
+      ['Paket', pkg.name + (optName ? ', ' + optName.toLowerCase() : '')],
       ['Datum', pkg.dates.find((d) => d.id === choice.date)?.label],
       ['Antal', choice.people + (choice.people === 1 ? ' person' : ' personer')],
-      ['Pris', pkg.perPerson ? `${choice.people} × ${kr(pkg.price)}` : `${kr(pkg.price)} ${pkg.unit}`],
+      ['Pris', pkg.perPerson ? `${choice.people} × ${kr(price)}` : `${kr(price)} ${pkg.unit}`],
     ]
   } else {
     total = camping.price * choice.people * nights
@@ -157,7 +162,7 @@ function BookingFlow({ typ, paket, datum, sort }) {
               <>
                 <h1>{titles[typ]}{pkg ? `: ${pkg.name}` : ''}</h1>
                 {typ === 'bastu' && <SaunaStep choice={choice} set={set} errors={errors} />}
-                {typ === 'paket' && <PackageStep pkg={pkg} choice={choice} set={set} errors={errors} />}
+                {typ === 'paket' && <PackageStep pkg={pkg} choice={choice} set={set} errors={errors} optName={optName} price={price} />}
                 {typ === 'camping' && <CampingStep choice={choice} set={set} errors={errors} />}
               </>
             )}
@@ -246,10 +251,11 @@ function SaunaStep({ choice, set, errors }) {
   )
 }
 
-function PackageStep({ pkg, choice, set, errors }) {
+function PackageStep({ pkg, choice, set, errors, optName, price }) {
   return (
     <>
       <p className="lead">{pkg.lead}</p>
+      {optName && <p className="hint">Du har valt: {optName}, {kr(price)} {pkg.unit}.</p>}
       <fieldset className="field-group">
         <legend>1. Välj datum</legend>
         <div className="date-list" id="f-date" tabIndex={-1}>

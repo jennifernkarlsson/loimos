@@ -1,47 +1,117 @@
-import { useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { PackageCard } from '../components/PackageCard'
-import { packages } from '../data/loimos'
+import { SiteFooter, SiteHeader } from '../components/Site'
+import { kr, packages, shortDate } from '../data/loimos'
 
 export const Route = createFileRoute('/upplevelser/')({
   component: Packages,
   head: () => ({ meta: [{ title: 'Upplevelser · Loimos' }] }),
 })
 
-const filters = ['Alla', 'För dig själv', 'För två', 'För gruppen', 'För företag']
+// Sidan följer Figma-ramen "Upplevelser" på sidan Refined:
+// samma topp och intro som Bastuträdgård, sedan en panel per paket.
+const list = packages.filter((p) => p.bookable).sort((a, b) => a.order - b.order)
+
+function nextDates(pkg) {
+  return pkg.dates
+    .filter((d) => d.left > 0)
+    .slice(0, 3)
+    .map((d) => {
+      const s = shortDate(d.id)
+      return `${s.day} ${s.month}`
+    })
+    .join(' · ')
+}
 
 function Packages() {
-  const [filter, setFilter] = useState('Alla')
-  const list = filter === 'Alla' ? packages : packages.filter((p) => p.audience === filter)
   return (
-    <main id="innehall">
-      <section className="intro-band">
-        <p className="eyebrow eyebrow--orange">Upplevelser</p>
-        <h1>En dag på ön, eller en natt</h1>
-        <p>Färdiga paket med bastu, mat och tid i naturen på Holmön. Välj ett datum och boka direkt, eller skicka en förfrågan om ni är många.</p>
-      </section>
-      <section className="section section--cream">
-        <div className="container">
-          <div className="filter-bar">
-            <div className="chips" role="group" aria-label="Filtrera upplevelser">
-              {filters.map((f) => (
-                <button key={f} type="button" className={'chip chip--small' + (filter === f ? ' is-selected' : '')} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>
-              ))}
+    <>
+      <div className="page-hero">
+        <SiteHeader variant="over" showCta={false} />
+        <div className="page-hero__inner">
+          <Link to="/" className="page-hero__back">
+            <span aria-hidden="true">←</span> Till startsidan
+          </Link>
+          <div className="page-hero__text">
+            <p className="eyebrow eyebrow--orange">Upplevelser</p>
+            <div>
+              <h1>Upplevelser på Holmön</h1>
+              <p className="page-hero__sub">Bastu, mat och tid i naturen, samlat i färdiga paket.</p>
             </div>
-            <p className="hint" aria-live="polite">{list.length} {list.length === 1 ? 'paket' : 'paket'}</p>
-          </div>
-          <div className="card-grid">
-            {list.map((p) => <PackageCard key={p.id} pkg={p} />)}
           </div>
         </div>
-      </section>
-      <section className="banner banner--plain">
-        <div className="banner__content">
-          <h2>Vill ni ha hela gården?</h2>
-          <p>Bröllop, jubileer, företagsdagar och retreats vid havet.</p>
-          <Link to="/hela-loimos" className="btn btn--light">Skicka intresseanmälan</Link>
+      </div>
+
+      <main id="innehall">
+        <section className="garden-intro">
+          <div className="garden-intro__text">
+            <h2 className="garden-intro__title">
+              Färdiga paket,
+              <em>eller skräddarsytt för er</em>
+            </h2>
+            <hr />
+            <p>Holmön har mycket att ge: skog, hav, god mat och lugn. Vi har samlat det i paket med bastu, mat och tid i naturen. Varje paket bokas på utvalda datum.</p>
+            <p>Har ni andra önskemål? Vi skräddarsyr gärna ett paket efter er, till exempel för ett bröllop, en företagsdag eller ett kalas.</p>
+            <Link to="/hela-loimos" className="btn btn--brown">Skräddarsy ett paket</Link>
+          </div>
+          <img className="garden-intro__img" src="/images/upplevelser-intro.jpg" alt="Dimmig sjö i soluppgång med en roddbåt vid en brygga" />
+        </section>
+
+        <div className="pkg-panels">
+          {list.map((pkg, i) => (
+            <PackagePanel key={pkg.id} pkg={pkg} flip={i % 2 === 1} />
+          ))}
         </div>
-      </section>
-    </main>
+      </main>
+      <SiteFooter />
+    </>
+  )
+}
+
+function PackagePanel({ pkg, flip }) {
+  const headingId = 'paket-' + pkg.id
+  const dates = nextDates(pkg)
+  return (
+    <section className={'garden-book pkg-panel' + (flip ? ' pkg-panel--flip' : '')} id={pkg.id} aria-labelledby={headingId}>
+      <img className="garden-book__img" src={pkg.image} alt="" loading="lazy" />
+      <div className="garden-book__panel">
+        <div className="garden-book__blur" style={{ backgroundImage: `url('${pkg.image}')` }} aria-hidden="true" />
+        <div className="garden-book__text">
+          <p className="garden-book__eyebrow">{pkg.label}</p>
+          <h2 id={headingId}>{pkg.name}</h2>
+          <p>{pkg.summary}</p>
+          {dates && <p className="pkg-panel__dates">Nästa datum: {dates}</p>}
+          <ul className="garden-book__list">
+            {pkg.options.map((o) => (
+              <li key={o.id}>
+                <div>
+                  <h3>{o.name}</h3>
+                  <p>{o.price != null ? `${kr(o.price)} ${o.unit}` : o.unit}</p>
+                </div>
+                {o.request ? (
+                  <Link to="/hela-loimos" search={{ typ: 'Annat' }} className="btn btn--light" aria-label={`Fråga om boende till ${pkg.name}`}>
+                    Fråga om boende
+                  </Link>
+                ) : (
+                  <Link
+                    to="/boka"
+                    search={{ typ: 'paket', paket: pkg.id, ...(pkg.options.length > 1 ? { val: o.id } : {}) }}
+                    className="btn btn--light"
+                    aria-label={`Välj datum för ${pkg.name}${pkg.options.length > 1 ? ', ' + o.name.toLowerCase() : ''}`}
+                  >
+                    Välj datum
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+          <details className="pkg-panel__includes">
+            <summary>Det här ingår</summary>
+            <ul>
+              {pkg.includes.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
   )
 }

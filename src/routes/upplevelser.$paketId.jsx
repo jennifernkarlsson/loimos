@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { createFileRoute, Link, notFound, useNavigate } from '@tanstack/react-router'
 import { PackageCard } from '../components/PackageCard'
+import { SiteFooter, SiteHeader } from '../components/Site'
 import { getPackage, kr, packages } from '../data/loimos'
 
 export const Route = createFileRoute('/upplevelser/$paketId')({
@@ -18,7 +19,7 @@ function PackagePage() {
   const navigate = useNavigate()
   const [date, setDate] = useState('')
   const [error, setError] = useState('')
-  const others = packages.filter((p) => p.id !== pkg.id).slice(0, 3)
+  const others = packages.filter((p) => p.id !== pkg.id && p.bookable).slice(0, 3)
 
   function next() {
     if (!date) { setError('Välj ett datum för att gå vidare.'); document.getElementById('datum')?.focus(); return }
@@ -26,6 +27,8 @@ function PackagePage() {
   }
 
   return (
+    <>
+    <SiteHeader />
     <main id="innehall">
       <section className="pkg-hero">
         <img src={pkg.image} alt="" />
@@ -84,5 +87,7 @@ function PackagePage() {
         </div>
       </section>
     </main>
+    <SiteFooter />
+    </>
   )
 }

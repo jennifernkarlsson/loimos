@@ -523,3 +523,27 @@ button { font: inherit; color: inherit; }
 .tagline { padding: 48px 24px; }
 .tagline p { margin: 0; font-size: 36px; line-height: 64px; }
 @media (max-width: 760px) { .tagline p { font-size: 28px; line-height: 40px; } }
+
+/* Upplevelser enligt Figma-ramen "Upplevelser" (2026-12-08):
+   en panel per paket i samma stil som "Boka bastu", bilden byter sida varannan gång. */
+.pkg-panels { display: grid; gap: 48px; padding-bottom: 120px; }
+.pkg-panel.garden-book { padding: 0; }
+.pkg-panel--flip .garden-book__img { order: 2; }
+.pkg-panel .garden-book__blur { background-position: center; background-size: cover; }
+.pkg-panel .garden-book__text > p:not(.garden-book__eyebrow) { margin: 0 0 20px; line-height: 24px; }
+.pkg-panel .garden-book__text > .pkg-panel__dates { margin: -4px 0 24px; font-size: 14px; line-height: 20px; color: #E0A46B; }
+.pkg-panel__includes { border-bottom: 1px solid rgba(244, 244, 244, .3); }
+.pkg-panel__includes summary { display: flex; justify-content: space-between; align-items: center; min-height: 64px; cursor: pointer; list-style: none; font: 500 16px/24px var(--sans); color: var(--light); }
+.pkg-panel__includes summary::-webkit-details-marker { display: none; }
+.pkg-panel__includes summary::after { content: '+'; font: 400 24px/24px var(--sans); color: #E0A46B; }
+.pkg-panel__includes[open] summary::after { content: '−'; }
+.pkg-panel__includes summary:focus-visible { outline: 2px solid #E0A46B; outline-offset: 4px; }
+.pkg-panel__includes ul { list-style: none; margin: 0; padding: 0 0 20px; display: grid; gap: 8px; }
+.pkg-panel__includes li { display: grid; grid-template-columns: 15px 1fr; gap: 12px; line-height: 24px; color: #F0E6DA; }
+.pkg-panel__includes li::before { content: '—'; color: #E0A46B; }
+@media (max-width: 760px) {
+  .pkg-panels { gap: 32px; padding-bottom: 64px; }
+  .pkg-panel--flip .garden-book__img { order: 0; }
+  .pkg-panel .garden-book__list li { flex-wrap: wrap; }
+}
+.lead + .hint { margin-bottom: 16px; }

@@ -14,7 +14,10 @@ export const packages = [
   {
     id: 'reset',
     name: 'Reset',
-    label: '1 dygn · övernattning',
+    label: 'Återhämtning · 1 dygn',
+    order: 1,
+    summary: 'Ett dygn för att landa. Vandra och cykla på ön, balansera nervsystemet med focusing somatics och svettas ut stressen i bastun.',
+    options: [{ id: 'dygn', name: 'Reset, ett dygn', price: 2400, unit: 'per person' }],
     audience: 'För dig själv',
     lead: 'Ett dygn för att landa i kroppen, med natur, rörelse och bastu.',
     text: 'Du vistas en dag i naturen, balanserar nervsystemet med focusing somatics och svettas ut all stress i den vedeldade bastun.',
@@ -30,7 +33,10 @@ export const packages = [
   {
     id: 'romantisk-getaway',
     name: 'Romantisk getaway',
-    label: '1 natt · för två',
+    label: 'För två · 1 natt',
+    order: 3,
+    summary: 'Lämna mobilerna på färjan i Norrfjärden. Ni får kamera, klocka och en bok för era minnen, och på Loimos väntar varm bastu och kallbad.',
+    options: [{ id: 'getaway', name: 'Getaway för två', price: 4250, unit: 'för två' }],
     audience: 'För två',
     lead: 'Lämna mobilerna på färjan och kom fram till en varm bastu.',
     text: 'Äventyret börjar redan i Norrfjärden. Ni lämnar mobilerna och får en digitalkamera, en klocka, ett spel och en bok att skriva ner era minnen i. På Holmön väntar en uppvärmd bastu, kallbad och ett mysigt boende.',
@@ -46,7 +52,13 @@ export const packages = [
   {
     id: 'kalaset-mitt-pa-dan',
     name: 'Kalaset mitt på dan',
-    label: 'Dagsutflykt · för gänget eller jobbet',
+    label: 'För gäng och arbetslag · dagstur',
+    order: 4,
+    summary: 'Starta festen till lunch. Guidad tur om öns natur och historia, sedan bastu, pizza och lunchbeat. Färjan hem går 16.45.',
+    options: [
+      { id: 'utan', name: 'Utan provning', price: 420, unit: 'per person' },
+      { id: 'provning', name: 'Med öl- eller ginprovning', price: 820, unit: 'per person' },
+    ],
     audience: 'För gruppen',
     lead: 'Starta festen till lunch och var hemma innan kvällen.',
     text: 'Ni kommer ut med morgonfärjan, får en guidad tur på ön och sedan väntar varm bastu, vedugnspizza och lunchdisco. Färjan hem går 16:45.',
@@ -61,7 +73,14 @@ export const packages = [
   {
     id: 'sot-tand',
     name: 'Söt tand',
-    label: 'Dagsutflykt · smaka på Holmön',
+    label: 'Mat och kultur · dagstur',
+    order: 2,
+    summary: 'Smaka på Holmön under en heldag. Börja med hemrökt sik på Båtmuseet och avsluta med middag över öppen eld på Loimos innan färjan går 18.45.',
+    options: [
+      { id: 'dagstur', name: 'Dagstur', price: 580, unit: 'per person' },
+      // Boendet har olika pris beroende på standard, så det går som förfrågan.
+      { id: 'boende', name: 'Med bastu och övernattning', price: null, unit: 'Pris efter val av boende', request: true },
+    ],
     audience: 'För dig själv',
     lead: 'Fyra smakstopp runt ön och middag över öppen eld på Loimos.',
     text: 'Börja på Båtmuseet med Kvarkens hemrökta sik, cykla vidare mellan smakstoppen och avsluta med middag över öppen eld innan färjan går hem 18:45.',
@@ -88,6 +107,9 @@ export const packages = [
 ]
 
 export const getPackage = (id) => packages.find((p) => p.id === id)
+
+// Paketet och valt prisalternativ (t.ex. Kalaset med eller utan provning).
+export const getOption = (pkg, id) => pkg?.options?.find((o) => o.id === id) || pkg?.options?.[0]
 
 export const events = [
   { id: 'e1', date: '2026-06-12', day: '12', weekday: 'FRE', month: 'Juni 2026', title: 'Pizza & bärs', time: '18:00', place: 'Uteköket', text: 'Vedugnspizza och lokal öl vid långbordet.', price: '250 kr', image: '/images/event-1.jpg' },

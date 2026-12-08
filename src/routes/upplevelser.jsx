@@ -1,13 +1,8 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router'
-import { SiteFooter, SiteHeader } from '../components/Site'
 
-// Gemensam ram för /upplevelser och /upplevelser/<paket>
+// Gemensam ram för /upplevelser och /upplevelser/<paket>.
+// Varje sida lägger själv till sidhuvud och sidfot, eftersom översikten
+// har sidhuvudet ovanpå den bruna toppen (som Bastuträdgård).
 export const Route = createFileRoute('/upplevelser')({
-  component: () => (
-    <>
-      <SiteHeader />
-      <Outlet />
-      <SiteFooter />
-    </>
-  ),
+  component: Outlet,
 })
