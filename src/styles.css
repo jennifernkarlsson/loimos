@@ -766,3 +766,6 @@ button { font: inherit; color: inherit; }
 
 /* 16 px mellan toppmenyn och etiketten (eyebrow) på undersidorna, som i Figma. */
 .page-hero__text { margin-top: 16px; }
+/* På breda skärmar är panelen centrerad (max 1200 px): texten följer panelens vänsterkant även där. */
+.split--intro { container-type: inline-size; }
+.split--intro .split__text { padding-left: max(var(--px), calc(50cqw - var(--max) / 2)); }
