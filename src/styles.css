@@ -739,3 +739,15 @@ button { font: inherit; color: inherit; }
 @media (max-width: 760px) { .event-next .garden-book__panel { padding-left: 24px; padding-right: 24px; } }
 .event-next .garden-book__list h3, .event-next .garden-book__list .btn { white-space: nowrap; }
 .event-next .garden-book__list .btn { padding-left: 24px; padding-right: 24px; }
+
+/* Boka-knapp längst till höger i menyn, med en meny över vad man kan boka. */
+.submenu--cta .submenu__toggle { padding: 14px 24px; border: 1px solid var(--light); color: var(--light); }
+.submenu--cta .submenu__toggle:hover, .submenu--cta.is-open .submenu__toggle { background: var(--light); color: var(--dark); }
+@media (min-width: 761px) { .submenu--cta .submenu__list { left: auto; right: 0; } }
+@media (max-width: 760px) {
+  .submenu--cta { margin-top: 16px; }
+  .submenu--cta .submenu__toggle { justify-content: space-between; border-bottom: 1px solid var(--light); }
+}
+/* Mobilmenyn får inte klippas av startsidans bild: hero klipper bara på bredden. */
+.hero { overflow: visible; overflow-x: clip; }
+@media (max-width: 760px) { .header__nav { max-height: calc(100vh - 96px); overflow-y: auto; } }

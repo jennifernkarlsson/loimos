@@ -15,13 +15,27 @@ const menu = [
   { to: '/', hash: 'kontakt', label: 'Kontakta oss' },
 ]
 
+// Boka-knappen längst till höger: välj vad du vill boka.
+const bookMenu = {
+  label: 'Boka',
+  id: 'boka',
+  children: [
+    { to: '/boka', search: { typ: 'bastu' }, label: 'Bastu' },
+    { to: '/upplevelser', label: 'Upplevelsepaket' },
+    { to: '/boka', search: { typ: 'camping' }, label: 'Tältplats' },
+    { to: '/event', label: 'Event' },
+    { to: '/hela-loimos', hash: 'forfragan', label: 'Hela Loimos' },
+  ],
+}
+
 // Upplevelser fäller ut Paket, Camping och Hela Loimos: en meny under knappen på dator,
 // ett dragspel (accordion) i mobilmenyn. Stängs med Esc eller när man klickar utanför.
-function SubMenu({ item, onNavigate }) {
+function SubMenu({ item, onNavigate, cta = false }) {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
   const path = useRouterState({ select: (s) => s.location.pathname })
-  const active = item.children.some((c) => path === c.to || path.startsWith(c.to + '/'))
+  const active = !cta && item.children.some((c) => path === c.to || path.startsWith(c.to + '/'))
+  const listId = 'undermeny-' + (item.id || 'upplevelser')
   useEffect(() => {
     if (!open) return
     const close = (e) => { if (!ref.current?.contains(e.target)) setOpen(false) }
@@ -31,14 +45,14 @@ function SubMenu({ item, onNavigate }) {
     return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', esc) }
   }, [open])
   return (
-    <div className={'submenu' + (open ? ' is-open' : '') + (active ? ' is-active' : '')} ref={ref}>
-      <button type="button" className="submenu__toggle" aria-expanded={open} aria-controls="undermeny-upplevelser" onClick={() => setOpen(!open)}>
+    <div className={'submenu' + (cta ? ' submenu--cta' : '') + (open ? ' is-open' : '') + (active ? ' is-active' : '')} ref={ref}>
+      <button type="button" className="submenu__toggle" aria-expanded={open} aria-controls={listId} onClick={() => setOpen(!open)}>
         {item.label}
         <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
       </button>
-      <div className="submenu__list" id="undermeny-upplevelser">
+      <div className="submenu__list" id={listId}>
         {item.children.map((c) => (
-          <Link key={c.label} to={c.to} activeOptions={{ exact: true }} onClick={() => { setOpen(false); onNavigate() }}>{c.label}</Link>
+          <Link key={c.label} to={c.to} search={c.search} hash={c.hash} activeOptions={{ exact: true }} onClick={() => { setOpen(false); onNavigate() }}>{c.label}</Link>
         ))}
       </div>
     </div>
@@ -46,7 +60,7 @@ function SubMenu({ item, onNavigate }) {
 }
 
 // Toppmeny. variant="over" ligger ovanpå en bild, "solid" har mörk bakgrund.
-export function SiteHeader({ variant = 'solid', showCta = true }) {
+export function SiteHeader({ variant = 'solid' }) {
   const [open, setOpen] = useState(false)
   return (
     <header className={'header header--' + variant}>
@@ -72,11 +86,7 @@ export function SiteHeader({ variant = 'solid', showCta = true }) {
             {m.label}
           </Link>
         ))}
-        {showCta && (
-          <Link to="/boka" search={{ typ: 'bastu' }} className="btn btn--outline-light header__cta" onClick={() => setOpen(false)}>
-            Boka bastu
-          </Link>
-        )}
+        <SubMenu item={bookMenu} cta onNavigate={() => setOpen(false)} />
       </nav>
     </header>
   )
