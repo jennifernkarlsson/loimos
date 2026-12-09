@@ -123,7 +123,7 @@ function MapSection() {
   return (
     <section className="map" id="karta" aria-labelledby="karta-rubrik">
       <h2 id="karta-rubrik">Utforska gården</h2>
-      <p className="map__lead">Följ med på en runda över gården, från de japaninspirerade basturna till dansbanan i paviljongen. Peka på en plats, så berättar vi mer.</p>
+      <p className="map__lead">Följ med på en runda över Loimos, från de japaninspirerade basturna till dansbanan i paviljongen. Peka på en plats, så berättar vi mer.</p>
       <div className="map__frame">
         <img src="/images/karta.jpg" alt="Tecknad karta över Loimos med stranden, logen, bastun, tjärnen och grillplatsen" />
         <ul className="map__pins">
@@ -153,6 +153,11 @@ function MapSection() {
           <li key={p.name}><Link to={p.to} search={p.search}>{p.name}</Link></li>
         ))}
       </ul>
+      {/* Lugn påminnelse om att boka (Figma: Påminnelse – Boka bastu). */}
+      <div className="map__cta">
+        <p>Hitta en ledig tid, så tänder vi elden.</p>
+        <Link to="/boka" search={{ typ: 'bastu' }} className="btn map__cta-btn">Boka bastu</Link>
+      </div>
     </section>
   )
 }

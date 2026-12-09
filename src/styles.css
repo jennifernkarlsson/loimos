@@ -790,3 +790,11 @@ button { font: inherit; color: inherit; }
   .split--intro { grid-template-columns: 1fr; }
   .tagline--end { padding-top: 48px; padding-bottom: 48px; }
 }
+
+/* Startsidan (Figma 2026-12-09): påminnelse under kartan och orange knappar i panelerna. */
+.map__cta { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 64px; text-align: center; }
+.map__cta p { margin: 0; font: italic 400 28px/36px var(--serif); color: #F0E6DA; }
+.map__cta-btn, .home-venue .garden-book__list .btn { background: #E78F3C; color: #20170F; }
+.map__cta-btn { padding: 16px 24px; }
+.map__cta-btn:hover, .home-venue .garden-book__list .btn:hover { background: #EFC395; color: #20170F; }
+@media (max-width: 760px) { .map__cta { margin-top: 48px; } .map__cta p { font-size: 24px; line-height: 32px; } }
