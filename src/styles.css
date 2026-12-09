@@ -765,3 +765,6 @@ button { font: inherit; color: inherit; }
 .split--intro .split__text { padding-left: calc(var(--px) + 96px); }
 @media (max-width: 1100px) { .split--intro .split__text { padding-left: calc(var(--px) + 48px); } }
 @media (max-width: 760px) { .split--intro .split__text { padding-left: calc(var(--px) + 24px); padding-right: calc(var(--px) + 24px); } }
+
+/* 16 px mellan toppmenyn och etiketten (eyebrow) på undersidorna, som i Figma. */
+.page-hero__text { margin-top: 16px; }
