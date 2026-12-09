@@ -17,7 +17,8 @@ export const Route = createFileRoute('/boka')({
     sort: s.sort === 'hela' ? 'hela' : undefined,
     val: typeof s.val === 'string' ? s.val : undefined,
     // v=g visar testvarianten G (Figma: Booking page G). Utan v visas den vanliga bokningen.
-    v: s.v === 'g' ? 'g' : undefined,
+    // v=ljus: standardbokningen med ljus textyta.
+    v: ['g', 'ljus'].includes(s.v) ? s.v : undefined,
   }),
   head: () => ({ meta: [{ title: 'Boka · Loimos' }] }),
 })
