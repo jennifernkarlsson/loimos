@@ -530,21 +530,9 @@ button { font: inherit; color: inherit; }
 .pkg-panel.garden-book { padding: 0; }
 .pkg-panel--flip .garden-book__img { order: 2; }
 .pkg-panel .garden-book__blur { background-position: center; background-size: cover; }
-.pkg-panel .garden-book__text > p:not(.garden-book__eyebrow) { margin: 0 0 20px; line-height: 24px; }
-.pkg-panel .garden-book__text > .pkg-panel__dates { margin: -4px 0 24px; font-size: 14px; line-height: 20px; color: #E0A46B; }
-.pkg-panel__includes { border-bottom: 1px solid rgba(244, 244, 244, .3); }
-.pkg-panel__includes summary { display: flex; justify-content: space-between; align-items: center; min-height: 64px; cursor: pointer; list-style: none; font: 500 16px/24px var(--sans); color: var(--light); }
-.pkg-panel__includes summary::-webkit-details-marker { display: none; }
-.pkg-panel__includes summary::after { content: '+'; font: 400 24px/24px var(--sans); color: #E0A46B; }
-.pkg-panel__includes[open] summary::after { content: '−'; }
-.pkg-panel__includes summary:focus-visible { outline: 2px solid #E0A46B; outline-offset: 4px; }
-.pkg-panel__includes ul { list-style: none; margin: 0; padding: 0 0 20px; display: grid; gap: 8px; }
-.pkg-panel__includes li { display: grid; grid-template-columns: 15px 1fr; gap: 12px; line-height: 24px; color: #F0E6DA; }
-.pkg-panel__includes li::before { content: '—'; color: #E0A46B; }
 @media (max-width: 760px) {
   .pkg-panels { gap: 32px; padding-bottom: 64px; }
   .pkg-panel--flip .garden-book__img { order: 0; }
-  .pkg-panel .garden-book__list li { flex-wrap: wrap; }
 }
 .lead + .hint { margin-bottom: 16px; }
 
@@ -552,13 +540,6 @@ button { font: inherit; color: inherit; }
    Lite luft mellan sidhuvud och rubrik på mobil när länken inte längre ligger där. */
 @media (max-width: 760px) { .page-hero__text { margin-top: 16px; } }
 
-/* Paketpanelerna: alla knappar lika breda och på en rad, så att de linjerar under varandra. */
-.pkg-panel .garden-book__list li > div { flex: 1; min-width: 0; }
-.pkg-panel .garden-book__list .btn { flex: 0 0 auto; min-width: 196px; white-space: nowrap; justify-content: center; text-align: center; }
-@media (max-width: 760px) {
-  .pkg-panel .garden-book__list li { flex-direction: column; align-items: stretch; gap: 12px; }
-  .pkg-panel .garden-book__list .btn { min-width: 0; width: 100%; }
-}
 
 /* Sidfot (Figma 2026-12-08): Loimos till vänster, övrig info samlad till höger med 72 px mellanrum. */
 .footer__info { display: flex; gap: 72px; align-items: flex-start; }
@@ -630,9 +611,6 @@ button { font: inherit; color: inherit; }
 /* Sidfoten följer toppmenyns kanter: 64 px på dator, 20 px på mobil (samma som .header). */
 .footer, .footer--slim { padding-left: 64px; padding-right: 64px; }
 @media (max-width: 760px) { .footer, .footer--slim { padding-left: 20px; padding-right: 20px; } }
-/* Paketknappar: alla lika långa, även på surfplatta. */
-.pkg-panel .garden-book__list .btn { width: 196px; min-width: 196px; }
-@media (max-width: 760px) { .pkg-panel .garden-book__list .btn { width: 100%; min-width: 0; } }
 
 /* Startsidan: Hela Loimos-panelen före kartan, samma regler som paket- och eventpanelerna. */
 .home-venue.garden-book { padding: 0 0 96px; }
@@ -1121,3 +1099,23 @@ button { font: inherit; color: inherit; }
 .bk--ljus .bk__back { border-color: rgba(32, 23, 15, .6); color: var(--ink); }
 .bk--ljus .bk__back:hover { background: rgba(255, 255, 255, .6); border-color: var(--ink); }
 .bk--ljus .bk-link:hover { color: var(--ink); }
+
+/* ===== Paketkort (Figma: Paket – Alternativ v4b): upplevelse, linje, pris och en knapp ===== */
+.pkg-panel .garden-book__panel { min-height: 588px; padding: 80px; align-items: center; }
+.pkg-panel .garden-book__panel::after { background: rgba(32, 23, 15, .75); }
+.pkg-panel .garden-book__text { max-width: 440px; }
+.pkg-panel .garden-book__eyebrow { margin: 0 0 12px; color: #C9B8A3; }
+.pkg-panel.garden-book h2 { margin: 0 0 16px; font: 400 40px/48px var(--serif); }
+.pkg-panel .garden-book__text > .pkg-panel__summary { margin: 0; line-height: 24px; }
+.pkg-panel__book { margin-top: 32px; padding-top: 32px; border-top: 1px solid rgba(244, 244, 244, .3); }
+.pkg-panel__book p { margin: 0; }
+.pkg-panel__book .pkg-panel__price { margin: 0 0 4px; font-size: 20px; line-height: 28px; }
+.pkg-panel__btn { margin-top: 24px; min-width: 196px; background: #E78F3C; color: #20170F; white-space: nowrap; }
+.pkg-panel__btn:hover { background: #EFC395; color: #20170F; }
+@media (max-width: 1100px) { .pkg-panel .garden-book__panel { padding: 64px 48px; } }
+@media (max-width: 760px) {
+  .pkg-panel .garden-book__panel { min-height: 0; padding: 48px 24px; }
+  .pkg-panel.garden-book h2 { font-size: 32px; line-height: 40px; }
+  .pkg-panel__btn { width: 100%; }
+}
+.bk-includes { margin: 0; padding: 0 0 0 20px; display: grid; gap: 4px; font-size: 16px; line-height: 24px; }

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { SiteFooter, SiteHeader } from '../components/Site'
-import { kr, packages, shortDate } from '../data/loimos'
+import { kr, packages } from '../data/loimos'
 
 export const Route = createFileRoute('/upplevelser/')({
   component: Packages,
@@ -11,17 +11,10 @@ export const Route = createFileRoute('/upplevelser/')({
 // samma topp och intro som Bastuträdgård, sedan en panel per paket.
 const list = packages.filter((p) => p.bookable || p.listed).sort((a, b) => a.order - b.order)
 
-function nextDates(pkg) {
-  if (pkg.dateNote) return pkg.dateNote
-  const list = pkg.dates
-    .filter((d) => d.left > 0)
-    .slice(0, 3)
-    .map((d) => {
-      const s = shortDate(d.id)
-      return `${s.day} ${s.month}`
-    })
-    .join(' · ')
-  return list ? 'Nästa datum: ' + list : ''
+// "Från" visas när paketet har flera alternativ. Själva valet görs i bokningen.
+function priceText(pkg) {
+  if (pkg.price == null) return 'Pris på förfrågan'
+  return `${pkg.options.length > 1 ? 'Från ' : ''}${kr(pkg.price)} ${pkg.unit}`
 }
 
 function Packages() {
@@ -68,51 +61,28 @@ function Packages() {
 
 function PackagePanel({ pkg, flip }) {
   const headingId = 'paket-' + pkg.id
-  const dates = nextDates(pkg)
   return (
     <section className={'garden-book pkg-panel' + (flip ? ' pkg-panel--flip' : '')} id={pkg.id} aria-labelledby={headingId}>
       <img className="garden-book__img" src={pkg.image} alt="" loading="lazy" />
       <div className="garden-book__panel">
         <div className="garden-book__blur" style={{ backgroundImage: `url('${pkg.image}')` }} aria-hidden="true" />
         <div className="garden-book__text">
-          <p className="garden-book__eyebrow">{pkg.label}</p>
+          <p className="garden-book__eyebrow">{pkg.cardLabel || pkg.label}</p>
           <h2 id={headingId}>{pkg.name}</h2>
-          <p>{pkg.summary}</p>
-          {dates && <p className="pkg-panel__dates">{dates}</p>}
-          <ul className="garden-book__list">
-            {pkg.options.map((o) => (
-              <li key={o.id}>
-                <div>
-                  <h3>{o.name}</h3>
-                  <p>{o.price != null ? `${kr(o.price)} ${o.unit}` : o.unit}</p>
-                </div>
-                {o.request === 'foretag' ? (
-                  <Link to="/hela-loimos" search={{ typ: 'Företag' }} className="btn btn--light" aria-label={`Skicka förfrågan om ${pkg.name}`}>
-                    Skicka förfrågan
-                  </Link>
-                ) : o.request ? (
-                  <Link to="/hela-loimos" search={{ typ: 'Annat' }} className="btn btn--light" aria-label={`Fråga om boende till ${pkg.name}`}>
-                    Fråga om boende
-                  </Link>
-                ) : (
-                  <Link
-                    to="/boka"
-                    search={{ typ: 'paket', paket: pkg.id, ...(pkg.options.length > 1 ? { val: o.id } : {}) }}
-                    className="btn btn--light"
-                    aria-label={`Välj datum för ${pkg.name}${pkg.options.length > 1 ? ', ' + o.name.toLowerCase() : ''}`}
-                  >
-                    Välj datum
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ul>
-          <details className="pkg-panel__includes">
-            <summary>Det här ingår</summary>
-            <ul>
-              {pkg.includes.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          </details>
+          <p className="pkg-panel__summary">{pkg.summary}</p>
+          <div className="pkg-panel__book">
+            <p className="pkg-panel__price">{priceText(pkg)}</p>
+            <p>{pkg.cardIncludes}</p>
+            {pkg.bookable ? (
+              <Link to="/boka" search={{ typ: 'paket', paket: pkg.id }} className="btn pkg-panel__btn" aria-label={`Välj datum för ${pkg.name}`}>
+                Välj datum
+              </Link>
+            ) : (
+              <Link to="/hela-loimos" search={{ typ: 'Företag' }} className="btn pkg-panel__btn" aria-label={`Skicka förfrågan om ${pkg.name}`}>
+                Skicka förfrågan
+              </Link>
+            )}
+          </div>
         </div>
       </div>
     </section>

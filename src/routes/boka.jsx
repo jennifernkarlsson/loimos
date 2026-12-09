@@ -81,14 +81,16 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
   const navigate = useNavigate()
   const pkg = typ === 'paket' ? getPackage(paket) : null
   const ev = typ === 'event' ? getEvent(event) : null
-  // Valt prisalternativ, t.ex. Kalaset med provning. Faller tillbaka på paketets grundpris.
-  const opt = pkg && getOption(pkg, val)
-  const price = opt && opt.price != null && !opt.request ? opt.price : pkg?.price
-  const optName = opt && pkg.options.length > 1 && !opt.request ? opt.name : ''
   const [step, setStep] = useState(1)
   const [choice, setChoice] = useState({
     date: datum || '', time: '', kind: sort || 'gemensam', people: pkg?.fixedPeople || 2, arrive: '', leave: '',
+    // Förvalt: alternativet i länken, annars det första som går att boka.
+    opt: val || pkg?.options?.find((o) => !o.request)?.id || '',
   })
+  // Valt prisalternativ, t.ex. Kalaset med provning. Faller tillbaka på paketets grundpris.
+  const opt = pkg && getOption(pkg, choice.opt)
+  const price = opt && opt.price != null && !opt.request ? opt.price : pkg?.price
+  const optName = opt && pkg.options.length > 1 && !opt.request ? opt.name : ''
   const [contact, setContact] = useState({ name: '', email: '', phone: '', message: '', terms: false })
   const [errors, setErrors] = useState({})
 
@@ -235,7 +237,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
     : step === 2
       ? { label: 'Granska bokningen', onClick: () => go(3) }
       : { label: 'Bekräfta bokning', onClick: confirm }
-  const heading = step === 1 ? (g && typ === 'bastu' ? 'Hur vill du basta?' : stepTitles[typ]) : step === 2 ? 'Dina uppgifter' : 'Stämmer allt?'
+  const heading = step === 1 ? (g && typ === 'bastu' ? 'Hur vill du basta?' : typ === 'paket' && pkg.options.filter((o) => !o.request).length > 1 ? 'Välj alternativ och datum' : stepTitles[typ]) : step === 2 ? 'Dina uppgifter' : 'Stämmer allt?'
   const factLine = facts.filter(([k, v]) => k !== 'Plats' && v).map(([, v]) => v).join(' · ')
 
   return (
@@ -247,7 +249,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
 
       {step === 1 && typ === 'bastu' && !g && <SaunaStep choice={choice} set={set} setChoice={setChoice} errors={errors} />}
       {step === 1 && typ === 'bastu' && g && <SaunaStepG choice={choice} set={set} setChoice={setChoice} errors={errors} />}
-      {step === 1 && typ === 'paket' && <PackageStep pkg={pkg} choice={choice} set={set} errors={errors} optName={optName} price={price} />}
+      {step === 1 && typ === 'paket' && <PackageStep pkg={pkg} choice={choice} set={set} errors={errors} />}
       {step === 1 && typ === 'camping' && <CampingStep choice={choice} set={set} errors={errors} />}
       {step === 1 && typ === 'event' && <EventStep ev={ev} choice={choice} set={set} />}
       {step === 2 && <ContactStep contact={contact} setContact={setContact} errors={errors} setErrors={setErrors} />}
@@ -382,12 +384,32 @@ function SaunaStep({ choice, set, setChoice, errors }) {
   )
 }
 
-function PackageStep({ pkg, choice, set, errors, optName, price }) {
+function PackageStep({ pkg, choice, set, errors }) {
+  const options = pkg.options.filter((o) => !o.request)
+  const request = pkg.options.find((o) => o.request)
   return (
     <>
-      {optName && <p className="bk-hint">Du har valt {optName.toLowerCase()}, {kr(price)} {pkg.unit}.</p>}
+      {options.length > 1 && (
+        <fieldset className="bk-group">
+          <legend className="bk-label">Välj alternativ</legend>
+          <div className="bk-rows">
+            {options.map((o) => (
+              <label key={o.id} className={'bk-row' + (choice.opt === o.id ? ' is-selected' : '')}>
+                <input type="radio" name="alternativ" value={o.id} checked={choice.opt === o.id} onChange={() => set('opt', o.id)} />
+                <span className="bk-row__title">{o.name}</span>
+                <span className="bk-row__sub">{kr(o.price)} {o.unit}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      {request && (
+        <p className="bk-hint">
+          {request.name}? {request.unit}. <Link to="/hela-loimos" search={{ typ: 'Annat' }} className="bk-link">Fråga om boende</Link>
+        </p>
+      )}
       <fieldset className="bk-group">
-        <legend className="sr-only">Välj datum</legend>
+        <legend className={options.length > 1 ? 'bk-label' : 'sr-only'}>Välj datum</legend>
         <div className="bk-rows" id="f-date" tabIndex={-1}>
           {pkg.dates.map((d) => (
             <label key={d.id} className={'bk-row' + (choice.date === d.id ? ' is-selected' : '') + (d.left === 0 ? ' is-full' : '')}>
@@ -404,6 +426,10 @@ function PackageStep({ pkg, choice, set, errors, optName, price }) {
       ) : (
         <Counter label="Antal personer" value={choice.people} max={12} onChange={(v) => set('people', v)} />
       )}
+      <div>
+        <p className="bk-label">Det här ingår</p>
+        <ul className="bk-includes">{pkg.includes.map((item) => <li key={item}>{item}</li>)}</ul>
+      </div>
     </>
   )
 }
