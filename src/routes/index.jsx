@@ -123,7 +123,7 @@ function MapSection() {
   return (
     <section className="map" id="karta" aria-labelledby="karta-rubrik">
       <h2 id="karta-rubrik">Utforska gården</h2>
-      <p className="map__lead">Håll pekaren över en plats för att läsa mer, eller klicka dig vidare till bilder och bokning.</p>
+      <p className="map__lead">Följ med på en runda över gården, från bastun vid vattnet till elden i uteköket. Peka på en plats, så berättar vi mer.</p>
       <div className="map__frame">
         <img src="/images/karta.jpg" alt="Tecknad karta över Loimos med stranden, logen, bastun, tjärnen och grillplatsen" />
         <ul className="map__pins">
