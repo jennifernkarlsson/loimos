@@ -31,16 +31,30 @@ function Home() {
           <img className="split__img" src="/images/intro.jpg" alt="Bara fötter som kliver över en mossig sten bland ormbunkar i skogen" />
         </section>
 
+        {/* Bastuträdgård (Figma: Startsida – med Bastuträdgård-panel): samma panel som Hela Loimos, bilden till höger. */}
+        <section className="garden-book home-venue home-sauna" aria-labelledby="bastutradgard">
+          <img className="garden-book__img" src="/images/bastu-stuga.jpg" alt="Röd bastustuga bland björkar, med en badtunna i trä framför" />
+          <div className="garden-book__panel">
+            <div className="garden-book__blur" style={{ backgroundImage: "url('/images/bastu-stuga.jpg')" }} aria-hidden="true" />
+            <div className="garden-book__text">
+              <p className="garden-book__eyebrow">Bastuträdgård</p>
+              <h2 id="bastutradgard">Vedeldad bastu vid havet</h2>
+              <p>Värm upp i den vedeldade bastun, doppa dig i kallbadet och samlas kring elden efteråt. Kom själv eller boka hela bastun till ditt sällskap.</p>
+              <ul className="garden-book__list">
+                <li>
+                  <div>
+                    <h3>Från 195 kr</h3>
+                    <p>per person och pass</p>
+                  </div>
+                  <Link to="/boka" search={{ typ: 'bastu' }} className="btn btn--light">Välj tid</Link>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
         <section className="section section--cream three-cards" id="bastu" aria-label="Det här kan du boka">
           <div className="container card-grid">
-            <article className="card">
-              <img src="/images/kort-bastu.jpg" alt="Röd bastustuga bland björkar, med en badtunna i trä framför" />
-              <div className="card__body">
-                <h3>Bastuträdgård</h3>
-                <p className="card__text">Vedeldad bastu för dig eller hela sällskapet, med kallbad intill.</p>
-                <Link to="/bastutradgard" className="btn btn--outline-light">Läs mer om bastu</Link>
-              </div>
-            </article>
             <article className="card">
               <img src="/images/kort-upplevelser.jpg" alt="Badtunna på ett trädäck i skogen, upplyst av ljusslingor och lyktor" />
               <div className="card__body">
@@ -55,6 +69,14 @@ function Home() {
                 <h3>Camping</h3>
                 <p className="card__text">Tälta på gården nära bastun och havet. Dusch, utekök och grillplats ingår.</p>
                 <Link to="/camping" className="btn btn--outline-light">Läs mer om camping</Link>
+              </div>
+            </article>
+            <article className="card">
+              <img src="/images/event-musik-pa-sanden.jpg" alt="Sanddyner med strandråg vid havet i kvällsljus" />
+              <div className="card__body">
+                <h3>Event</h3>
+                <p className="card__text">Musik, mat och dans året runt. Se vad som händer på gården.</p>
+                <Link to="/event" className="btn btn--outline-light">Se alla event</Link>
               </div>
             </article>
           </div>

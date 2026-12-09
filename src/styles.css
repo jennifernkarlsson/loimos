@@ -751,3 +751,12 @@ button { font: inherit; color: inherit; }
 /* Mobilmenyn får inte klippas av startsidans bild: hero klipper bara på bredden. */
 .hero { overflow: visible; overflow-x: clip; }
 @media (max-width: 760px) { .header__nav { max-height: calc(100vh - 96px); overflow-y: auto; } }
+
+/* Startsidan: Bastuträdgård-panelen ovanför småkorten, bilden till höger. */
+.home-sauna.garden-book { padding: 64px 0 0; }
+.home-sauna .garden-book__img { order: 2; }
+@media (max-width: 760px) { .home-sauna.garden-book { padding-top: 48px; } .home-sauna .garden-book__img { order: 0; } }
+
+/* Boka i menyn: samma beiga kontrastfärg som de andra knapparna när man hovrar eller öppnar den. */
+.submenu--cta .submenu__toggle:hover, .submenu--cta.is-open .submenu__toggle { background: var(--cream); border-color: var(--cream); color: #282828; }
+.submenu--cta .submenu__toggle:hover, .submenu--cta.is-open .submenu__toggle { background: #EFC395; border-color: #EFC395; color: var(--dark); }
