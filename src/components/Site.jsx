@@ -195,7 +195,7 @@ export function PageIntro({ eyebrow, title, children }) {
 // ===== Bokning i panel (Figma: Booking page A) =====
 // Hero överst och en panel med bild till vänster och mörk textyta till höger, som bokningspanelerna
 // på Bastuträdgård och Upplevelser. Används av /boka och /bekraftelse.
-export function BookingShell({ title, sub, image, imageAlt, children }) {
+export function BookingShell({ title, sub, image, imageAlt, variant, children }) {
   return (
     <>
       <div className="page-hero">
@@ -210,7 +210,7 @@ export function BookingShell({ title, sub, image, imageAlt, children }) {
           </div>
         </div>
       </div>
-      <main id="innehall" className="bk">
+      <main id="innehall" className={'bk' + (variant ? ' bk--' + variant : '')}>
         <img className="bk__img" src={image} alt={imageAlt} />
         <div className="bk__panel">{children}</div>
       </main>
@@ -242,6 +242,23 @@ export function BookingSummary({ title, total, facts, breakdown, onEdit, editLab
           {onEdit && <button type="button" className="bk-link" onClick={onEdit}>{editLabel || 'Ändra'}</button>}
         </div>
       )}
+    </section>
+  )
+}
+
+// Variant G: sammanfattningen som en rad mellan två linjer, utan ruta.
+export function BookingSummaryLine({ title, total, line, breakdown, onEdit, editLabel }) {
+  return (
+    <section className="bkg-sum" aria-label="Din bokning">
+      <div>
+        <h3 className="bkg-sum__title">{title}</h3>
+        {line && <p className="bkg-sum__line">{line}</p>}
+        {onEdit && <button type="button" className="bk-link" onClick={onEdit}>{editLabel || 'Ändra'}</button>}
+      </div>
+      <div className="bkg-sum__price">
+        <p className="bkg-sum__total"><span className="sr-only">Totalt </span>{total}</p>
+        {breakdown && <p className="bkg-sum__breakdown">{breakdown}</p>}
+      </div>
     </section>
   )
 }

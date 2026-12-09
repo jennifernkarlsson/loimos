@@ -1041,3 +1041,57 @@ button { font: inherit; color: inherit; }
   .bk-sum__head { align-items: flex-start; flex-direction: column; gap: 8px; }
 }
 @media (max-width: 900px) { .bk__head h2 { font-size: 28px; line-height: 36px; } }
+
+/* ===== Testvariant G (Figma: Booking page G), visas med ?v=g =====
+   Samma panel, men frågor i serif, runda val och sammanfattningen som en rad mellan två linjer. */
+.bk--g .bk__panel { gap: 48px; }
+.bk--g .bk__head h2, .bkg-q { margin: 0; padding: 0; font: 400 24px/32px var(--serif); letter-spacing: 0; text-transform: none; color: var(--cream); }
+.bk--g .bk__head { gap: 8px; margin-bottom: -32px; }
+.bk--g .bk-group > legend.bkg-q { float: none; margin-bottom: 16px; }
+.bk--g .bk-counter__controls { gap: 8px; }
+.bk--g .bk-counter__controls button { border-radius: 50%; }
+.bk--g .bk-counter output { min-width: 32px; }
+.bk--g .bk-row { padding: 16px 0; }
+.bkg-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.bkg-head .bkg-q { float: none; margin: 0; }
+.bkg-week { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: var(--light); }
+.bkg-week button { width: 32px; height: 32px; border: 0; background: none; color: var(--cream); font-size: 20px; cursor: pointer; }
+.bkg-week button:disabled { opacity: .3; cursor: default; }
+.bkg-days { display: flex; justify-content: space-between; }
+.bkg-day { display: grid; justify-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--cream); cursor: pointer; }
+.bkg-day__wd { font: 500 12px/16px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: rgba(240, 230, 218, .8); }
+.bkg-day__num { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; font: 400 24px/32px var(--serif); transition: background .2s, color .2s; }
+.bkg-day:hover .bkg-day__num { background: rgba(250, 241, 232, .1); }
+.bkg-day.is-selected .bkg-day__num { background: var(--cream); color: var(--ink); }
+.bkg-times { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.bkg-time { min-height: 48px; border: 1px solid rgba(240, 230, 218, .4); border-radius: 24px; background: transparent; color: var(--cream); font: 400 16px/24px var(--sans); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.bkg-time:hover:not(:disabled) { border-color: var(--cream); }
+.bkg-time.is-selected { background: var(--cream); border-color: var(--cream); color: var(--ink); }
+.bkg-time:disabled { opacity: .35; text-decoration: line-through; cursor: not-allowed; }
+.bkg-times__hint { margin-top: 12px; }
+.bkg-day:focus-visible .bkg-day__num, .bkg-time:focus-visible, .bkg-week button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.bkg-sum { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; border-top: 1px solid rgba(240, 230, 218, .35); border-bottom: 1px solid rgba(240, 230, 218, .35); }
+.bkg-sum__title { margin: 0; font: 400 24px/32px var(--serif); color: var(--cream); }
+.bkg-sum__line { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: #F2C9A0; }
+.bkg-sum .bk-link { margin-top: 8px; }
+.bkg-sum__price { text-align: right; }
+.bkg-sum__total { margin: 0; font: 500 40px/48px var(--serif); color: var(--cream); white-space: nowrap; }
+.bkg-sum__breakdown { margin: 0; font-size: 14px; line-height: 20px; color: rgba(240, 230, 218, .8); }
+.bk--g .bk__actions { margin-bottom: -32px; }
+.bk--g .bk__back { padding-left: 32px; padding-right: 32px; }
+@media (max-width: 900px) {
+  .bk--g .bk__panel { gap: 40px; }
+  .bk--g .bk__head { margin-bottom: -24px; }
+  .bkg-day__num { width: 40px; height: 40px; font-size: 20px; line-height: 28px; }
+  .bkg-times { grid-template-columns: 1fr 1fr; }
+  .bkg-sum__total { font-size: 32px; line-height: 40px; }
+}
+/* G: egna runda radioknappar i stället för webbläsarens vita */
+.bk--g .bk-row input { appearance: none; -webkit-appearance: none; flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid rgba(240, 230, 218, .6); background: transparent; cursor: pointer; transition: border .15s; }
+.bk--g .bk-row input:checked { border: 6px solid var(--orange); }
+.bk--g .bk-row input:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .bk--g .bk-row { flex-wrap: wrap; row-gap: 4px; }
+  .bk--g .bk-row__sub { flex-basis: 100%; padding-left: 36px; }
+  .bk--g .bk-counter .bkg-q { white-space: nowrap; }
+}
