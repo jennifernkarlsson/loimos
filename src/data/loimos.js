@@ -25,9 +25,9 @@ export const packages = [
     price: 2400, unit: 'per person', perPerson: true, bookable: true,
     image: '/images/paket-reset.jpg',
     dates: [
-      { id: '2026-06-13', label: 'Lör 13 – sön 14 juni', left: 4 },
-      { id: '2026-06-27', label: 'Lör 27 – sön 28 juni', left: 8 },
-      { id: '2026-07-11', label: 'Lör 11 – sön 12 juli', left: 0 },
+      { id: '2027-08-14', label: 'Lör 14 – sön 15 augusti', left: 4 },
+      { id: '2027-09-11', label: 'Lör 11 – sön 12 september', left: 8 },
+      { id: '2027-10-09', label: 'Lör 9 – sön 10 oktober', left: 0 },
     ],
   },
   {
@@ -44,9 +44,9 @@ export const packages = [
     price: 4250, unit: 'för två', perPerson: false, fixedPeople: 2, bookable: true,
     image: '/images/paket-romantik.jpg',
     dates: [
-      { id: '2026-06-19', label: 'Fre 19 – lör 20 juni', left: 2 },
-      { id: '2026-07-03', label: 'Fre 3 – lör 4 juli', left: 3 },
-      { id: '2026-08-14', label: 'Fre 14 – lör 15 augusti', left: 3 },
+      { id: '2027-08-13', label: 'Fre 13 – lör 14 augusti', left: 2 },
+      { id: '2027-09-10', label: 'Fre 10 – lör 11 september', left: 3 },
+      { id: '2027-10-08', label: 'Fre 8 – lör 9 oktober', left: 3 },
     ],
   },
   {
@@ -66,8 +66,8 @@ export const packages = [
     price: 420, unit: 'per person', perPerson: true, bookable: true,
     image: '/images/paket-kalaset.jpg',
     dates: [
-      { id: '2026-06-06', label: 'Lör 6 juni', left: 20 },
-      { id: '2026-08-22', label: 'Lör 22 augusti', left: 30 },
+      { id: '2027-08-21', label: 'Lör 21 augusti', left: 20 },
+      { id: '2027-10-02', label: 'Lör 2 oktober', left: 30 },
     ],
   },
   {
@@ -88,8 +88,8 @@ export const packages = [
     price: 580, unit: 'per person', perPerson: true, bookable: true,
     image: '/images/paket-sot-tand.jpg',
     dates: [
-      { id: '2026-07-18', label: 'Lör 18 juli', left: 10 },
-      { id: '2026-08-08', label: 'Lör 8 augusti', left: 12 },
+      { id: '2027-08-14', label: 'Lör 14 augusti', left: 10 },
+      { id: '2027-09-18', label: 'Lör 18 september', left: 12 },
     ],
   },
   {
@@ -145,12 +145,12 @@ export const places = [
 
 // Exempelbokningar som admin visar.
 export const exampleBookings = [
-  { id: 'LOI-2041', type: 'bastu', title: 'Bastu · gemensam plats', date: '2026-06-13', time: '17:00', people: 2, total: 390, name: 'Anna Lindqvist', email: 'anna@exempel.se', phone: '070-111 22 33', message: '', createdAt: '2026-05-28T10:14:00' },
-  { id: 'LOI-2042', type: 'bastu', title: 'Bastu · hela bastun', date: '2026-06-13', time: '19:00', people: 6, total: 1400, name: 'Erik Sandberg', email: 'erik@exempel.se', phone: '070-222 33 44', message: 'Vi firar 40-årsdag.', createdAt: '2026-05-29T18:02:00' },
-  { id: 'LOI-2043', type: 'paket', title: 'Reset', date: '2026-06-13', time: '', people: 1, total: 2400, name: 'Sara Holm', email: 'sara@exempel.se', phone: '073-555 12 12', message: 'Vegetarian.', createdAt: '2026-05-30T09:41:00' },
-  { id: 'LOI-2044', type: 'camping', title: 'Camping · 3 nätter', date: '2026-07-10', time: '', people: 2, total: 900, name: 'Jonas Berg', email: 'jonas@exempel.se', phone: '076-987 65 43', message: '', createdAt: '2026-06-01T20:30:00' },
-  { id: 'LOI-2045', type: 'paket', title: 'Romantisk getaway', date: '2026-06-19', time: '', people: 2, total: 4250, name: 'Maja Ek', email: 'maja@exempel.se', phone: '070-444 88 99', message: 'Överraskning till min sambo!', createdAt: '2026-06-02T12:05:00' },
-  { id: 'LOI-2046', type: 'forfragan', title: 'Hela Loimos · Bröllop', date: '2026-08-22', time: '', people: 80, total: null, name: 'Lina och Oskar', email: 'lina@exempel.se', phone: '070-123 45 67', message: 'Vigsel på stranden, middag i logen.', createdAt: '2026-06-03T16:20:00' },
+  { id: 'LOI-2041', type: 'bastu', title: 'Bastu · gemensam plats', date: '2027-08-14', time: '17:00', people: 2, total: 390, name: 'Anna Lindqvist', email: 'anna@exempel.se', phone: '070-111 22 33', message: '', createdAt: '2026-11-28T10:14:00' },
+  { id: 'LOI-2042', type: 'bastu', title: 'Bastu · hela bastun', date: '2027-08-14', time: '19:00', people: 6, total: 1400, name: 'Erik Sandberg', email: 'erik@exempel.se', phone: '070-222 33 44', message: 'Vi firar 40-årsdag.', createdAt: '2026-11-29T18:02:00' },
+  { id: 'LOI-2043', type: 'paket', title: 'Reset', date: '2027-08-14', time: '', people: 1, total: 2400, name: 'Sara Holm', email: 'sara@exempel.se', phone: '073-555 12 12', message: 'Vegetarian.', createdAt: '2026-11-30T09:41:00' },
+  { id: 'LOI-2044', type: 'camping', title: 'Camping · 3 nätter', date: '2027-08-20', time: '', people: 2, total: 900, name: 'Jonas Berg', email: 'jonas@exempel.se', phone: '076-987 65 43', message: '', createdAt: '2026-12-01T20:30:00' },
+  { id: 'LOI-2045', type: 'paket', title: 'Romantisk getaway', date: '2027-08-13', time: '', people: 2, total: 4250, name: 'Maja Ek', email: 'maja@exempel.se', phone: '070-444 88 99', message: 'Överraskning till min sambo!', createdAt: '2026-12-02T12:05:00' },
+  { id: 'LOI-2046', type: 'forfragan', title: 'Hela Loimos · Bröllop', date: '2027-08-21', time: '', people: 80, total: null, name: 'Lina och Oskar', email: 'lina@exempel.se', phone: '070-123 45 67', message: 'Vigsel på stranden, middag i logen.', createdAt: '2026-12-03T16:20:00' },
 ]
 
 export const typeLabels = { bastu: 'Bastu', paket: 'Upplevelsepaket', camping: 'Camping', event: 'Event', forfragan: 'Hela Loimos' }
@@ -171,10 +171,15 @@ export function shortDate(iso) {
 }
 
 // De kommande 14 dagarna som går att boka bastu.
+// Loimos öppnar 1 augusti 2027: bokningsbara dagar börjar tidigast där.
+export const OPENING = '2027-08-01'
 export function upcomingDays(count = 14) {
   const out = []
   const start = new Date()
   start.setHours(12, 0, 0, 0)
+  const open = new Date(OPENING + 'T12:00:00')
+  open.setDate(open.getDate() - 1)
+  if (start < open) start.setTime(open.getTime())
   for (let i = 1; i <= count; i++) {
     const d = new Date(start)
     d.setDate(start.getDate() + i)

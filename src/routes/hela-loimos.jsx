@@ -120,7 +120,7 @@ function WholeVenue() {
                 {errors.occasion && <p className="error" role="alert">{errors.occasion}</p>}
               </fieldset>
               <div className="two-col">
-                <Field id="h-period" label="Önskat datum eller period" value={v.period} onChange={(x) => set('period', x)} error={errors.period} placeholder="T.ex. augusti 2026" />
+                <Field id="h-period" label="Önskat datum eller period" value={v.period} onChange={(x) => set('period', x)} error={errors.period} placeholder="T.ex. augusti 2027" />
                 <Field id="h-guests" label="Antal gäster" type="number" value={v.guests} onChange={(x) => set('guests', x)} error={errors.guests} />
               </div>
               <Field id="h-name" label="Namn" value={v.name} onChange={(x) => set('name', x)} error={errors.name} autoComplete="name" />
