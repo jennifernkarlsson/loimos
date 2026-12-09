@@ -1,4 +1,3 @@
-import { useRef, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { SiteFooter, SiteHeader } from '../components/Site'
 import { events, kr } from '../data/loimos'
@@ -8,8 +7,8 @@ export const Route = createFileRoute('/event')({
   head: () => ({ meta: [{ title: 'Event · Loimos' }] }),
 })
 
-// Sidan följer Figma-ramarna "Event – karusell" och "Event-kort C1 – …" på sidan Refined:
-// ett event i taget i en karusell med skiss och rostfärgad textyta, och flikar med datum under.
+// Sidan följer Figma-ramen "Event – lista med datumrad (förslag)" på sidan Refined:
+// en datumrad överst som hoppar till varje event, och alla event som skisskort under varandra.
 const months = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec']
 const monthsLong = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december']
 const days = ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag']
@@ -39,24 +38,6 @@ function Action({ e, className, children }) {
 
 function EventPage() {
   const list = [...events].sort((a, b) => a.date.localeCompare(b.date))
-  const [index, setIndex] = useState(0)
-  const tabs = useRef([])
-  const touch = useRef(null)
-  const go = (i, focus) => {
-    const n = Math.max(0, Math.min(list.length - 1, i))
-    setIndex(n)
-    if (focus) tabs.current[n]?.focus()
-  }
-  const onTabKey = (ev) => {
-    const keys = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: list.length - 1 }
-    if (ev.key in keys) { ev.preventDefault(); go(keys[ev.key], true) }
-  }
-  const onTouchEnd = (ev) => {
-    if (touch.current == null) return
-    const dx = ev.changedTouches[0].clientX - touch.current
-    if (Math.abs(dx) > 48) go(index + (dx < 0 ? 1 : -1))
-    touch.current = null
-  }
 
   return (
     <>
@@ -73,76 +54,45 @@ function EventPage() {
         </div>
       </div>
 
-      <main id="innehall">
-        <section className="event-carousel" aria-roledescription="karusell" aria-label="Kommande event">
-          <div className="event-carousel__stage">
-            <div
-              className="event-carousel__viewport"
-              onTouchStart={(ev) => { touch.current = ev.touches[0].clientX }}
-              onTouchEnd={onTouchEnd}
-            >
-              <div className="event-carousel__track" style={{ transform: `translateX(-${index * 100}%)` }}>
-                {list.map((e, i) => {
-                  const ed = d(e.date)
-                  return (
-                    <article
-                      key={e.id}
-                      id={'event-' + e.id}
-                      className="event-slide"
-                      role="tabpanel"
-                      aria-labelledby={'flik-' + e.id}
-                      aria-hidden={i !== index}
-                      inert={i !== index ? '' : undefined}
-                    >
-                      <img className="event-slide__img" src={e.sketch} alt={e.sketchAlt} width="1000" height="900" loading={i === 0 ? 'eager' : 'lazy'} />
-                      <div className="event-slide__panel">
-                        <p className="event-slide__date">{i + 1} av {list.length} · {days[ed.getDay()]} {ed.getDate()} {monthsLong[ed.getMonth()]}</p>
-                        <h2>{e.title}</h2>
-                        <p className="event-slide__text">{e.text}</p>
-                        <div className="event-slide__row">
-                          <div>
-                            <p className="event-slide__meta">{e.time} · {e.place}</p>
-                            <p className="event-slide__price">{priceText(e)}</p>
-                          </div>
-                          <Action e={e} className="btn event-slide__btn">{e.cta}</Action>
-                        </div>
-                      </div>
-                    </article>
-                  )
-                })}
-              </div>
-            </div>
-            <button type="button" className="event-carousel__arrow event-carousel__arrow--prev" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Föregående event">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-            </button>
-            <button type="button" className="event-carousel__arrow event-carousel__arrow--next" onClick={() => go(index + 1)} disabled={index === list.length - 1} aria-label="Nästa event">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
-            </button>
-          </div>
-
-          <div className="event-carousel__tabs" role="tablist" aria-label="Välj event" onKeyDown={onTabKey}>
-            {list.map((e, i) => {
+      <main id="innehall" className="event-page">
+        <nav className="event-dates" aria-label="Hoppa till event">
+          <ul>
+            {list.map((e) => {
               const ed = d(e.date)
               return (
-                <button
-                  key={e.id}
-                  ref={(el) => { tabs.current[i] = el }}
-                  id={'flik-' + e.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={i === index}
-                  aria-controls={'event-' + e.id}
-                  tabIndex={i === index ? 0 : -1}
-                  className="event-carousel__tab"
-                  onClick={() => go(i)}
-                >
-                  <span className="event-carousel__tab-date">{ed.getDate()} {months[ed.getMonth()]}</span>
-                  <span className="event-carousel__tab-title">{e.title}</span>
-                </button>
+                <li key={e.id}>
+                  <a href={'#' + e.id}>
+                    <span className="event-dates__date">{ed.getDate()} {months[ed.getMonth()]}</span>
+                    <span className="event-dates__title">{e.title}</span>
+                  </a>
+                </li>
               )
             })}
-          </div>
-        </section>
+          </ul>
+        </nav>
+
+        <div className="event-list">
+          {list.map((e, i) => {
+            const ed = d(e.date)
+            return (
+              <article key={e.id} id={e.id} className={'event-slide' + (i % 2 ? ' event-slide--flip' : '')} aria-labelledby={'rubrik-' + e.id}>
+                <img className="event-slide__img" src={e.sketch} alt={e.sketchAlt} width="1000" height="900" loading={i < 2 ? 'eager' : 'lazy'} />
+                <div className="event-slide__panel">
+                  <p className="event-slide__date">{days[ed.getDay()]} {ed.getDate()} {monthsLong[ed.getMonth()]}</p>
+                  <h2 id={'rubrik-' + e.id}>{e.title}</h2>
+                  <p className="event-slide__text">{e.text}</p>
+                  <div className="event-slide__row">
+                    <div>
+                      <p className="event-slide__meta">{e.time} · {e.place}</p>
+                      <p className="event-slide__price">{priceText(e)}</p>
+                    </div>
+                    <Action e={e} className="btn event-slide__btn">{e.cta}</Action>
+                  </div>
+                </div>
+              </article>
+            )
+          })}
+        </div>
       </main>
       <SiteFooter />
     </>
