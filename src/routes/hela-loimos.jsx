@@ -85,9 +85,9 @@ function WholeVenue() {
             </section>
 
             <section className="garden-book venue-panel" aria-labelledby="bygg-er-dag">
-              <img className="garden-book__img" src="/images/paket-foretag.jpg" alt="Kock som lagar mat över öppen eld framför ett tält" />
+              <img className="garden-book__img" src="/images/hela-loimos-dukning.jpg" alt="Långbord dukat med vit duk, ljus i mässingsstakar och små buketter i en sal med stenväggar" />
               <div className="garden-book__panel">
-                <div className="garden-book__blur" style={{ backgroundImage: "url('/images/paket-foretag.jpg')" }} aria-hidden="true" />
+                <div className="garden-book__blur" style={{ backgroundImage: "url('/images/hela-loimos-dukning.jpg')" }} aria-hidden="true" />
                 <div className="garden-book__text">
                   <p className="garden-book__eyebrow">Skräddarsy er vistelse</p>
                   <h2 id="bygg-er-dag">Välj det ni vill ha med</h2>
