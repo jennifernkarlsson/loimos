@@ -31,7 +31,7 @@ function Packages() {
         <SiteHeader variant="over" showCta={false} />
         <div className="page-hero__inner">
           <div className="page-hero__text">
-            <p className="eyebrow eyebrow--orange">Upplevelser</p>
+            <p className="eyebrow eyebrow--orange">Paket</p>
             <div>
               <h1>Upplevelser på Loimos</h1>
               <p className="page-hero__sub">Bastu, mat och tid i naturen, samlat i färdiga paket.</p>
