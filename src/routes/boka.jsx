@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
-import { Counter, SiteFooter, SiteHeader, Stepper, Summary } from '../components/Site'
+import { BookingShell, BookingSummary, SiteFooter, SiteHeader } from '../components/Site'
 import { camping, formatDate, getEvent, getOption, getPackage, isFull, kr, sauna, shortDate, upcomingDays } from '../data/loimos'
 import { saveBooking } from '../data/bookingStore'
 
-// Ett gemensamt bokningsflöde för bastu, upplevelsepaket och camping:
-// 1 Välj → 2 Dina uppgifter → 3 Granska → 4 Bekräftelse (/bekraftelse)
+// Ett gemensamt bokningsflöde för bastu, upplevelsepaket, event och camping, i samma panel som
+// bokningarna på Bastuträdgård och Upplevelser (Figma: Booking page A).
+// 1 Välj → 2 Dina uppgifter → 3 Granska → Bekräftelse (/bekraftelse)
 export const Route = createFileRoute('/boka')({
   component: Booking,
   validateSearch: (s) => ({
@@ -19,18 +20,57 @@ export const Route = createFileRoute('/boka')({
   head: () => ({ meta: [{ title: 'Boka · Loimos' }] }),
 })
 
-const titles = { bastu: 'Boka bastu', paket: 'Boka upplevelse', camping: 'Boka camping', event: 'Boka event' }
-const firstStep = { bastu: 'Välj tid', paket: 'Välj datum', camping: 'Välj datum', event: 'Välj antal' }
+const stepTitles = {
+  bastu: 'När vill ni basta?',
+  paket: 'Välj datum',
+  camping: 'När kommer ni?',
+  event: 'Hur många kommer?',
+}
+const origin = {
+  bastu: { to: '/bastutradgard', label: 'Bastuträdgård' },
+  camping: { to: '/camping', label: 'Camping' },
+  event: { to: '/event', label: 'Event' },
+  paket: { to: '/upplevelser', label: 'Upplevelser' },
+}
 
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1)
+function shortDay(iso) {
+  if (!iso) return ''
+  const s = shortDate(iso)
+  return `${cap(s.wd)} ${s.day} ${s.month}`
+}
+function addHours(time, h) {
+  const [hh, mm] = time.split(':').map(Number)
+  return `${String(hh + h).padStart(2, '0')}:${String(mm).padStart(2, '0')}`
+}
 function nightsBetween(a, b) {
   if (!a || !b) return 0
   return Math.max(0, Math.round((new Date(b) - new Date(a)) / 86400000))
+}
+const persons = (n) => n + (n === 1 ? ' person' : ' personer')
+// Prototyp: platser kvar räknas fram ur datum och tid, så att samma tid alltid visar samma siffra.
+function spotsLeft(date, time) {
+  const n = [...(date + time)].reduce((a, c) => a + c.charCodeAt(0), 0)
+  return 1 + (n % 7)
 }
 
 function Booking() {
   const { typ, paket, datum, sort, val, event } = Route.useSearch()
   // key gör att flödet börjar om när man byter typ eller paket via menyn.
   return <BookingFlow key={typ + (paket || '') + (sort || '') + (val || '') + (event || '')} typ={typ} paket={paket} datum={datum} sort={sort} val={val} event={event} />
+}
+
+function Missing({ title, to, label }) {
+  return (
+    <>
+      <SiteHeader />
+      <main id="innehall" className="container narrow section">
+        <h1>{title}</h1>
+        <p><Link to={to} className="btn btn--dark">{label}</Link></p>
+      </main>
+      <SiteFooter />
+    </>
+  )
 }
 
 function BookingFlow({ typ, paket, datum, sort, val, event }) {
@@ -48,86 +88,105 @@ function BookingFlow({ typ, paket, datum, sort, val, event }) {
   const [contact, setContact] = useState({ name: '', email: '', phone: '', message: '', terms: false })
   const [errors, setErrors] = useState({})
 
-  if (typ === 'event' && (!ev || ev.price == null)) {
-    return (
-      <>
-        <SiteHeader />
-        <main id="innehall" className="container narrow section">
-          <h1>Välj ett event först</h1>
-          <p><Link to="/event" className="btn btn--dark">Se alla event</Link></p>
-        </main>
-        <SiteFooter />
-      </>
-    )
-  }
+  if (typ === 'event' && (!ev || ev.price == null)) return <Missing title="Välj ett event först" to="/event" label="Se alla event" />
+  if (typ === 'paket' && (!pkg || !pkg.bookable)) return <Missing title="Välj ett paket först" to="/upplevelser" label="Se alla upplevelser" />
 
-  if (typ === 'paket' && (!pkg || !pkg.bookable)) {
-    return (
-      <>
-        <SiteHeader />
-        <main id="innehall" className="container narrow section">
-          <h1>Välj ett paket först</h1>
-          <p><Link to="/upplevelser" className="btn btn--dark">Se alla upplevelser</Link></p>
-        </main>
-        <SiteFooter />
-      </>
-    )
-  }
-
-  const set = (k, v) => setChoice((c) => ({ ...c, [k]: v }))
+  // Ett val tar bort felmeddelandet för just det fältet.
+  const set = (k, v) => { setChoice((c) => ({ ...c, [k]: v })); setErrors((e) => (e[k] ? { ...e, [k]: undefined } : e)) }
   const nights = nightsBetween(choice.arrive, choice.leave)
 
-  // Pris och rader i sammanfattningen
+  // Det som visas i sammanfattningen, sparas i bokningen och visas i Admin.
   let total = 0
   let rows = []
   let title = ''
+  let sumTitle = ''
+  let facts = []
+  let breakdown = ''
+  let hero = { title: '', sub: '', image: '', alt: '' }
   if (typ === 'bastu') {
-    total = choice.kind === 'hela' ? sauna.private.price : sauna.shared.price * choice.people
-    title = 'Bastu · ' + (choice.kind === 'hela' ? 'hela bastun' : 'gemensam plats')
+    const hela = choice.kind === 'hela'
+    total = hela ? sauna.private.price : sauna.shared.price * choice.people
+    title = 'Bastu · ' + (hela ? 'hela bastun' : 'gemensam plats')
+    sumTitle = hela ? sauna.private.label : sauna.shared.label
+    facts = [
+      ['Dag', shortDay(choice.date)],
+      ['Tid', choice.time && `${choice.time}–${addHours(choice.time, 2)}`],
+      ['Plats', 'Bastuträdgården'],
+      ['Antal', persons(choice.people)],
+    ]
+    breakdown = hela ? `Hela bastun för upp till ${sauna.maxPeople} personer` : `${choice.people} × ${kr(sauna.shared.price)}`
     rows = [
       ['Datum', choice.date && formatDate(choice.date)],
       ['Tid', choice.time && `${choice.time} (${sauna.passLength})`],
-      ['Typ', choice.kind === 'hela' ? sauna.private.label : sauna.shared.label],
-      ['Antal', choice.people + (choice.people === 1 ? ' person' : ' personer')],
-      ['Pris', choice.kind === 'hela' ? kr(sauna.private.price) : `${choice.people} × ${kr(sauna.shared.price)}`],
+      ['Typ', sumTitle],
+      ['Antal', persons(choice.people)],
+      ['Pris', hela ? kr(sauna.private.price) : `${choice.people} × ${kr(sauna.shared.price)}`],
     ]
+    hero = { title: 'Boka bastu', sub: 'Välj tid, så tänder vi elden.', image: '/images/bastu-inne.jpg', alt: 'Bastun inifrån, med utsikt mot tjärnen genom dörren' }
   } else if (typ === 'paket') {
     total = pkg.perPerson ? price * choice.people : price
     title = pkg.name + (optName ? ' · ' + optName : '')
-    rows = [
-      ['Paket', pkg.name + (optName ? ', ' + optName.toLowerCase() : '')],
-      ['Datum', pkg.dates.find((d) => d.id === choice.date)?.label],
-      ['Antal', choice.people + (choice.people === 1 ? ' person' : ' personer')],
-      ['Pris', pkg.perPerson ? `${choice.people} × ${kr(price)}` : `${kr(price)} ${pkg.unit}`],
+    sumTitle = pkg.name + (optName ? ', ' + optName.toLowerCase() : '')
+    const dateLabel = pkg.dates.find((d) => d.id === choice.date)?.label
+    facts = [
+      ['Datum', dateLabel],
+      ['Plats', 'Loimos, Holmön'],
+      ['Antal', persons(choice.people)],
     ]
+    breakdown = pkg.perPerson ? `${choice.people} × ${kr(price)}` : `${kr(price)} ${pkg.unit}`
+    rows = [
+      ['Paket', sumTitle],
+      ['Datum', dateLabel],
+      ['Antal', persons(choice.people)],
+      ['Pris', breakdown],
+    ]
+    hero = { title: 'Boka ' + pkg.name, sub: pkg.label, image: pkg.image, alt: '' }
   } else if (typ === 'event') {
-    const isTeam = ev.unit === 'per lag'
+    const team = ev.unit === 'per lag'
     const n = choice.people
     total = ev.price * n
     title = ev.title
+    sumTitle = ev.title
+    facts = [
+      ['Dag', shortDay(ev.date)],
+      ['Tid', `${ev.time}–${ev.end}`],
+      ['Plats', ev.place],
+      ['Antal', team ? n + ' lag' : persons(n)],
+    ]
+    breakdown = `${n} × ${kr(ev.price)}`
     rows = [
       ['Event', ev.title],
       ['Datum', formatDate(ev.date)],
       ['Tid', `${ev.time} · ${ev.place}`],
-      ['Antal', isTeam ? n + (n === 1 ? ' lag' : ' lag') : n + (n === 1 ? ' person' : ' personer')],
-      ['Pris', `${n} × ${kr(ev.price)}`],
+      ['Antal', team ? n + ' lag' : persons(n)],
+      ['Pris', breakdown],
     ]
+    hero = { title: 'Boka ' + ev.title, sub: `${cap(formatDate(ev.date))} · ${ev.time} · ${ev.place}`, image: ev.image, alt: '' }
   } else {
     total = camping.price * choice.people * nights
     title = `Camping · ${nights} ${nights === 1 ? 'natt' : 'nätter'}`
+    sumTitle = 'Tältplats'
+    facts = [
+      ['Ankomst', shortDay(choice.arrive)],
+      ['Avresa', shortDay(choice.leave)],
+      ['Plats', 'Tältplatsen'],
+      ['Antal', persons(choice.people)],
+    ]
+    breakdown = nights ? `${kr(camping.price)} × ${choice.people} personer × ${nights} ${nights === 1 ? 'natt' : 'nätter'}` : `${kr(camping.price)} ${camping.unit}`
     rows = [
       ['Ankomst', choice.arrive && formatDate(choice.arrive)],
       ['Avresa', choice.leave && formatDate(choice.leave)],
       ['Nätter', nights || ''],
-      ['Antal', choice.people + (choice.people === 1 ? ' person' : ' personer')],
+      ['Antal', persons(choice.people)],
       ['Pris', `${kr(camping.price)} × ${choice.people} × ${nights}`],
     ]
+    hero = { title: 'Boka camping', sub: 'Tälta under trädkronorna, nära bastun och havet.', image: '/images/camping-talt.jpg', alt: 'Tält mellan träden på gården' }
   }
 
   function validateStep1() {
     const e = {}
     if (typ === 'bastu') {
-      if (!choice.date) e.date = 'Välj ett datum.'
+      if (!choice.date) e.date = 'Välj en dag.'
       if (!choice.time) e.time = 'Välj en tid.'
     }
     if (typ === 'paket' && !choice.date) e.date = 'Välj ett datum.'
@@ -146,14 +205,14 @@ function BookingFlow({ typ, paket, datum, sort, val, event }) {
     return e
   }
   function go(next) {
-    const found = step === 1 ? validateStep1() : step === 2 ? validateStep2() : {}
+    const found = next > step ? (step === 1 ? validateStep1() : step === 2 ? validateStep2() : {}) : {}
     setErrors(found)
-    if (next > step && Object.keys(found).length) {
+    if (Object.keys(found).length) {
       document.getElementById('f-' + Object.keys(found)[0])?.focus()
       return
     }
     setStep(next)
-    window.scrollTo({ top: 0 })
+    document.getElementById('innehall')?.scrollIntoView({ block: 'start' })
   }
   function confirm() {
     const booking = saveBooking({
@@ -162,80 +221,120 @@ function BookingFlow({ typ, paket, datum, sort, val, event }) {
       time: typ === 'bastu' ? choice.time : typ === 'event' ? ev.time : '',
       leave: typ === 'camping' ? choice.leave : undefined,
       name: contact.name.trim(), email: contact.email.trim(), phone: contact.phone.trim(), message: contact.message.trim(),
-      rows,
+      rows, summary: { title: sumTitle, facts, breakdown }, image: hero.image, imageAlt: hero.alt,
     })
     navigate({ to: '/bekraftelse', search: { id: booking.id } })
   }
 
-  const ctaLabel = step === 1 ? 'Fortsätt till uppgifter' : step === 2 ? 'Granska bokning' : 'Bekräfta bokning'
-  const onCta = step === 3 ? confirm : () => go(step + 1)
+  const next = step === 1
+    ? { label: 'Fortsätt till dina uppgifter', onClick: () => go(2) }
+    : step === 2
+      ? { label: 'Granska bokningen', onClick: () => go(3) }
+      : { label: 'Bekräfta bokning', onClick: confirm }
+  const heading = step === 1 ? stepTitles[typ] : step === 2 ? 'Dina uppgifter' : 'Stämmer allt?'
 
   return (
-    <>
-      <SiteHeader />
-      <main id="innehall" className="container booking">
-        {step === 1 ? (
-          typ === 'paket'
-            ? <Link to="/upplevelser/$paketId" params={{ paketId: pkg.id }} className="back">← Tillbaka till {pkg.name}</Link>
-            : typ === 'event'
-              ? <Link to="/event" className="back">← Tillbaka till Event</Link>
-            : typ === 'camping'
-              ? <Link to="/camping" className="back">← Tillbaka till Camping</Link>
-              : <Link to="/bastutradgard" className="back">← Tillbaka till Bastuträdgård</Link>
-        ) : (
-          <button type="button" className="back" onClick={() => go(step - 1)}>← {step === 2 ? 'Ändra ' + firstStep[typ].replace('Välj ', '') : 'Ändra uppgifter'}</button>
-        )}
-        <Stepper step={step} first={firstStep[typ]} />
-
-        <div className="booking__grid">
-          <div className="booking__main">
-            {step === 1 && (
-              <>
-                <h1>{ev ? ev.title : titles[typ]}{pkg ? `: ${pkg.name}` : ''}</h1>
-                {typ === 'bastu' && <SaunaStep choice={choice} set={set} errors={errors} />}
-                {typ === 'paket' && <PackageStep pkg={pkg} choice={choice} set={set} errors={errors} optName={optName} price={price} />}
-                {typ === 'camping' && <CampingStep choice={choice} set={set} errors={errors} />}
-                {typ === 'event' && <EventStep ev={ev} choice={choice} set={set} />}
-              </>
-            )}
-            {step === 2 && <ContactStep contact={contact} setContact={setContact} errors={errors} />}
-            {step === 3 && <ReviewStep rows={rows} contact={contact} onEdit={go} firstLabel={firstStep[typ]} />}
-          </div>
-
-          <div className="booking__side">
-            <Summary rows={rows} total={kr(total)}>
-              <button type="button" className="btn btn--orange btn--block" onClick={onCta}>{ctaLabel}</button>
-              <p className="hint">Du betalar på plats. Avboka kostnadsfritt senast 24 timmar innan.</p>
-            </Summary>
-          </div>
-        </div>
-      </main>
-      <div className="mobile-bar">
-        <div><p className="hint">{title}</p><strong>{kr(total)}</strong></div>
-        <button type="button" className="btn btn--orange" onClick={onCta}>{ctaLabel}</button>
+    <BookingShell title={hero.title} sub={hero.sub} image={hero.image} imageAlt={hero.alt}>
+      <div className="bk__head">
+        <p className="bk__eyebrow" aria-live="polite">Steg {step} av 3</p>
+        <h2>{heading}</h2>
       </div>
-      <SiteFooter />
-    </>
+
+      {step === 1 && typ === 'bastu' && <SaunaStep choice={choice} set={set} setChoice={setChoice} errors={errors} />}
+      {step === 1 && typ === 'paket' && <PackageStep pkg={pkg} choice={choice} set={set} errors={errors} optName={optName} price={price} />}
+      {step === 1 && typ === 'camping' && <CampingStep choice={choice} set={set} errors={errors} />}
+      {step === 1 && typ === 'event' && <EventStep ev={ev} choice={choice} set={set} />}
+      {step === 2 && <ContactStep contact={contact} setContact={setContact} errors={errors} setErrors={setErrors} />}
+      {step === 3 && <ReviewStep contact={contact} onEdit={() => go(2)} />}
+
+      <BookingSummary
+        title={sumTitle}
+        total={total ? kr(total) : '–'}
+        facts={facts}
+        breakdown={breakdown}
+        onEdit={step === 3 ? () => go(1) : undefined}
+        editLabel={typ === 'bastu' ? 'Ändra tid' : 'Ändra bokning'}
+      />
+
+      <div className="bk__actions">
+        {step === 1 ? (
+          <Link to={origin[typ].to} className="btn bk__back" aria-label={'Tillbaka till ' + origin[typ].label}>Tillbaka</Link>
+        ) : (
+          <button type="button" className="btn bk__back" onClick={() => go(step - 1)}
+            aria-label={step === 2 ? 'Tillbaka till ' + stepTitles[typ].toLowerCase() : 'Tillbaka till dina uppgifter'}>Tillbaka</button>
+        )}
+        <button type="button" className="btn bk__next" onClick={next.onClick}>{next.label}</button>
+      </div>
+      <p className="bk__note">Du betalar på plats. Avboka fritt fram till 24 timmar innan.</p>
+    </BookingShell>
   )
 }
 
 function FieldError({ id, msg }) {
-  return msg ? <p className="error" id={id + '-fel'} role="alert">{msg}</p> : null
+  return msg ? <p className="bk-error" id={id + '-fel'} role="alert">{msg}</p> : null
 }
 
-function SaunaStep({ choice, set, errors }) {
-  const days = upcomingDays(14)
+function Counter({ label, hint, value, min = 1, max = 8, onChange, unit = 'person' }) {
+  const id = 'antal-' + label.replace(/\W/g, '')
+  return (
+    <div className="bk-counter">
+      <div>
+        <p className="bk-label" id={id}>{label}</p>
+        {hint && <p className="bk-hint">{hint}</p>}
+      </div>
+      <div className="bk-counter__controls" role="group" aria-labelledby={id}>
+        <button type="button" onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} aria-label={`En ${unit} färre`}>−</button>
+        <output aria-live="polite">{value}</output>
+        <button type="button" onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} aria-label={`En ${unit} fler`}>+</button>
+      </div>
+    </div>
+  )
+}
+
+function SaunaStep({ choice, set, setChoice, errors }) {
+  const all = upcomingDays(28)
+  const startIndex = choice.date ? Math.max(0, all.indexOf(choice.date)) : 0
+  const [week, setWeek] = useState(Math.floor(startIndex / 7))
+  const days = all.slice(week * 7, week * 7 + 7)
+  const first = new Date(days[0] + 'T12:00:00')
+  const last = new Date(days[days.length - 1] + 'T12:00:00')
+  const monthName = (d) => shortDate(d.toISOString().slice(0, 10)).month
+  const range = first.getMonth() === last.getMonth()
+    ? `${first.getDate()}–${last.getDate()} ${formatDate(days[0], false).split(' ')[1]} ${first.getFullYear()}`
+    : `${first.getDate()} ${monthName(first)} – ${last.getDate()} ${monthName(last)} ${last.getFullYear()}`
+
   return (
     <>
-      <fieldset className="field-group">
-        <legend>1. Välj datum</legend>
-        <div className="chips chips--dates" id="f-date" tabIndex={-1}>
+      <fieldset className="bk-group">
+        <legend className="sr-only">Typ av bokning</legend>
+        <div className="bk-seg">
+          {[sauna.shared, sauna.private].map((o) => (
+            <button key={o.id} type="button" className={'bk-choice' + (choice.kind === o.id ? ' is-selected' : '')}
+              aria-pressed={choice.kind === o.id} onClick={() => set('kind', o.id)}>
+              <span className="bk-choice__title">{o.label}</span>
+              <span className="bk-choice__sub">{o.id === 'hela' ? `${kr(o.price)}, upp till ${sauna.maxPeople} personer` : `${kr(o.price)} ${o.unit}`}</span>
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset className="bk-group">
+        <legend className="sr-only">Välj dag</legend>
+        <div className="bk-week">
+          <p className="bk-week__range" aria-live="polite">{range}</p>
+          <div className="bk-week__nav">
+            <button type="button" className="bk-arrow" onClick={() => setWeek(week - 1)} disabled={week === 0} aria-label="Föregående vecka">‹</button>
+            <button type="button" className="bk-arrow" onClick={() => setWeek(week + 1)} disabled={week === 3} aria-label="Nästa vecka">›</button>
+          </div>
+        </div>
+        <div className="bk-days" id="f-date" tabIndex={-1}>
           {days.map((d) => {
             const s = shortDate(d)
             return (
-              <button type="button" key={d} className={'chip chip--date' + (choice.date === d ? ' is-selected' : '')}
-                aria-pressed={choice.date === d} onClick={() => { set('date', d); set('time', '') }}>
-                <span>{s.wd}</span><strong>{s.day}</strong><span>{s.month}</span>
+              <button type="button" key={d} className={'bk-choice bk-day' + (choice.date === d ? ' is-selected' : '')}
+                aria-pressed={choice.date === d} aria-label={formatDate(d)} onClick={() => { set('date', d); setChoice((c) => ({ ...c, time: '' })) }}>
+                <span className="bk-day__wd">{s.wd}</span>
+                <span className="bk-day__num">{s.day}</span>
               </button>
             )
           })}
@@ -243,42 +342,27 @@ function SaunaStep({ choice, set, errors }) {
         <FieldError id="f-date" msg={errors.date} />
       </fieldset>
 
-      <fieldset className="field-group">
-        <legend>2. Välj tid {choice.date && <span className="legend-note">· {formatDate(choice.date)}</span>}</legend>
+      <fieldset className="bk-group">
+        <legend className="bk-label">{choice.date ? 'Tider ' + shortDay(choice.date).toLowerCase() : 'Tider'}</legend>
         {choice.date ? (
-          <>
-            <div className="chips" id="f-time" tabIndex={-1}>
-              {sauna.times.map((t) => {
-                const full = isFull(choice.date, t)
-                return (
-                  <button type="button" key={t} disabled={full} className={'chip' + (choice.time === t ? ' is-selected' : '')}
-                    aria-pressed={choice.time === t} onClick={() => set('time', t)}>
-                    {t}{full && <span className="sr-only"> fullbokad</span>}
-                  </button>
-                )
-              })}
-            </div>
-            <p className="hint">Ett pass är {sauna.passLength}. Överstrukna tider är fullbokade.</p>
-          </>
-        ) : <p className="hint" id="f-time" tabIndex={-1}>Välj ett datum först, så visas lediga tider.</p>}
+          <div className="bk-times" id="f-time" tabIndex={-1}>
+            {sauna.times.map((t) => {
+              const full = isFull(choice.date, t)
+              const left = spotsLeft(choice.date, t)
+              return (
+                <button type="button" key={t} disabled={full} className={'bk-choice bk-time' + (choice.time === t ? ' is-selected' : '')}
+                  aria-pressed={choice.time === t} onClick={() => set('time', t)}>
+                  <span className="bk-choice__title">{t}</span>
+                  <span className="bk-choice__sub">{full ? 'Fullbokat' : choice.kind === 'hela' ? 'Ledig' : `${left} ${left === 1 ? 'plats' : 'platser'} kvar`}</span>
+                </button>
+              )
+            })}
+          </div>
+        ) : <p className="bk-hint" id="f-time" tabIndex={-1}>Välj en dag, så visas lediga tider.</p>}
         <FieldError id="f-time" msg={errors.time} />
       </fieldset>
 
-      <fieldset className="field-group">
-        <legend>3. Hur vill du basta?</legend>
-        <div className="options">
-          {[sauna.shared, sauna.private].map((o) => (
-            <label key={o.id} className={'option' + (choice.kind === o.id ? ' is-selected' : '')}>
-              <input type="radio" name="kind" value={o.id} checked={choice.kind === o.id} onChange={() => set('kind', o.id)} />
-              <span className="option__title">{o.label}</span>
-              <span className="option__price">{kr(o.price)} <small>{o.unit}</small></span>
-              <span className="option__text">{o.text}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <Counter label="4. Antal personer" hint={`Max ${sauna.maxPeople}`} value={choice.people} max={sauna.maxPeople} onChange={(v) => set('people', v)} />
+      <Counter label="Antal personer" hint={`Max ${sauna.maxPeople}`} value={choice.people} max={sauna.maxPeople} onChange={(v) => set('people', v)} />
     </>
   )
 }
@@ -286,36 +370,36 @@ function SaunaStep({ choice, set, errors }) {
 function PackageStep({ pkg, choice, set, errors, optName, price }) {
   return (
     <>
-      <p className="lead">{pkg.lead}</p>
-      {optName && <p className="hint">Du har valt: {optName}, {kr(price)} {pkg.unit}.</p>}
-      <fieldset className="field-group">
-        <legend>1. Välj datum</legend>
-        <div className="date-list" id="f-date" tabIndex={-1}>
+      {optName && <p className="bk-hint">Du har valt {optName.toLowerCase()}, {kr(price)} {pkg.unit}.</p>}
+      <fieldset className="bk-group">
+        <legend className="sr-only">Välj datum</legend>
+        <div className="bk-rows" id="f-date" tabIndex={-1}>
           {pkg.dates.map((d) => (
-            <label key={d.id} className={'date-row' + (choice.date === d.id ? ' is-selected' : '') + (d.left === 0 ? ' is-full' : '')}>
+            <label key={d.id} className={'bk-row' + (choice.date === d.id ? ' is-selected' : '') + (d.left === 0 ? ' is-full' : '')}>
               <input type="radio" name="date" value={d.id} disabled={d.left === 0} checked={choice.date === d.id} onChange={() => set('date', d.id)} />
-              <span>{d.label}</span>
-              <small>{d.left === 0 ? 'Fullbokat' : `${d.left} platser kvar`}</small>
+              <span className="bk-row__title">{d.label}</span>
+              <span className="bk-row__sub">{d.left === 0 ? 'Fullbokat' : `${d.left} platser kvar`}</span>
             </label>
           ))}
         </div>
         <FieldError id="f-date" msg={errors.date} />
       </fieldset>
       {pkg.fixedPeople ? (
-        <p className="hint">Paketet gäller för {pkg.fixedPeople} personer.</p>
+        <p className="bk-hint">Paketet gäller för {pkg.fixedPeople} personer.</p>
       ) : (
-        <Counter label="2. Antal personer" value={choice.people} max={12} onChange={(v) => set('people', v)} />
+        <Counter label="Antal personer" value={choice.people} max={12} onChange={(v) => set('people', v)} />
       )}
     </>
   )
 }
 
 function EventStep({ ev, choice, set }) {
+  const team = ev.unit === 'per lag'
   return (
     <>
-      <p className="lead">{ev.text}</p>
-      <p className="hint">{formatDate(ev.date)}, {ev.time} · {ev.place}. {kr(ev.price)} {ev.unit}.</p>
-      <Counter label={'1. ' + ev.count} value={choice.people} max={ev.unit === 'per lag' ? 8 : 12} onChange={(v) => set('people', v)} />
+      <p className="bk-lead">{ev.text}</p>
+      <Counter label={team ? 'Antal lag' : 'Antal personer'} hint={team ? 'Två personer per lag' : undefined}
+        value={choice.people} max={team ? 8 : 12} unit={team ? 'lag' : 'person'} onChange={(v) => set('people', v)} />
     </>
   )
 }
@@ -324,17 +408,16 @@ function CampingStep({ choice, set, errors }) {
   const today = upcomingDays(1)[0]
   return (
     <>
-      <p className="lead">Tältplats på gården nära bastun och havet, med dusch, utekök och grillplats. {kr(camping.price)} {camping.unit}.</p>
-      <fieldset className="field-group">
-        <legend>1. Välj datum</legend>
-        <div className="two-col">
-          <div className="field">
+      <fieldset className="bk-group">
+        <legend className="sr-only">Välj datum</legend>
+        <div className="bk-two">
+          <div className="bk-field">
             <label htmlFor="f-arrive">Ankomst</label>
             <input id="f-arrive" type="date" min={today} value={choice.arrive}
               aria-invalid={!!errors.arrive} onChange={(e) => set('arrive', e.target.value)} />
             <FieldError id="f-arrive" msg={errors.arrive} />
           </div>
-          <div className="field">
+          <div className="bk-field">
             <label htmlFor="f-leave">Avresa</label>
             <input id="f-leave" type="date" min={choice.arrive || today} value={choice.leave}
               aria-invalid={!!errors.leave} onChange={(e) => set('leave', e.target.value)} />
@@ -342,7 +425,7 @@ function CampingStep({ choice, set, errors }) {
           </div>
         </div>
       </fieldset>
-      <Counter label="2. Antal personer" hint="Vuxna och barn över 3 år" value={choice.people} max={camping.maxPeople} onChange={(v) => set('people', v)} />
+      <Counter label="Antal personer" hint={`Vuxna och barn över 3 år, max ${camping.maxPeople}`} value={choice.people} max={camping.maxPeople} onChange={(v) => set('people', v)} />
     </>
   )
 }
@@ -353,54 +436,45 @@ const contactFields = [
   { name: 'phone', label: 'Telefon', type: 'tel', autoComplete: 'tel' },
 ]
 
-function ContactStep({ contact, setContact, errors }) {
-  const set = (k, v) => setContact((c) => ({ ...c, [k]: v }))
+function ContactStep({ contact, setContact, errors, setErrors }) {
+  const set = (k, v) => { setContact((c) => ({ ...c, [k]: v })); setErrors((e) => (e[k] ? { ...e, [k]: undefined } : e)) }
   return (
-    <>
-      <h1>Dina uppgifter</h1>
-      <div className="form">
-        {contactFields.map((f) => (
-          <div className="field" key={f.name}>
-            <label htmlFor={'f-' + f.name}>{f.label}</label>
-            <input id={'f-' + f.name} type={f.type} autoComplete={f.autoComplete} value={contact[f.name]}
-              aria-invalid={!!errors[f.name]} aria-describedby={errors[f.name] ? 'f-' + f.name + '-fel' : undefined}
-              onChange={(e) => set(f.name, e.target.value)} />
-            <FieldError id={'f-' + f.name} msg={errors[f.name]} />
-          </div>
-        ))}
-        <div className="field">
-          <label htmlFor="f-message">Meddelande <span className="optional">(valfritt)</span></label>
-          <textarea id="f-message" rows={4} placeholder="T.ex. allergier eller frågor" value={contact.message} onChange={(e) => set('message', e.target.value)} />
+    <div className="bk-form">
+      {contactFields.map((f) => (
+        <div className="bk-field" key={f.name}>
+          <label htmlFor={'f-' + f.name}>{f.label}</label>
+          <input id={'f-' + f.name} type={f.type} autoComplete={f.autoComplete} value={contact[f.name]}
+            aria-invalid={!!errors[f.name]} aria-describedby={errors[f.name] ? 'f-' + f.name + '-fel' : undefined}
+            onChange={(e) => set(f.name, e.target.value)} />
+          <FieldError id={'f-' + f.name} msg={errors[f.name]} />
         </div>
-        <div className="field field--check">
-          <label>
-            <input id="f-terms" type="checkbox" checked={contact.terms} aria-invalid={!!errors.terms} onChange={(e) => set('terms', e.target.checked)} />
-            Jag godkänner bokningsvillkoren
-          </label>
-          <FieldError id="f-terms" msg={errors.terms} />
-        </div>
+      ))}
+      <div className="bk-field">
+        <label htmlFor="f-message">Meddelande <span className="bk-optional">(valfritt)</span></label>
+        <textarea id="f-message" rows={3} placeholder="T.ex. allergier eller frågor" value={contact.message} onChange={(e) => set('message', e.target.value)} />
       </div>
-    </>
+      <div className="bk-check">
+        <label>
+          <input id="f-terms" type="checkbox" checked={contact.terms} aria-invalid={!!errors.terms}
+            aria-describedby={errors.terms ? 'f-terms-fel' : undefined} onChange={(e) => set('terms', e.target.checked)} />
+          Jag godkänner bokningsvillkoren
+        </label>
+        <FieldError id="f-terms" msg={errors.terms} />
+      </div>
+    </div>
   )
 }
 
-function ReviewStep({ rows, contact, onEdit, firstLabel }) {
+function ReviewStep({ contact, onEdit }) {
   return (
-    <>
-      <h1>Stämmer allt?</h1>
-      <section className="review">
-        <div className="review__head"><h2>Din bokning</h2><button type="button" className="link" onClick={() => onEdit(1)}>Ändra <span className="sr-only">{firstLabel.toLowerCase()}</span></button></div>
-        <dl>{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v || '–'}</dd></div>)}</dl>
-      </section>
-      <section className="review">
-        <div className="review__head"><h2>Kontaktuppgifter</h2><button type="button" className="link" onClick={() => onEdit(2)}>Ändra <span className="sr-only">uppgifter</span></button></div>
-        <dl>
-          <div><dt>Namn</dt><dd>{contact.name}</dd></div>
-          <div><dt>E-post</dt><dd>{contact.email}</dd></div>
-          <div><dt>Telefon</dt><dd>{contact.phone}</dd></div>
-          <div><dt>Meddelande</dt><dd>{contact.message || '–'}</dd></div>
-        </dl>
-      </section>
-    </>
+    <section className="bk-review" aria-label="Kontaktuppgifter">
+      <dl>
+        <div><dt>Namn</dt><dd>{contact.name}</dd></div>
+        <div><dt>E-post</dt><dd>{contact.email}</dd></div>
+        <div><dt>Telefon</dt><dd>{contact.phone}</dd></div>
+        {contact.message && <div><dt>Meddelande</dt><dd>{contact.message}</dd></div>}
+      </dl>
+      <button type="button" className="bk-link" onClick={onEdit}>Ändra uppgifter</button>
+    </section>
   )
 }

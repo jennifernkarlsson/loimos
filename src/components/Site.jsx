@@ -191,3 +191,57 @@ export function PageIntro({ eyebrow, title, children }) {
     </section>
   )
 }
+
+// ===== Bokning i panel (Figma: Booking page A) =====
+// Hero överst och en panel med bild till vänster och mörk textyta till höger, som bokningspanelerna
+// på Bastuträdgård och Upplevelser. Används av /boka och /bekraftelse.
+export function BookingShell({ title, sub, image, imageAlt, children }) {
+  return (
+    <>
+      <div className="page-hero">
+        <SiteHeader variant="over" />
+        <div className="page-hero__inner">
+          <div className="page-hero__text">
+            <p className="eyebrow eyebrow--orange">Boka</p>
+            <div>
+              <h1>{title}</h1>
+              {sub && <p className="page-hero__sub">{sub}</p>}
+            </div>
+          </div>
+        </div>
+      </div>
+      <main id="innehall" className="bk">
+        <img className="bk__img" src={image} alt={imageAlt} />
+        <div className="bk__panel">{children}</div>
+      </main>
+      <SiteFooter />
+    </>
+  )
+}
+
+// Sammanfattningen: vad man bokar och totalpriset störst, sedan dag, tid, plats och antal
+// i ett rutnät, och prisuträkningen sist. Visas i varje steg så att inget behöver kommas ihåg.
+export function BookingSummary({ title, total, facts, breakdown, onEdit, editLabel }) {
+  return (
+    <section className="bk-sum" aria-label="Din bokning">
+      <div className="bk-sum__head">
+        <div>
+          <p className="bk-sum__eyebrow">Din bokning</p>
+          <h3 className="bk-sum__title">{title}</h3>
+        </div>
+        <p className="bk-sum__total"><span className="sr-only">Totalt </span>{total}</p>
+      </div>
+      <dl className="bk-sum__facts">
+        {facts.map(([k, v]) => (
+          <div key={k} className={v ? '' : 'is-empty'}><dt>{k}</dt><dd>{v || 'Inte valt'}</dd></div>
+        ))}
+      </dl>
+      {(breakdown || onEdit) && (
+        <div className="bk-sum__foot">
+          {breakdown && <p>{breakdown}</p>}
+          {onEdit && <button type="button" className="bk-link" onClick={onEdit}>{editLabel || 'Ändra'}</button>}
+        </div>
+      )}
+    </section>
+  )
+}

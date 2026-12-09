@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { SiteFooter, SiteHeader, Stepper, Summary } from '../components/Site'
+import { BookingShell, BookingSummary } from '../components/Site'
 import { getBooking } from '../data/bookingStore'
 import { kr } from '../data/loimos'
 
@@ -9,44 +9,46 @@ export const Route = createFileRoute('/bekraftelse')({
   head: () => ({ meta: [{ title: 'Tack för din bokning · Loimos' }] }),
 })
 
+// Samma panel som bokningen (Figma: Booking page A), med kvittot i samma sammanfattning.
 function Confirmation() {
   const { id } = Route.useSearch()
   const booking = id && getBooking(id)
-  const first = booking?.type === 'bastu' ? 'Välj tid' : 'Välj datum'
+  // Äldre bokningar (t.ex. exempeldatan i Admin) saknar sammanfattning: visa raderna i stället.
+  const sum = booking?.summary || (booking && {
+    title: booking.title,
+    facts: (booking.rows || []).filter(([k]) => k !== 'Pris').slice(0, 4),
+    breakdown: (booking.rows || []).find(([k]) => k === 'Pris')?.[1],
+  })
+
   return (
-    <>
-      <SiteHeader />
-      <main id="innehall" className="container narrow booking confirm">
-        <Stepper step={4} first={first} />
-        {booking ? (
-          <>
-            <div className="confirm__icon" aria-hidden="true">✓</div>
-            <h1>Tack {booking.name.split(' ')[0]}! Din bokning är klar.</h1>
-            <p className="lead">Vi har skickat en bekräftelse till {booking.email}. Ditt bokningsnummer är <strong>{booking.id}</strong>.</p>
-            <Summary rows={booking.rows || [['Bokning', booking.title]]} total={kr(booking.total)}>
-              <p className="hint">Du betalar på plats.</p>
-            </Summary>
-            <div className="confirm__info">
-              <h2>Inför besöket</h2>
-              <ul>
-                <li>Färjan går från Norrfjärden och tar ca 45 minuter.</li>
-                <li>Ta med badkläder, handduk och oömma skor.</li>
-                <li>Avboka kostnadsfritt senast 24 timmar innan.</li>
-              </ul>
-            </div>
-          </>
-        ) : (
-          <>
-            <h1>Vi hittar ingen bokning</h1>
-            <p className="lead">Bokningen kan ha gjorts i en annan webbläsare.</p>
-          </>
-        )}
-        <div className="btn-row">
-          <Link to="/" className="btn btn--dark">Till startsidan</Link>
-          <Link to="/upplevelser" className="btn btn--dark-outline">Se fler upplevelser</Link>
+    <BookingShell title="Tack för din bokning" sub="Vi ses på Holmön." image={booking?.image || '/images/bastu-stuga.jpg'} imageAlt={booking?.imageAlt || ''}>
+      {booking ? (
+        <>
+          <div className="bk__head">
+            <p className="bk__eyebrow">Bokning {booking.id}</p>
+            <h2>Tack {booking.name.split(' ')[0]}, bokningen är klar</h2>
+          </div>
+          <p className="bk-lead">Vi har skickat en bekräftelse till {booking.email}.</p>
+          <BookingSummary title={sum.title} total={kr(booking.total)} facts={sum.facts} breakdown={sum.breakdown} />
+          <div className="bk-info">
+            <p className="bk-label">Inför besöket</p>
+            <ul>
+              <li>Färjan går från Norrfjärden och tar ca 45 minuter.</li>
+              <li>Ta med badkläder, handduk och oömma skor.</li>
+              <li>Du betalar på plats. Avboka fritt fram till 24 timmar innan.</li>
+            </ul>
+          </div>
+        </>
+      ) : (
+        <div className="bk__head">
+          <h2>Vi hittar ingen bokning</h2>
+          <p className="bk-lead">Bokningen kan ha gjorts i en annan webbläsare.</p>
         </div>
-      </main>
-      <SiteFooter />
-    </>
+      )}
+      <div className="bk__actions">
+        <Link to="/" className="btn bk__back">Till startsidan</Link>
+        <Link to="/upplevelser" className="btn bk__next">Se fler upplevelser</Link>
+      </div>
+    </BookingShell>
   )
 }
