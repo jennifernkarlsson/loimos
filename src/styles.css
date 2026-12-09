@@ -914,3 +914,7 @@ button { font: inherit; color: inherit; }
 }
 /* Datumraden: 2 px linje så att den syns tydligare */
 .event-dates a { border-top-width: 2px; }
+
+/* Orange bokningsknappar i alla kortpaneler (Figma: Knapp/Kontur fylld #E78F3C) */
+.garden-book__list .btn, .venue-panel .btn, .event-slide__btn { background: #E78F3C; color: #20170F; border-color: transparent; }
+.garden-book__list .btn:hover, .venue-panel .btn:hover, .event-slide__btn:hover { background: #EFC395; color: #20170F; }
