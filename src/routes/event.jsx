@@ -95,8 +95,8 @@ function EventPage() {
                       inert={i !== index ? '' : undefined}
                     >
                       <img className="event-slide__img" src={e.sketch} alt={e.sketchAlt} width="1000" height="900" loading={i === 0 ? 'eager' : 'lazy'} />
-                      <div className="event-slide__panel">
-                        <p className="event-slide__date">{days[ed.getDay()]} {ed.getDate()} {monthsLong[ed.getMonth()]}</p>
+                      <div className="event-slide__panel" style={{ '--skiss': `url('${e.sketch}')` }}>
+                        <p className="event-slide__date">{i + 1} av {list.length} · {days[ed.getDay()]} {ed.getDate()} {monthsLong[ed.getMonth()]}</p>
                         <h2>{e.title}</h2>
                         <p className="event-slide__text">{e.text}</p>
                         <div className="event-slide__row">
@@ -104,7 +104,7 @@ function EventPage() {
                             <p className="event-slide__meta">{e.time} · {e.place}</p>
                             <p className="event-slide__price">{priceText(e)}</p>
                           </div>
-                          <Action e={e} className={'btn event-slide__btn' + (e.price == null ? ' event-slide__btn--outline' : '')}>{e.cta}</Action>
+                          <Action e={e} className="btn event-slide__btn">{e.cta}</Action>
                         </div>
                       </div>
                     </article>

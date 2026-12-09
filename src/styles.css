@@ -854,8 +854,26 @@ button { font: inherit; color: inherit; }
   .event-carousel__tabs::-webkit-scrollbar { display: none; }
   .event-carousel__tab-date { font-size: 16px; line-height: 24px; }
 }
-/* Gratis event: "Spara i kalendern" som konturknapp (Figma: Knapp/Kontur utan fyllning) */
-.event-slide__btn--outline { background: transparent; border-color: #FAF1E8; color: #FAF1E8; }
-.event-slide__btn--outline:hover { background: #FAF1E8; color: var(--dark); }
 /* Ram runt skissen: 4 px inre kant i #613224 (Figma: Bild, stroke inside) */
 .event-slide__img { outline: 4px solid #613224; outline-offset: -4px; }
+
+/* C3 – varm skugga: skissen suddad bakom texten under en rostfärgad ton.
+   Tonen är 80 % (Figma 72 %) så att ljus text klarar WCAG AA (≥ 4,7:1) på alla fem skisser. */
+.event-slide__panel { position: relative; overflow: hidden; background: #2A1F17; }
+.event-slide__panel::before { content: ''; position: absolute; inset: -120px; background: var(--skiss) center / cover; filter: blur(90px); }
+.event-slide__panel::after { content: ''; position: absolute; inset: 0; background: rgba(122, 59, 38, .8); }
+.event-slide__panel > * { position: relative; z-index: 1; }
+.event-slide__price { color: #FAF1E8; }
+.event-slide__btn { background: #EFC395; color: var(--dark); border-color: transparent; }
+.event-slide__btn:hover { background: #FAF1E8; }
+
+/* Avstånd som i Figma: pilar 24 px från kortet, datumsteg 32 px under. */
+.event-carousel__arrow--prev { left: -72px; }
+.event-carousel__arrow--next { right: -72px; }
+.event-carousel__tabs { margin-top: 32px; }
+@media (max-width: 1200px) {
+  .event-carousel__arrow--prev { left: 16px; }
+  .event-carousel__arrow--next { right: auto; left: 72px; }
+}
+@media (max-width: 760px) { .event-carousel__tabs { margin-top: 24px; } }
+.event-slide__btn { white-space: nowrap; padding-left: 16px; padding-right: 16px; }
