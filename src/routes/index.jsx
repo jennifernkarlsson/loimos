@@ -16,7 +16,6 @@ function Home() {
         <div className="hero__content">
           <h1>En plats där vilan börjar <br />där elden möter havet</h1>
           <p>Lugnare tempo, varm bastu och kallt hav.</p>
-          <Link to="/boka" search={{ typ: 'bastu' }} className="btn btn--light">Boka bastu</Link>
         </div>
       </div>
 
