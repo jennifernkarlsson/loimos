@@ -22,7 +22,7 @@ const bookMenu = {
   children: [
     { to: '/boka', search: { typ: 'bastu' }, label: 'Bastu' },
     { to: '/upplevelser', label: 'Upplevelsepaket' },
-    { to: '/boka', search: { typ: 'camping' }, label: 'Tältplats' },
+    { to: '/boka', search: { typ: 'camping' }, label: 'Camping' },
     { to: '/event', label: 'Event' },
     { to: '/hela-loimos', hash: 'forfragan', label: 'Hela Loimos' },
   ],
