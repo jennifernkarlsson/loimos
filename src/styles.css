@@ -798,3 +798,59 @@ button { font: inherit; color: inherit; }
 .map__cta-btn { padding: 16px 24px; }
 .map__cta-btn:hover, .home-venue .garden-book__list .btn:hover { background: #EFC395; color: #20170F; }
 @media (max-width: 760px) { .map__cta { margin-top: 48px; } .map__cta p { font-size: 24px; line-height: 32px; } }
+
+/* ===== Event – karusell med skisskort (Figma: Event – karusell + Event-kort C1) ===== */
+.event-carousel { width: min(100% - 2 * var(--px), 1000px); margin: 0 auto; padding: 64px 0 120px; }
+.event-carousel__stage { position: relative; }
+.event-carousel__viewport { overflow: hidden; }
+.event-carousel__track { display: flex; transition: transform .45s ease; }
+@media (prefers-reduced-motion: reduce) { .event-carousel__track { transition: none; } }
+.event-slide { flex: 0 0 100%; display: grid; grid-template-columns: 1fr 1fr; background: #7A3B26; }
+.event-slide__img { display: block; width: 100%; height: auto; aspect-ratio: 10 / 9; object-fit: cover; background: #FCEBDF; }
+.event-slide__panel { display: flex; flex-direction: column; justify-content: center; padding: 64px; color: #FAF1E8; }
+.event-slide__date { margin: 0 0 8px; font: 500 12px/16px var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.event-slide h2 { margin: 0 0 16px; font: 400 32px/44px var(--serif); text-transform: uppercase; color: #FAF1E8; }
+.event-slide__text { margin: 0 0 32px; font-size: 16px; line-height: 24px; }
+.event-slide__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid rgba(250, 241, 232, .35); border-bottom: 1px solid rgba(250, 241, 232, .35); }
+.event-slide__meta { margin: 0; font: 400 20px/32px var(--sans); }
+.event-slide__price { margin: 4px 0 0; font-size: 16px; line-height: 20px; color: #F2C9A0; }
+.event-slide__btn { flex: 0 0 auto; width: 196px; background: #FAF1E8; color: var(--dark); }
+.event-slide__btn:hover { background: #EFC395; }
+.event-slide__btn:focus-visible, .event-carousel__arrow:focus-visible, .event-carousel__tab:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+.event-carousel__arrow { position: absolute; top: 50%; width: 48px; height: 48px; margin-top: -24px; display: grid; place-items: center; border-radius: 50%; border: 1px solid #5B2E21; background: #5B2E21; color: #FAF1E8; cursor: pointer; transition: background .2s, opacity .2s; }
+.event-carousel__arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.event-carousel__arrow:hover:not(:disabled) { background: #7A3B26; }
+.event-carousel__arrow:disabled { background: transparent; color: #5B2E21; opacity: .35; cursor: default; }
+.event-carousel__arrow--prev { left: -80px; }
+.event-carousel__arrow--next { right: -80px; }
+
+.event-carousel__tabs { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid rgba(112, 64, 50, .2); }
+.event-carousel__tab { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 16px 16px 0 0; border: 0; background: none; text-align: left; cursor: pointer; color: #8A7060; }
+.event-carousel__tab::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: transparent; transition: background .2s; }
+.event-carousel__tab[aria-selected='true']::before { background: var(--orange); }
+.event-carousel__tab-date { font: 400 20px/28px var(--serif); text-transform: uppercase; }
+.event-carousel__tab-title { font: 400 12px/16px var(--sans); }
+.event-carousel__tab[aria-selected='true'] { color: var(--dark); }
+.event-carousel__tab[aria-selected='true'] .event-carousel__tab-title { font-weight: 500; }
+.event-carousel__tab:hover { color: var(--dark); }
+
+/* Pilarna får inte plats bredvid kortet: lägg dem på bildens kant. */
+@media (max-width: 1200px) {
+  .event-carousel__arrow { top: auto; bottom: 16px; margin-top: 0; }
+  .event-carousel__arrow--prev { left: 16px; }
+  .event-carousel__arrow--next { right: auto; left: 72px; }
+  .event-carousel__arrow:disabled { background: #FAF1E8; opacity: .6; }
+}
+@media (max-width: 1100px) { .event-slide__panel { padding: 48px 32px; } }
+@media (max-width: 760px) {
+  .event-carousel { padding: 48px 0 80px; }
+  .event-slide { grid-template-columns: 1fr; }
+  .event-slide__panel { padding: 48px 24px; }
+  .event-slide__row { flex-direction: column; align-items: stretch; gap: 16px; }
+  .event-slide__btn { width: 100%; }
+  .event-carousel__arrow { bottom: auto; top: calc((100vw - 2 * var(--px)) * .9 - 64px); }
+  .event-carousel__tabs { grid-template-columns: repeat(5, minmax(112px, 1fr)); overflow-x: auto; scrollbar-width: none; }
+  .event-carousel__tabs::-webkit-scrollbar { display: none; }
+  .event-carousel__tab-date { font-size: 16px; line-height: 24px; }
+}
