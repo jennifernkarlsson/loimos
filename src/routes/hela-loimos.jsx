@@ -74,12 +74,12 @@ function WholeVenue() {
             <section className="garden-intro">
               <div className="garden-intro__text">
                 <h2 className="garden-intro__title">
-                  För företaget,
-                  <em>en dag ute på Holmön</em>
+                  Gården blir er,
+                  <em>för en dag eller en helg</em>
                 </h2>
                 <hr />
-                <p>Ta med arbetslaget på en dag ute på Holmön. Kombinera arbete med återhämtning och roliga aktiviteter som stärker gruppen.</p>
-                <p>Vi skräddarsyr dagen efter era behov. Välj lokal, mat och aktiviteter nedan, så sätter vi ihop dagen åt er.</p>
+                <p>Hyr hela Loimos för bröllopet, festen eller arbetslaget. Logen, bastun, stranden och boendet är bara ert, och ni bestämmer hur dagen ska se ut.</p>
+                <p>Vi skräddarsyr allt efter era behov. Välj lokal, mat och aktiviteter nedan, så sätter vi ihop dagen åt er.</p>
               </div>
               <img className="garden-intro__img" src="/images/kort-hela-loimos.jpg" alt="Långbordsmiddag under ljusslingor i en skog" />
             </section>
