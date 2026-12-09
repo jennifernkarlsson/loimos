@@ -857,3 +857,5 @@ button { font: inherit; color: inherit; }
 /* Gratis event: "Spara i kalendern" som konturknapp (Figma: Knapp/Kontur utan fyllning) */
 .event-slide__btn--outline { background: transparent; border-color: #FAF1E8; color: #FAF1E8; }
 .event-slide__btn--outline:hover { background: #FAF1E8; color: var(--dark); }
+/* Ram runt skissen: 4 px inre kant i #613224 (Figma: Bild, stroke inside) */
+.event-slide__img { outline: 4px solid #613224; outline-offset: -4px; }
