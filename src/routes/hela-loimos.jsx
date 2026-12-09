@@ -89,7 +89,7 @@ function WholeVenue() {
               <div className="garden-book__panel">
                 <div className="garden-book__blur" style={{ backgroundImage: "url('/images/paket-foretag.jpg')" }} aria-hidden="true" />
                 <div className="garden-book__text">
-                  <p className="garden-book__eyebrow">Bygg er dag</p>
+                  <p className="garden-book__eyebrow">Skräddarsy er vistelse</p>
                   <h2 id="bygg-er-dag">Välj det ni vill ha med</h2>
                   <p>Se vad ni kan välja till lokal, mat och aktiviteter. Skicka förfrågan med det ni vill ha, så hör vi av oss inom två dagar.</p>
                   <OfferTabs />
