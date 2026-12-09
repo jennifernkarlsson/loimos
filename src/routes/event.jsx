@@ -95,7 +95,7 @@ function EventPage() {
                       inert={i !== index ? '' : undefined}
                     >
                       <img className="event-slide__img" src={e.sketch} alt={e.sketchAlt} width="1000" height="900" loading={i === 0 ? 'eager' : 'lazy'} />
-                      <div className="event-slide__panel" style={{ '--foto': `url('${e.image}')`, '--ton': e.tone ?? 0.72 }}>
+                      <div className="event-slide__panel">
                         <p className="event-slide__date">{i + 1} av {list.length} · {days[ed.getDay()]} {ed.getDate()} {monthsLong[ed.getMonth()]}</p>
                         <h2>{e.title}</h2>
                         <p className="event-slide__text">{e.text}</p>

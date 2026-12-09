@@ -881,3 +881,8 @@ button { font: inherit; color: inherit; }
    Tonen är 72 % som i Figma; Musik på sanden har ljusast foto och får 80 % för att klara AA. */
 .event-slide__panel::before { background: var(--foto) center / cover; filter: blur(40px); }
 .event-slide__panel::after { background: rgb(122 59 38 / var(--ton, .72)); }
+/* Val C – toning i rost (Figma: Jämförelse C). Ersätter fotot bakom texten.
+   Ljus text minst 6,3:1 och persika pris minst 4,6:1 över hela toningen. */
+.event-slide__panel { background: linear-gradient(135deg, #8A4630 0%, #62301F 100%); }
+.event-slide__panel::before, .event-slide__panel::after { content: none; }
+.event-slide__price { color: #F2C9A0; }
