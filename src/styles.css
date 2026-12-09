@@ -761,10 +761,8 @@ button { font: inherit; color: inherit; }
 .submenu--cta .submenu__toggle:hover, .submenu--cta.is-open .submenu__toggle { background: var(--cream); border-color: var(--cream); color: #282828; }
 .submenu--cta .submenu__toggle:hover, .submenu--cta.is-open .submenu__toggle { background: #EFC395; border-color: #EFC395; color: var(--dark); }
 
-/* Startsidan: texten i "Nu tänds elden på Holmön" linjerar med texten i panelen under (kant + panelens innerluft). */
-.split--intro .split__text { padding-left: calc(var(--px) + 96px); }
-@media (max-width: 1100px) { .split--intro .split__text { padding-left: calc(var(--px) + 48px); } }
-@media (max-width: 760px) { .split--intro .split__text { padding-left: calc(var(--px) + 24px); padding-right: calc(var(--px) + 24px); } }
+/* Startsidan: texten i "Nu tänds elden på Holmön" linjerar med vänsterkanten på panelen under. */
+.split--intro .split__text { padding-left: var(--px); }
 
 /* 16 px mellan toppmenyn och etiketten (eyebrow) på undersidorna, som i Figma. */
 .page-hero__text { margin-top: 16px; }
