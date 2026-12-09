@@ -760,3 +760,8 @@ button { font: inherit; color: inherit; }
 /* Boka i menyn: samma beiga kontrastfärg som de andra knapparna när man hovrar eller öppnar den. */
 .submenu--cta .submenu__toggle:hover, .submenu--cta.is-open .submenu__toggle { background: var(--cream); border-color: var(--cream); color: #282828; }
 .submenu--cta .submenu__toggle:hover, .submenu--cta.is-open .submenu__toggle { background: #EFC395; border-color: #EFC395; color: var(--dark); }
+
+/* Startsidan: texten i "Nu tänds elden på Holmön" linjerar med texten i panelen under (kant + panelens innerluft). */
+.split--intro .split__text { padding-left: calc(var(--px) + 96px); }
+@media (max-width: 1100px) { .split--intro .split__text { padding-left: calc(var(--px) + 48px); } }
+@media (max-width: 760px) { .split--intro .split__text { padding-left: calc(var(--px) + 24px); padding-right: calc(var(--px) + 24px); } }
