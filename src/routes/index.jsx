@@ -14,8 +14,11 @@ function Home() {
         <img className="hero__bg" src="/images/hero.jpg" alt="" />
         <SiteHeader variant="over" showCta={false} />
         <div className="hero__content">
-          <h1>En plats där vilan börjar <br />där elden möter havet</h1>
-          <p>Lugnare tempo, varm bastu och kallt hav.</p>
+          <div className="hero__text">
+            <h1>En plats för vila, <br />där elden möter havet</h1>
+            <p>Lugnare tempo, varm bastu och kallt hav.</p>
+          </div>
+          <Link to="/boka" search={{ typ: 'bastu' }} className="btn btn--light hero__btn">Boka bastu</Link>
         </div>
       </div>
 
@@ -28,7 +31,7 @@ function Home() {
             <p>Loimos är en ny plats för vedeldad bastu, kallbad och kvällar under bar himmel. Hit kommer du med vänner, familj eller nya bekanta för att värma upp, svalka av och stanna kvar vid elden.</p>
             <p>Här väntar värmen och någon att dela den med.</p>
           </div>
-          <img className="split__img" src="/images/intro.jpg" alt="Bara fötter som kliver över en mossig sten bland ormbunkar i skogen" />
+          <img className="split__img" src="/images/intro-bastu.jpg" alt="En bastuskopa i mässing häller vatten över heta bastustenar så att ångan stiger" />
         </section>
 
         {/* Bastuträdgård (Figma: Startsida – med Bastuträdgård-panel): samma panel som Hela Loimos, bilden till höger. */}
@@ -105,6 +108,8 @@ function Home() {
         </section>
 
         <MapSection />
+
+        <section className="tagline tagline--end" aria-hidden="true"><p>Eld · Bastu · Hav</p></section>
       </main>
       <SiteFooter />
     </>

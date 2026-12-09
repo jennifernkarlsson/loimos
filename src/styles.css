@@ -769,3 +769,24 @@ button { font: inherit; color: inherit; }
 /* På breda skärmar är panelen centrerad (max 1200 px): texten följer panelens vänsterkant även där. */
 .split--intro { container-type: inline-size; }
 .split--intro .split__text { padding-left: max(var(--px), calc(50cqw - var(--max) / 2)); }
+
+/* Startsidan enligt Figma "Startsida" (2026-12-09). */
+.hero { min-height: 550px; }
+.hero__content { gap: 24px; padding: 64px 24px 120px; }
+.hero__text { display: grid; gap: 8px; }
+.hero h1 { margin: 0; font: 500 40px/48px var(--serif); letter-spacing: .06em; }
+.hero__text p { margin: 0; font: 400 24px/32px var(--sans); }
+.hero__btn { padding: 16px 24px; background: #EFC395; color: #282828; }
+.hero__btn:hover { background: var(--cream); }
+.split--intro { grid-template-columns: 1fr minmax(0, 656px); }
+.split--intro .split__img { object-position: center 40%; }
+/* Avslutande ELD · BASTU · HAV före sidfoten, samma 64 px som övriga sektioner. */
+.tagline--end { padding-top: 64px; padding-bottom: 64px; }
+@media (max-width: 1100px) { .split--intro { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+  .hero { min-height: 480px; }
+  .hero h1 { font-size: 28px; line-height: 36px; }
+  .hero__text p { font-size: 18px; line-height: 28px; }
+  .split--intro { grid-template-columns: 1fr; }
+  .tagline--end { padding-top: 48px; padding-bottom: 48px; }
+}
