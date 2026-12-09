@@ -108,8 +108,6 @@ function Home() {
         </section>
 
         <MapSection />
-
-        <section className="tagline tagline--end" aria-hidden="true"><p>Eld · Bastu · Hav</p></section>
       </main>
       <SiteFooter />
     </>
