@@ -854,3 +854,6 @@ button { font: inherit; color: inherit; }
   .event-carousel__tabs::-webkit-scrollbar { display: none; }
   .event-carousel__tab-date { font-size: 16px; line-height: 24px; }
 }
+/* Gratis event: "Spara i kalendern" som konturknapp (Figma: Knapp/Kontur utan fyllning) */
+.event-slide__btn--outline { background: transparent; border-color: #FAF1E8; color: #FAF1E8; }
+.event-slide__btn--outline:hover { background: #FAF1E8; color: var(--dark); }

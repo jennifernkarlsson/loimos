@@ -104,7 +104,7 @@ function EventPage() {
                             <p className="event-slide__meta">{e.time} · {e.place}</p>
                             <p className="event-slide__price">{priceText(e)}</p>
                           </div>
-                          <Action e={e} className="btn event-slide__btn">{e.cta}</Action>
+                          <Action e={e} className={'btn event-slide__btn' + (e.price == null ? ' event-slide__btn--outline' : '')}>{e.cta}</Action>
                         </div>
                       </div>
                     </article>
