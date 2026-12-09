@@ -877,3 +877,7 @@ button { font: inherit; color: inherit; }
 }
 @media (max-width: 760px) { .event-carousel__tabs { margin-top: 24px; } }
 .event-slide__btn { white-space: nowrap; padding-left: 16px; padding-right: 16px; }
+/* C3 med foto: eventets foto suddas bakom texten (mindre suddigt = mer liv).
+   Tonen är 72 % som i Figma; Musik på sanden har ljusast foto och får 80 % för att klara AA. */
+.event-slide__panel::before { background: var(--foto) center / cover; filter: blur(40px); }
+.event-slide__panel::after { background: rgb(122 59 38 / var(--ton, .72)); }
