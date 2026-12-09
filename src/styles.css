@@ -912,3 +912,5 @@ button { font: inherit; color: inherit; }
   .event-list { gap: 48px; }
   .event-slide--flip .event-slide__img { order: 0; }
 }
+/* Datumraden: 2 px linje så att den syns tydligare */
+.event-dates a { border-top-width: 2px; }
