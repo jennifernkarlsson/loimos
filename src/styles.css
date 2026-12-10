@@ -1200,3 +1200,9 @@ html:has(.event-page) { scroll-padding-top: 184px; }
 /* Ljusa foton: tätare ton så att texten klarar WCAG AA. */
 .sauna-panel { --ton: .64; }
 .venue-panel { --ton: .58; }
+
+/* ===== Versaler bara i sidornas stora rubrik (headern), i sloganen på startsidan och i upplevelsernas namn ===== */
+.garden-intro__title, .garden-book h2, .event-upcoming h2, .event-item__date span, .event-slide h2,
+.event-dates__date, .bk__head h2, .bk-sum__title { text-transform: none; }
+.bk__head h2 { letter-spacing: 0; }
+.pkg-panels .pkg-panel h2 { text-transform: uppercase; }
