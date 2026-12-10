@@ -1227,3 +1227,21 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 /* Bastubokningen: samma beskärning av skopan som i Figma. */
 .bk__img[src*="boka-bastu"] { object-position: 76% 50%; }
 @media (max-width: 760px) { .bk__img[src*="boka-bastu"] { object-position: 50% 62%; } }
+
+/* Valrutor: när grannen blir högre hålls texten ihop i mitten, i stället för att ett glapp uppstår mellan raderna. */
+.bk-choice { align-content: center; }
+
+/* ===== Hela Loimos: förfrågan i samma stil som bokningen, centrerad och utan bild ===== */
+.inquiry.bk { width: min(100% - 2 * var(--px), 800px); margin: 0 auto 96px; grid-template-columns: 1fr; scroll-margin-top: 8px; }
+.inquiry .bk__panel { padding: 80px; }
+.inquiry .bk-lead { margin-top: 8px; }
+.inquiry .bk-field .bk-error { margin: 0; }
+.inquiry textarea { resize: vertical; }
+.inquiry__choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.inquiry__choices .bk-choice { flex: 1 1 auto; }
+.inquiry__two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+@media (max-width: 760px) {
+  .inquiry.bk { margin-bottom: 64px; }
+  .inquiry .bk__panel { padding: 48px 24px; }
+  .inquiry__two { grid-template-columns: 1fr; gap: 32px; }
+}

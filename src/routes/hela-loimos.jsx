@@ -9,7 +9,7 @@ const occasions = ['Bröllop', 'Företag', 'Retreat', 'Familjefest', 'Annat']
 const offer = [
   { title: 'Lokal och teknik', tab: 'Lokal', items: ['Dukning', 'Projektor och whiteboard', 'Stolar och bord', 'Högtalare och mikrofon', 'Öppen golvyta för rörelse', 'Sittplatser ute i naturen'] },
   { title: 'Mat och dryck', tab: 'Mat och dryck', items: ['Fika, frukt och snacks', 'Lunchbuffé', 'Något från grillen', 'Mat över öppen eld', 'Middag, två eller tre rätter', 'Öppen bar'] },
-  { title: 'Natur och välmående', tab: 'Natur', items: ['Havsdopp och bastu', 'Yoga på klipporna', 'Naturvandring', 'Cykeltur', 'Svamp och bär', 'Berguddens fyr'] },
+  { title: 'Natur och välmående', tab: 'Natur', items: ['Havsdopp och bastu', 'Yoga på klipporna', 'Naturvandring', 'Cykeltur', 'Svamp- och bärplockning', 'Berguddens fyr'] },
   { title: 'Nöje', tab: 'Nöje', items: ['Pizzabakning i vedugn', 'Golf på sanden', 'Konstworkshop', 'Dansworkshop', 'Quiz och brädspel', 'Femkamp och disco'] },
 ]
 
@@ -103,33 +103,40 @@ function WholeVenue() {
               </div>
             </section>
 
-            <section className="venue-form" id="forfragan">
-            <form className="venue__form form" onSubmit={submit} noValidate>
-              <h2>Skicka förfrågan</h2>
-              <p className="hint">Berätta vad ni vill ha med, datum och hur många ni är.</p>
-              <fieldset className="field">
-                <legend>Typ av tillfälle</legend>
-                <div className="chips" id="h-occasion" tabIndex={-1}>
-                  {occasions.map((o) => (
-                    <button key={o} type="button" className={'chip chip--small' + (v.occasion === o ? ' is-selected' : '')} aria-pressed={v.occasion === o} onClick={() => set('occasion', o)}>{o}</button>
-                  ))}
+            <section className="bk inquiry" id="forfragan" aria-labelledby="forfragan-rubrik">
+              <form className="bk__panel" onSubmit={submit} noValidate>
+                <div className="bk__head">
+                  <p className="bk__eyebrow">Skicka förfrågan</p>
+                  <h2 id="forfragan-rubrik">Berätta om er dag</h2>
+                  <p className="bk-lead">Skriv vad ni drömmer om, så hör vi av oss inom två dagar med ett förslag.</p>
                 </div>
-                {errors.occasion && <p className="error" role="alert">{errors.occasion}</p>}
-              </fieldset>
-              <div className="two-col">
-                <Field id="h-period" label="Önskat datum eller period" value={v.period} onChange={(x) => set('period', x)} error={errors.period} placeholder="T.ex. augusti 2027" />
-                <Field id="h-guests" label="Antal gäster" type="number" value={v.guests} onChange={(x) => set('guests', x)} error={errors.guests} />
-              </div>
-              <Field id="h-name" label="Namn" value={v.name} onChange={(x) => set('name', x)} error={errors.name} autoComplete="name" />
-              <Field id="h-email" label="E-post" type="email" value={v.email} onChange={(x) => set('email', x)} error={errors.email} autoComplete="email" />
-              <Field id="h-phone" label="Telefon (valfritt)" type="tel" value={v.phone} onChange={(x) => set('phone', x)} autoComplete="tel" />
-              <div className="field">
-                <label htmlFor="h-message">Berätta mer <span className="optional">(valfritt)</span></label>
-                <textarea id="h-message" rows={4} placeholder="Mat, boende, aktiviteter …" value={v.message} onChange={(e) => set('message', e.target.value)} />
-              </div>
-              <button type="submit" className="btn btn--orange btn--block">Skicka förfrågan</button>
-              <p className="hint">Ingen bokning görs ännu. Vi kontaktar dig först.</p>
-            </form>
+                <fieldset className="bk-group">
+                  <legend className="bk-label">Vad vill ni göra?</legend>
+                  <div className="inquiry__choices" id="h-occasion" tabIndex={-1}>
+                    {occasions.map((o) => (
+                      <button key={o} type="button" className={'bk-choice' + (v.occasion === o ? ' is-selected' : '')} aria-pressed={v.occasion === o} onClick={() => set('occasion', o)}>{o}</button>
+                    ))}
+                  </div>
+                  {errors.occasion && <p className="bk-error" role="alert">{errors.occasion}</p>}
+                </fieldset>
+                <div className="inquiry__two">
+                  <Field id="h-period" label="Önskat datum eller period" value={v.period} onChange={(x) => set('period', x)} error={errors.period} placeholder="T.ex. augusti 2027" />
+                  <Field id="h-guests" label="Antal gäster" type="number" min="1" inputMode="numeric" value={v.guests} onChange={(x) => set('guests', x)} error={errors.guests} />
+                </div>
+                <div className="inquiry__two">
+                  <Field id="h-name" label="Namn" value={v.name} onChange={(x) => set('name', x)} error={errors.name} autoComplete="name" />
+                  <Field id="h-email" label="E-post" type="email" value={v.email} onChange={(x) => set('email', x)} error={errors.email} autoComplete="email" />
+                </div>
+                <Field id="h-phone" label="Telefon (valfritt)" type="tel" value={v.phone} onChange={(x) => set('phone', x)} autoComplete="tel" />
+                <div className="bk-field">
+                  <label htmlFor="h-message">Berätta mer (valfritt)</label>
+                  <textarea id="h-message" rows={4} placeholder="Mat, boende, aktiviteter …" value={v.message} onChange={(e) => set('message', e.target.value)} />
+                </div>
+                <div className="bk__actions">
+                  <button type="submit" className="btn bk__next">Skicka förfrågan</button>
+                </div>
+                <p className="bk__note">Ingen bokning görs ännu. Vi kontaktar dig först.</p>
+              </form>
             </section>
           </>
         )}
@@ -169,10 +176,10 @@ function OfferTabs() {
 
 function Field({ id, label, error, onChange, ...rest }) {
   return (
-    <div className="field">
+    <div className="bk-field">
       <label htmlFor={id}>{label}</label>
       <input id={id} {...rest} aria-invalid={!!error} aria-describedby={error ? id + '-fel' : undefined} onChange={(e) => onChange(e.target.value)} />
-      {error && <p className="error" id={id + '-fel'} role="alert">{error}</p>}
+      {error && <p className="bk-error" id={id + '-fel'} role="alert">{error}</p>}
     </div>
   )
 }
