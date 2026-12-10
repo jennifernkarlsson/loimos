@@ -1281,3 +1281,15 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
   .highlights h2 { margin: 0; font-size: 24px; line-height: 32px; }
   .sauna-panel.garden-book, .camping-panel.garden-book { padding-bottom: 64px; }
 }
+
+/* Bildheadern anpassar höjden efter skärmen, så att symbolerna under syns helt utan att man scrollar.
+   264 px = symbolradens höjd inklusive luft. */
+@media (min-width: 761px) {
+  .page-hero--photo { height: clamp(340px, 100svh - 264px, 640px); }
+  .page-hero--photo .page-hero__inner { padding-bottom: 32px; }
+  .highlights { padding: 48px 0; }
+}
+@media (max-width: 760px) {
+  .page-hero--photo { height: clamp(300px, 100svh - 304px, 400px); }
+  .highlights { padding: 40px 0; gap: 16px; }
+}
