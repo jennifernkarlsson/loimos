@@ -41,7 +41,7 @@ function Home() {
             <div className="garden-book__blur" style={{ backgroundImage: "url('/images/bastu-stuga.jpg')" }} aria-hidden="true" />
             <div className="garden-book__text">
               <p className="garden-book__eyebrow">Bastuträdgård</p>
-              <h2 id="bastutradgard">Vedeldad bastu vid havet</h2>
+              <h2 id="bastutradgard">Vedeldad bastu</h2>
               <p>Värm upp i den vedeldade bastun, doppa dig i kallbadet och samlas kring elden efteråt. Kom själv eller boka hela bastun till ditt sällskap.</p>
               <ul className="garden-book__list">
                 <li>

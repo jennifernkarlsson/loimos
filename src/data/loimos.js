@@ -35,8 +35,8 @@ export const packages = [
     id: 'romantisk-getaway',
     cardIncludes: 'Övernattning, egen bastu, middag och bubbel ingår',
     name: 'Romantisk getaway',
-    label: 'För två · 1 natt',
-    order: 3,
+    label: 'För par · 1 natt',
+    order: 2,
     summary: 'Lämna mobilerna på färjan i Norrfjärden. Ni får kamera, klocka och en bok för era minnen, och på Loimos väntar varm bastu och kallbad.',
     options: [{ id: 'getaway', name: 'Getaway för två', price: 4250, unit: 'för två' }],
     audience: 'För två',
@@ -55,7 +55,7 @@ export const packages = [
     id: 'kalaset-mitt-pa-dan',
     cardIncludes: 'Guidad tur, bastu, pizza och DJ ingår',
     name: 'Kalaset mitt på dan',
-    label: 'För gäng och arbetslag · dagstur',
+    label: 'För grupper · dagstur',
     order: 4,
     summary: 'Starta festen till lunch. Guidad tur om öns natur och historia, sedan bastu, pizza och lunchbeat. Färjan hem går 16.45.',
     options: [
@@ -79,7 +79,7 @@ export const packages = [
     cardIncludes: 'Smakstopp, picknick, middag och cykel ingår',
     name: 'Söt tand',
     label: 'Mat och kultur · dagstur',
-    order: 2,
+    order: 3,
     summary: 'Smaka på Holmön under en heldag. Börja med hemrökt sik på Båtmuseet och avsluta med middag över öppen eld på Loimos innan färjan går 18.45.',
     options: [
       { id: 'dagstur', name: 'Dagstur', price: 580, unit: 'per person' },
