@@ -1136,3 +1136,12 @@ button { font: inherit; color: inherit; }
 /* ===== Textfärger på mörka kort: etikett = sekundär, pris = accent ===== */
 .garden-book__eyebrow, .event-slide__date { color: var(--text-on-dark-soft); }
 .pkg-panel__book .pkg-panel__price, .home-venue .garden-book__list h3, .venue-panel .garden-book__list h3 { color: var(--text-on-dark-accent); }
+
+/* ===== Startsidans bild: svag rödbrun ton bakom texten så att den går att läsa, resten av glöden får vara kvar ===== */
+.hero::after { background: radial-gradient(ellipse 34% 42% at 50% 52%, rgba(59, 25, 15, .36) 0%, rgba(59, 25, 15, .36) 55%, rgba(59, 25, 15, 0) 100%), linear-gradient(rgba(32, 23, 15, .6), rgba(32, 23, 15, 0) 30%, rgba(32, 23, 15, .2)); }
+@media (max-width: 1100px) { .hero::after { background: radial-gradient(ellipse 48% 42% at 50% 52%, rgba(59, 25, 15, .4) 0%, rgba(59, 25, 15, .4) 60%, rgba(59, 25, 15, 0) 100%), linear-gradient(rgba(32, 23, 15, .6), rgba(32, 23, 15, 0) 30%, rgba(32, 23, 15, .2)); } }
+@media (max-width: 760px) {
+  .hero::after { background: linear-gradient(rgba(32, 23, 15, .6), rgba(32, 23, 15, 0) 30%, rgba(32, 23, 15, .2)); }
+  .hero__bg { object-position: 74% center; }
+}
+@media (min-width: 431px) and (max-width: 760px) { .hero__bg { object-position: 95% center; } }
