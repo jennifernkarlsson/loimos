@@ -92,7 +92,7 @@ export function SiteHeader({ variant = 'solid' }) {
         {menu.map((m) => m.children ? (
           <SubMenu key={m.label} item={m} onNavigate={() => setOpen(false)} />
         ) : (
-          <Link key={m.label} to={m.to} hash={m.hash} onClick={() => setOpen(false)} activeOptions={{ exact: true, includeHash: true }}>
+          <Link key={m.label} to={m.to} hash={m.hash} onClick={() => setOpen(false)} activeOptions={{ exact: true, includeHash: !!m.hash }}>
             {m.label}
           </Link>
         ))}

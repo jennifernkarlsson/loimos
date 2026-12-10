@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { SiteFooter, SiteHeader } from '../components/Site'
 import { events, kr } from '../data/loimos'
@@ -8,7 +9,7 @@ export const Route = createFileRoute('/event')({
 })
 
 // Sidan följer Figma-ramen "Event – lista med datumrad (förslag)" på sidan Refined:
-// en datumrad överst som hoppar till varje event, och alla event som skisskort under varandra.
+// en rad med flikar överst som följer med vid scroll och hoppar till varje event, och alla event som skisskort under varandra.
 const months = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec']
 const monthsLong = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december']
 const days = ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag']
@@ -36,8 +37,48 @@ function Action({ e, className, children }) {
   )
 }
 
+// Håller reda på vilket event man tittar på, så att rätt flik markeras när man scrollar.
+function useActiveEvent(ids) {
+  const [active, setActive] = useState(ids[0])
+  const clicked = useRef(false)
+
+  useEffect(() => {
+    const spy = () => {
+      if (clicked.current) return
+      const line = window.innerHeight * 0.4
+      const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+      let now = ids[0]
+      for (const id of ids) if (document.getElementById(id)?.getBoundingClientRect().top <= line) now = id
+      setActive(atEnd ? ids[ids.length - 1] : now)
+    }
+    // Efter ett klick gäller det valda eventet tills besökaren själv scrollar vidare.
+    const release = () => { clicked.current = false }
+    spy()
+    window.addEventListener('scroll', spy, { passive: true })
+    window.addEventListener('wheel', release, { passive: true })
+    window.addEventListener('touchmove', release, { passive: true })
+    window.addEventListener('keydown', release)
+    return () => {
+      window.removeEventListener('scroll', spy)
+      window.removeEventListener('wheel', release)
+      window.removeEventListener('touchmove', release)
+      window.removeEventListener('keydown', release)
+    }
+  }, [])
+
+  // På mobilen scrollas raden i sidled så att den markerade fliken alltid syns.
+  useEffect(() => {
+    const link = document.querySelector(`.event-dates a[data-event="${active}"]`)
+    const row = link?.closest('ul')
+    if (row) row.scrollTo({ left: link.offsetLeft - row.offsetLeft - 24, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }, [active])
+
+  return [active, (id) => { clicked.current = true; setActive(id) }]
+}
+
 function EventPage() {
   const list = [...events].sort((a, b) => a.date.localeCompare(b.date))
+  const [active, setActive] = useActiveEvent(list.map((e) => e.id))
 
   return (
     <>
@@ -61,7 +102,7 @@ function EventPage() {
               const ed = d(e.date)
               return (
                 <li key={e.id}>
-                  <a href={'#' + e.id}>
+                  <a href={'#' + e.id} data-event={e.id} aria-current={active === e.id ? 'true' : undefined} onClick={() => setActive(e.id)}>
                     <span className="event-dates__date">{ed.getDate()} {months[ed.getMonth()]}</span>
                     <span className="event-dates__title">{e.title}</span>
                   </a>

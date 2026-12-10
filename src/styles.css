@@ -1161,3 +1161,31 @@ html { scroll-padding-top: 88px; }
   .header.is-stuck .header__nav { top: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .header { transition: none; } }
+
+/* ===== Event – datumraden som flikar (förslag D), samma uttryck som flikarna på Hela Loimos =====
+   Raden ligger kvar under toppmenyn och markerar det event man tittar på. */
+html:has(.event-page) { scroll-padding-top: 184px; }
+.event-list .event-slide { scroll-margin-top: 0; }
+.event-page { padding-top: 48px; }
+.event-dates { position: sticky; top: 70px; z-index: 20; margin-bottom: 40px; padding-top: 16px; background: var(--cream); }
+.event-dates ul { gap: 0; margin: 0; box-shadow: inset 0 -1px rgba(112, 64, 50, .6); }
+.event-dates a { gap: 4px; padding: 8px 8px 12px 0; border: 0; border-bottom: 3px solid transparent; }
+.event-dates__date { font-variant-numeric: lining-nums; }
+.event-dates__title { font-size: 16px; line-height: 24px; white-space: nowrap; }
+.event-dates a:hover { border-bottom-color: var(--text-on-light-accent); }
+.event-dates a[aria-current] { border-bottom-color: var(--orange); }
+.event-dates a[aria-current] .event-dates__date { font-weight: 600; color: var(--text-on-light); }
+.event-dates a[aria-current] .event-dates__title { font-weight: 500; color: var(--text-on-light); }
+.event-dates a:focus-visible { outline-offset: -2px; }
+@media (max-width: 1000px) { .event-dates__title { font-size: 14px; line-height: 20px; } }
+@media (max-width: 760px) {
+  html:has(.event-page) { scroll-padding-top: 160px; }
+  .event-page { padding-top: 32px; }
+  .event-dates { top: 64px; margin-bottom: 24px; padding-top: 8px; }
+  .event-dates ul { margin: 0; grid-template-columns: repeat(5, max-content); gap: 16px; }
+  .event-dates a { padding-right: 0; }
+}
+/* Låga skärmar (mobil på längden): raden följer inte med, så att korten får plats. */
+@media (max-height: 500px) { .event-dates { position: static; } html:has(.event-page) { scroll-padding-top: 88px; } }
+/* Surfplatta: toppmenyn är lite högre där, så raden lägger sig längre ner. */
+@media (min-width: 761px) and (max-width: 979px) and (min-height: 501px) { .event-dates { top: 84px; } html:has(.event-page) { scroll-padding-top: 196px; } }
