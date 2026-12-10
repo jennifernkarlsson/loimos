@@ -1223,3 +1223,7 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .venue-tabs__panel { height: auto; }
 @media (max-width: 400px) { .venue-tabs__list { gap: 0; justify-content: space-between; } }
 @media (min-width: 761px) and (max-width: 960px) { .venue-tabs__list { gap: 0; justify-content: space-between; } .venue-tabs__list button { letter-spacing: .04em; } }
+
+/* Bastubokningen: samma beskärning av skopan som i Figma. */
+.bk__img[src*="boka-bastu"] { object-position: 76% 50%; }
+@media (max-width: 760px) { .bk__img[src*="boka-bastu"] { object-position: 50% 62%; } }
