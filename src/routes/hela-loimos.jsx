@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { SiteFooter, SiteHeader } from '../components/Site'
+import { Highlights, SiteFooter, SiteHeader } from '../components/Site'
 import { saveBooking } from '../data/bookingStore'
 
 const occasions = ['Bröllop', 'Företag', 'Retreat', 'Familjefest', 'Annat']
@@ -59,7 +59,7 @@ function WholeVenue() {
           </section>
         ) : (
           <>
-            <div className="page-hero">
+            <div className="page-hero page-hero--photo page-hero--hela">
               <SiteHeader variant="over" showCta={false} />
               <div className="page-hero__inner">
                 <div className="page-hero__text">
@@ -72,18 +72,7 @@ function WholeVenue() {
               </div>
             </div>
 
-            <section className="garden-intro">
-              <div className="garden-intro__text">
-                <h2 className="garden-intro__title">
-                  Gården blir er,
-                  <em>för en dag eller en helg</em>
-                </h2>
-                <hr />
-                <p>Hyr hela Loimos för bröllopet, festen eller arbetslaget. Logen, bastun, stranden och boendet är bara ert, och ni bestämmer hur dagen ska se ut.</p>
-                <p>Vi skräddarsyr allt efter era behov. Välj lokal, mat och aktiviteter nedan, så sätter vi ihop dagen åt er.</p>
-              </div>
-              <img className="garden-intro__img" src="/images/kort-hela-loimos.jpg" alt="Långbordsmiddag under ljusslingor i en skog" />
-            </section>
+            <Highlights items={[['glas', 'Fira', 'Bröllop och fester.'], ['bord', 'Samlas', 'Möten och retreat.'], ['stuga', 'Sov över', 'Boendet är bara ert.']]} />
 
             <section className="garden-book pkg-panel venue-panel" aria-labelledby="bygg-er-dag">
               <img className="garden-book__img" src="/images/hela-loimos-dukning.jpg" alt="Långbord dukat med vit duk, ljus i mässingsstakar och små buketter i en sal med stenväggar" />

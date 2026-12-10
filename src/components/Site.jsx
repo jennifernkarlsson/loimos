@@ -273,3 +273,32 @@ export function BookingSummaryLine({ title, total, line, breakdown, onEdit, edit
     </section>
   )
 }
+
+// Tre korta höjdpunkter med handritade symboler, i samma färg som illustrationerna på Event.
+const symbols = {
+  skopa: <><path d="M12 34h30v3c0 9-6 15-15 15s-15-6-15-15z" /><path d="M42 37 58 18" /><path d="M20 26c-3-4 3-6 0-11M28 26c-3-4 3-6 0-11" /></>,
+  tunna: <><ellipse cx="32" cy="20" rx="21" ry="6" /><path d="M11 20l3 29c0 4 8 6 18 6s18-2 18-6l3-29" /><path d="M12 31c4 4 11 5 20 5s16-1 20-5M13.5 43c4 4 10 5 18.5 5s14.5-1 18.5-5" /><path d="M23 20c3-2 5 2 9 0s6 2 9 0" /></>,
+  eld: <><path d="M32 7c2 8 13 13 13 25a13 13 0 0 1-26 0c0-6 3-9 6-13 1 4 2 5 3 5 2-6 1-11 4-17z" /><path d="M32 45c-4 0-6-3-6-6 0-4 4-6 6-10 2 4 6 6 6 10 0 3-2 6-6 6z" /><path d="M13 57l38-7M13 50l38 7" /></>,
+  gryta: <><path d="M12 28h40M16 28v14a10 10 0 0 0 10 10h12a10 10 0 0 0 10-10V28" /><path d="M18 28a14 15 0 0 1 28 0" /><path d="M24 57l-3 4M40 57l3 4" /></>,
+  trad: <><path d="M24 8 12 30h6L9 48h30l-9-18h6Z M24 48v9" /><path d="M47 24 38 41h4l-3 7h16l-6-7h7Z M47 48v9" /></>,
+  talt: <path d="M6 52h52M32 14 11 52M32 14l21 38M32 14l-4-6M32 14l4-6M32 28l-9 24M32 28l9 24" />,
+  glas: <><path d="M12 12h15l-1.5 15a6 6 0 0 1-12 0Z M19.5 33v18 M13 51h13 M12.8 20h13.4" /><path d="M37 12h15l-1.5 15a6 6 0 0 1-12 0Z M44.5 33v18 M38 51h13 M37.8 20h13.4" /></>,
+  bord: <><path d="M8 32h48M14 32v20M50 32v20" /><path d="M24 32v-9M32 32V19M40 32v-9" /><path d="M24 19v-2M32 15v-2M40 19v-2" /></>,
+  stuga: <><path d="M8 32 30 14l22 18M13 28v24h34V28M26 52V39h8v13M6 52h52" /><path d="M52 7a7 7 0 1 0 6 11 6 6 0 0 1-6-11Z" /></>,
+}
+
+export function Highlights({ items }) {
+  return (
+    <section className="highlights" aria-label="Det här väntar">
+      {items.map(([symbol, title, text]) => (
+        <div className="highlights__item" key={title}>
+          <svg viewBox="0 0 64 64" aria-hidden="true">{symbols[symbol]}</svg>
+          <div>
+            <h2>{title}</h2>
+            <p>{text}</p>
+          </div>
+        </div>
+      ))}
+    </section>
+  )
+}

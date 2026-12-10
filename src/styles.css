@@ -1245,3 +1245,39 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
   .inquiry .bk__panel { padding: 48px 24px; }
   .inquiry__two { grid-template-columns: 1fr; gap: 32px; }
 }
+
+/* ===== Bildheader på undersidorna (Figma: Bildheader – alla sidor) =====
+   --topp är tonen uppifrån och --text är tonen bakom rubriken. De är olika starka beroende på fotot. */
+.page-hero--photo { --topp: 1; --text: 1; --pos: 50% 50%; --size: cover; --meny: .2; position: relative; z-index: 21; display: flex; flex-direction: column; height: clamp(440px, 72vh, 640px);
+  background:
+    radial-gradient(61% 44% at 50% 52%, rgb(42 18 9 / calc(.72 * var(--text))), rgb(42 18 9 / calc(.55 * var(--text))) 50%, rgb(42 18 9 / 0)),
+    linear-gradient(rgb(42 18 9 / var(--meny)) 60px, rgb(42 18 9 / 0) 150px),
+    linear-gradient(rgb(42 18 9 / calc(.78 * var(--topp))), rgb(42 18 9 / calc(.3 * var(--topp))) 30%, rgb(42 18 9 / calc(.16 * var(--topp))) 75%, rgb(42 18 9 / calc(.4 * var(--topp)))),
+    var(--img) var(--pos) / var(--size) no-repeat var(--brand); }
+.page-hero--photo .page-hero__inner { flex: 1; display: grid; place-content: center; padding-bottom: 48px; }
+.page-hero--photo .page-hero__text { margin-top: 0; }
+.page-hero--bastu { --img: url('/images/header-bastu.jpg'); --pos: 50% 56%; }
+.page-hero--upplevelser { --img: url('/images/header-upplevelser.jpg'); --pos: 100% 28%; --size: 113% auto; --topp: .75; --text: .85; --meny: .62; }
+.page-hero--event { --img: url('/images/header-event.jpg'); --pos: 50% 29%; --topp: .8; --meny: .3; --text: .62; }
+.page-hero--camping { --img: url('/images/header-camping.jpg'); --topp: .3; --text: .4; }
+.page-hero--hela { --img: url('/images/header-hela.jpg'); --pos: 50% 71%; }
+
+.highlights { width: min(100% - 2 * var(--px), var(--max)); margin: 0 auto; padding: 64px 0; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+.highlights__item { display: grid; justify-items: center; align-content: start; gap: 12px; padding: 8px 24px; }
+.highlights__item + .highlights__item { border-left: 1px solid #D9BFAE; }
+.highlights svg { width: 72px; height: 72px; fill: none; stroke: #6B2F1F; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.highlights h2 { margin: 0 0 4px; font: 400 32px/40px var(--serif); color: var(--text-on-light-accent); }
+.highlights p { margin: 0; line-height: 24px; color: var(--text-on-light-soft); text-wrap: balance; }
+.sauna-panel.garden-book, .camping-panel.garden-book { padding: 0 0 96px; }
+@media (max-width: 760px) {
+  .page-hero--photo { --text: 1; height: 400px; background-size: auto, auto, auto, cover; }
+  .page-hero--event { --text: 1; }
+  .page-hero--upplevelser { --topp: 1; --text: 1; --meny: .4; }
+  .page-hero--photo .page-hero__inner { padding-bottom: 24px; }
+  .highlights { grid-template-columns: 1fr; gap: 24px; padding: 48px 0; text-align: left; }
+  .highlights__item { grid-template-columns: 56px 1fr; justify-items: start; align-items: center; gap: 16px; padding: 0; }
+  .highlights__item + .highlights__item { border-left: 0; }
+  .highlights svg { width: 56px; height: 56px; }
+  .highlights h2 { margin: 0; font-size: 24px; line-height: 32px; }
+  .sauna-panel.garden-book, .camping-panel.garden-book { padding-bottom: 64px; }
+}

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { SiteFooter, SiteHeader } from '../components/Site'
+import { Highlights, SiteFooter, SiteHeader } from '../components/Site'
 import { kr, sauna } from '../data/loimos'
 
 export const Route = createFileRoute('/bastutradgard')({
@@ -11,7 +11,7 @@ export const Route = createFileRoute('/bastutradgard')({
 function Bastutradgard() {
   return (
     <>
-      <div className="page-hero">
+      <div className="page-hero page-hero--photo page-hero--bastu">
         <SiteHeader variant="over" showCta={false} />
         <div className="page-hero__inner">
           <div className="page-hero__text">
@@ -25,19 +25,7 @@ function Bastutradgard() {
       </div>
 
       <main id="innehall">
-        <section className="garden-intro">
-          <div className="garden-intro__text">
-            <h2 className="garden-intro__title">
-              En plats för värme,
-              <em>vid havet på Holmön</em>
-            </h2>
-            <hr />
-            <p>Bastun värms med ved, och havet ligger några steg bort. Här får dagen ta tid: värm upp, doppa dig i kallbadet och samlas kring elden efteråt.</p>
-            <p>Kom själv och dela värmen med andra gäster, eller boka hela bastun till ditt sällskap. För vänner, familj eller jobbet.</p>
-            <a href="#boka" className="btn btn--brown">Visa bastupaket</a>
-          </div>
-          <img className="garden-intro__img" src="/images/bastu-stuga.jpg" alt="Röd bastustuga bland björkar, med en badtunna i trä framför" />
-        </section>
+        <Highlights items={[['skopa', 'Värm upp', 'Två timmar i den vedeldade bastun.'], ['tunna', 'Doppa dig', 'I kallbadet eller i havet intill.'], ['eld', 'Stanna kvar', 'Samlas kring elden efteråt.']]} />
 
         <section className="garden-book pkg-panel sauna-panel" id="boka" aria-labelledby="boka-rubrik">
           <img className="garden-book__img" src="/images/bastu-inne.jpg" alt="Bastu i trä med vedkamin och utsikt mot en dimmig sjö" />

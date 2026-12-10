@@ -82,7 +82,7 @@ function EventPage() {
 
   return (
     <>
-      <div className="page-hero">
+      <div className="page-hero page-hero--photo page-hero--event">
         <SiteHeader variant="over" />
         <div className="page-hero__inner">
           <div className="page-hero__text">

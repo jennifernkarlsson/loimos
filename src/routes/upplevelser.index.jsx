@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { SiteFooter, SiteHeader } from '../components/Site'
+import { Highlights, SiteFooter, SiteHeader } from '../components/Site'
 import { kr, packages } from '../data/loimos'
 
 export const Route = createFileRoute('/upplevelser/')({
@@ -20,7 +20,7 @@ function priceText(pkg) {
 function Packages() {
   return (
     <>
-      <div className="page-hero">
+      <div className="page-hero page-hero--photo page-hero--upplevelser">
         <SiteHeader variant="over" showCta={false} />
         <div className="page-hero__inner">
           <div className="page-hero__text">
@@ -34,19 +34,7 @@ function Packages() {
       </div>
 
       <main id="innehall">
-        <section className="garden-intro">
-          <div className="garden-intro__text">
-            <h2 className="garden-intro__title">
-              Färdiga paket,
-              <em>eller skräddarsytt för er</em>
-            </h2>
-            <hr />
-            <p>Loimos har mycket att ge: skog, hav, god mat och lugn. Vi har samlat det i paket med bastu, mat och tid i naturen. Varje paket bokas på utvalda datum.</p>
-            <p>Har ni andra önskemål? Vi skräddarsyr gärna ett paket efter er, till exempel för ett bröllop, en företagsdag eller ett kalas.</p>
-            <Link to="/hela-loimos" className="btn btn--brown">Skräddarsy ett paket</Link>
-          </div>
-          <img className="garden-intro__img" src="/images/upplevelser-intro.jpg" alt="Dimmig sjö i soluppgång med en roddbåt vid en brygga" />
-        </section>
+        <Highlights items={[['skopa', 'Basta', 'Vedeldad bastu och kallbad.'], ['gryta', 'Ät gott', 'Mat över öppen eld.'], ['trad', 'Upptäck', 'Vandra och cykla på ön.']]} />
 
         <div className="pkg-panels">
           {list.map((pkg, i) => (
