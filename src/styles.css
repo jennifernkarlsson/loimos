@@ -42,6 +42,12 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 24px; color: var(--ink); background: var(--cream); }
+/* ===== Bokstavsavstånd: Jost får 2 % så att texten blir lättare att läsa =====
+   :where() gör att alla regler med eget avstånd (etiketter, knappar, meny) fortfarande gäller. Serifen rörs inte. */
+body { letter-spacing: .02em; }
+:where(p, li, td, dd, label, legend, input, textarea, select, button, output, .bk-choice__title, .bk-choice__sub, .bk-row__title, .bk-row__sub, .event-dates__title, .optional, .footer__social a, .admin__site, .mono) { letter-spacing: .02em; }
+:where(h1, h2, h3, h1 em, h2 em, .split em, .map__cta p, .page-hero__sub, .bk-sum__total, .bk-sum__total *, .bk-week__range, .bk-day__num, .event-dates__date, .bk-cal__head p) { letter-spacing: normal; }
+
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; }
