@@ -1119,3 +1119,28 @@ button { font: inherit; color: inherit; }
   .pkg-panel__btn { width: 100%; }
 }
 .bk-includes { margin: 0; padding: 0 0 0 20px; display: grid; gap: 4px; font-size: 16px; line-height: 24px; }
+
+/* ===== Kalender i bokningen: sand, vald dag i brunt ===== */
+.bk-date { position: relative; }
+.bk-date__field { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 12px 16px; border: 1px solid rgba(240, 230, 218, .5); background: rgba(250, 241, 232, .06); color: var(--cream); font: 400 16px/24px var(--sans); text-align: left; cursor: pointer; }
+.bk-date__field:hover, .bk-date__field[aria-expanded="true"] { border-color: var(--cream); }
+.bk-date__field.is-empty { color: rgba(240, 230, 218, .8); }
+.bk-date__field:focus-visible { outline: 2px solid var(--orange); outline-offset: 0; }
+.bk-cal { position: absolute; z-index: 10; top: calc(100% + 8px); left: 0; width: 340px; padding: 24px; background: #EBDCC9; color: var(--ink); box-shadow: 0 16px 40px rgba(0, 0, 0, .35); }
+.bk-field:last-child > .bk-date .bk-cal { left: auto; right: 0; }
+.bk-cal__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.bk-cal__head p { margin: 0; font: 500 24px/32px var(--serif); }
+.bk-cal__head div { display: flex; gap: 8px; margin-right: -8px; }
+.bk-cal__head button { width: 40px; height: 40px; border: 0; background: none; font-size: 24px; line-height: 1; color: #704032; cursor: pointer; }
+.bk-cal__head button:hover:not(:disabled) { background: #DCC7AE; }
+.bk-cal__head button:disabled { opacity: .3; cursor: not-allowed; }
+.bk-cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 4px; }
+.bk-cal__wd { padding: 8px 0; text-align: center; font: 500 12px/16px var(--sans); color: #5C4A3A; }
+.bk-cal__grid button { height: 40px; padding: 0; border: 0; background: none; color: var(--ink); font: 400 16px/24px var(--sans); cursor: pointer; }
+.bk-cal__grid button:hover:not(:disabled), .bk-cal__grid button.is-between { background: #DCC7AE; }
+.bk-cal__grid button:disabled:not(.is-selected) { color: #9A8875; cursor: not-allowed; }
+.bk-cal__grid button.is-selected, .bk-cal__grid button.is-selected:hover { background: #704032; color: var(--cream); }
+.bk-cal button:focus-visible { outline: 2px solid #A9631F; outline-offset: -2px; }
+.bk-date__field[aria-invalid="true"] { border: 2px solid #F2B38A; }
+.bk--ljus .bk-date__field { background: #fff; border-color: #8E7F72; color: var(--ink); }
+@media (max-width: 480px) { .bk-cal { width: 100%; padding: 16px; } }

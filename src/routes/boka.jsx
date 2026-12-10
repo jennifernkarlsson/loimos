@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { BookingShell, BookingSummary, BookingSummaryLine, SiteFooter, SiteHeader } from '../components/Site'
+import { addDays, DatePicker } from '../components/DatePicker'
 import { camping, formatDate, getEvent, getOption, getPackage, isFull, kr, sauna, shortDate, upcomingDays } from '../data/loimos'
 import { saveBooking } from '../data/bookingStore'
 
@@ -454,14 +455,15 @@ function CampingStep({ choice, set, errors }) {
         <div className="bk-two">
           <div className="bk-field">
             <label htmlFor="f-arrive">Ankomst</label>
-            <input id="f-arrive" type="date" min={today} value={choice.arrive}
-              aria-invalid={!!errors.arrive} onChange={(e) => set('arrive', e.target.value)} />
+            <DatePicker id="f-arrive" label="Ankomst" value={choice.arrive} min={today} rangeStart={choice.arrive} rangeEnd={choice.leave}
+              invalid={errors.arrive} describedBy="f-arrive-fel"
+              onChange={(v) => { set('arrive', v); if (choice.leave && choice.leave <= v) set('leave', '') }} />
             <FieldError id="f-arrive" msg={errors.arrive} />
           </div>
           <div className="bk-field">
             <label htmlFor="f-leave">Avresa</label>
-            <input id="f-leave" type="date" min={choice.arrive || today} value={choice.leave}
-              aria-invalid={!!errors.leave} onChange={(e) => set('leave', e.target.value)} />
+            <DatePicker id="f-leave" label="Avresa" value={choice.leave} min={addDays(choice.arrive || today, 1)} rangeStart={choice.arrive} rangeEnd={choice.leave}
+              invalid={errors.leave} describedBy="f-leave-fel" onChange={(v) => set('leave', v)} />
             <FieldError id="f-leave" msg={errors.leave} />
           </div>
         </div>
