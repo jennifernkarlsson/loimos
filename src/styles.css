@@ -1074,9 +1074,12 @@ button { font: inherit; color: inherit; }
 
 /* ===== Paketkort (Figma: Paket – Alternativ v4b): upplevelse, linje, pris och en knapp ===== */
 .pkg-panel .garden-book__panel { min-height: 588px; padding: 80px; align-items: center; }
-.pkg-panel .garden-book__panel::after { background: rgba(32, 23, 15, .75); }
+/* Mörk ton över det suddiga fotot. Ljusare foton behöver en tätare ton för att texten ska klara 4,5:1. */
+.pkg-panel .garden-book__panel::after { background: rgb(32 23 15 / var(--ton, .5)); }
+#kalaset-mitt-pa-dan { --ton: .55; }
+#sa-mycket-battre { --ton: .65; }
 .pkg-panel .garden-book__text { max-width: 440px; }
-.pkg-panel .garden-book__eyebrow { margin: 0 0 12px; color: #C9B8A3; }
+.pkg-panel .garden-book__eyebrow { margin: 0 0 12px; color: #DCCBB8; }
 .pkg-panel.garden-book h2 { margin: 0 0 16px; font: 400 40px/48px var(--serif); }
 .pkg-panel .garden-book__text > .pkg-panel__summary { margin: 0; line-height: 24px; }
 .pkg-panel__book { margin-top: 32px; padding-top: 32px; border-top: 1px solid rgba(244, 244, 244, .3); }
