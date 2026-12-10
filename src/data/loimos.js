@@ -17,7 +17,7 @@ export const packages = [
     name: 'Reset',
     label: 'Återhämtning · 1 dygn',
     order: 1,
-    summary: 'Ett dygn för att landa. Vandra och cykla på ön, balansera nervsystemet med focusing somatics och svettas ut stressen i bastun.',
+    summary: 'Ett dygn för att landa. Vandra, cykla, balansera nervsystemet med focusing somatics och svettas ut stressen i bastun.',
     options: [{ id: 'dygn', name: 'Reset, ett dygn', price: 2400, unit: 'per person' }],
     audience: 'För dig själv',
     lead: 'Ett dygn för att landa i kroppen, med natur, rörelse och bastu.',
@@ -126,8 +126,8 @@ export const getOption = (pkg, id) => pkg?.options?.find((o) => o.id === id) || 
 export const events = [
   { id: 'musik-pa-sanden', sketch: '/images/skiss-musik-pa-sanden.jpg', sketchAlt: 'Skiss av en mikrofon och en förstärkare i sanden vid havet', date: '2027-08-07', time: '19:00', end: '22:00', title: 'Musik på sanden', place: 'Stranden', price: null, unit: '', cta: 'Spara i kalendern', text: 'Akustisk livemusik på stranden medan solen går ner över havet. Ta med en filt och något att dricka.', image: '/images/event-musik-pa-sanden.jpg' },
   { id: 'vaffel-och-skoterfest', sketch: '/images/skiss-vaffel-och-skoterfest.jpg', sketchAlt: 'Skiss av våfflor med grädde och hjortron, en brasa och en skoter på isen', date: '2027-12-11', time: '13:00', end: '16:00', title: 'Våfflor och skoter', place: 'Stranden', price: null, unit: '', cta: 'Spara i kalendern', text: 'Nygräddade våfflor med sylt och grädde, kaffe och brasa. Kom på skoter och värm dig en stund.', image: '/images/plats-gardshuset.jpg' },
-  { id: 'pizza-och-bars', sketch: '/images/skiss-pizza-och-bars.jpg', sketchAlt: 'Skiss av två ölglas som skålar över två pizzor på en rutig duk', date: '2027-08-28', time: '18:00', end: '22:00', title: 'Pizza och bärs', place: 'Uteköket', price: 150, unit: 'per person', count: 'Antal personer', cta: 'Boka plats', text: 'Vedugnspizza direkt från Uteköket och öl från lokala bryggerier vid långbordet.', image: '/images/plats-utekok.jpg' },
-  { id: 'dans-i-logen', sketch: '/images/skiss-dans-i-logen.jpg', sketchAlt: 'Skiss av ett par som dansar under takbjälkarna i logen', date: '2027-09-04', time: '18:00', end: '01:00', title: 'Dans i logen', place: 'Logen', price: 200, unit: 'per person', count: 'Antal personer', cta: 'Boka plats', text: 'Ett liveband spelar under takbjälkarna i logen. Dansa hela kvällen eller sitt med något gott vid baren.', image: '/images/plats-logen.jpg' },
+  { id: 'pizza-och-bars', sketch: '/images/skiss-pizza-och-bars.jpg', sketchAlt: 'Skiss av två ölglas som skålar över två pizzor på en rutig duk', date: '2027-08-28', time: '18:00', end: '22:00', title: 'Pizza och bärs', place: 'Uteköket', price: 150, unit: 'per person', count: 'Antal personer', cta: 'Boka plats', text: 'Vedugnspizza från Uteköket och öl från lokala bryggerier vid långbordet.', image: '/images/plats-utekok.jpg' },
+  { id: 'dans-i-logen', sketch: '/images/skiss-dans-i-logen.jpg', sketchAlt: 'Skiss av ett par som dansar under takbjälkarna i logen', date: '2027-09-04', time: '18:00', end: '01:00', title: 'Dans i logen', place: 'Logen', price: 200, unit: 'per person', count: 'Antal personer', cta: 'Boka plats', text: 'Liveband under takbjälkarna i logen. Dansa hela kvällen eller ta något gott i baren.', image: '/images/plats-logen.jpg' },
   { id: 'bouleturnering', sketch: '/images/skiss-bouleturnering.jpg', sketchAlt: 'Skiss av en hand som kastar ett boulklot mot lillgrisen', date: '2027-09-25', time: '13:00', end: '17:00', title: 'Bouleturnering', place: 'Gårdsplanen', price: 150, unit: 'per lag', count: 'Antal lag (två personer per lag)', cta: 'Boka plats', text: 'Spela i lag om två på Gårdsplanen. Alla nivåer är välkomna, och vinnarlaget får middag för två.', image: '/images/plats-paviljongen.jpg' },
 ]
 

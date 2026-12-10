@@ -1212,3 +1212,14 @@ html:has(.event-page) { scroll-padding-top: 184px; }
 .event-dates__date, .bk__head h2, .bk-sum__title { text-transform: none; }
 .bk__head h2 { letter-spacing: 0; }
 .pkg-panels .pkg-panel h2 { text-transform: uppercase; }
+
+/* ===== Inga ensamma ord på sista raden ===== */
+p, li, dd { text-wrap: pretty; }
+h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead, .card__text { text-wrap: balance; }
+@media (min-width: 1001px) { .event-slide__row { gap: 12px; } .event-slide__btn { width: 172px; padding-left: 8px; padding-right: 8px; } .event-slide__meta { white-space: nowrap; } }
+@media (min-width: 761px) and (max-width: 880px) { .event-slide__row { flex-direction: column; align-items: stretch; gap: 16px; } .event-slide__btn { width: 100%; } }
+
+/* Hela Loimos: fyra menyer med sex val var, så höjden följer innehållet. */
+.venue-tabs__panel { height: auto; }
+@media (max-width: 400px) { .venue-tabs__list { gap: 0; justify-content: space-between; } }
+@media (min-width: 761px) and (max-width: 960px) { .venue-tabs__list { gap: 0; justify-content: space-between; } .venue-tabs__list button { letter-spacing: .04em; } }

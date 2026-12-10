@@ -9,7 +9,8 @@ const occasions = ['Bröllop', 'Företag', 'Retreat', 'Familjefest', 'Annat']
 const offer = [
   { title: 'Lokal och teknik', tab: 'Lokal', items: ['Dukning', 'Projektor och whiteboard', 'Stolar och bord', 'Högtalare och mikrofon', 'Öppen golvyta för rörelse', 'Sittplatser ute i naturen'] },
   { title: 'Mat och dryck', tab: 'Mat och dryck', items: ['Fika, frukt och snacks', 'Lunchbuffé', 'Något från grillen', 'Mat över öppen eld', 'Middag, två eller tre rätter', 'Öppen bar'] },
-  { title: 'Aktiviteter', tab: 'Aktiviteter', items: ['Pizzabakning i vedugn', 'Golf på sanden', 'Dramapedagog', 'Konstworkshop', 'Dansworkshop', 'Dans för hälsa', 'Meditation', 'Yoga på klipporna', 'Naturvandring', 'Cykeltur', 'Svamp och bär', 'Berguddens fyr', 'Fjäderägg', 'Båtmuseet', 'Havsdopp och bastu', 'Quiz och brädspel', 'Dart och biljard', 'Femkamp och disco'] },
+  { title: 'Natur och välmående', tab: 'Natur', items: ['Havsdopp och bastu', 'Yoga på klipporna', 'Naturvandring', 'Cykeltur', 'Svamp och bär', 'Berguddens fyr'] },
+  { title: 'Nöje', tab: 'Nöje', items: ['Pizzabakning i vedugn', 'Golf på sanden', 'Konstworkshop', 'Dansworkshop', 'Quiz och brädspel', 'Femkamp och disco'] },
 ]
 
 export const Route = createFileRoute('/hela-loimos')({

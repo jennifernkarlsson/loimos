@@ -15,7 +15,7 @@ function Home() {
         <SiteHeader variant="over" showCta={false} />
         <div className="hero__content">
           <div className="hero__text">
-            <h1>En plats för vila, <br />där elden möter havet</h1>
+            <h1>En plats för vila, <br />där elden möter havet</h1>
             <p>Lugnare tempo, varm bastu och kallt hav.</p>
           </div>
           <Link to="/boka" search={{ typ: 'bastu' }} className="btn btn--light hero__btn">Boka bastu</Link>
@@ -58,7 +58,7 @@ function Home() {
               <img src="/images/kort-upplevelser.jpg" alt="Badtunna på ett trädäck i skogen, upplyst av ljusslingor och lyktor" />
               <div className="card__body">
                 <h3>Upplevelser</h3>
-                <p className="card__text">Paket med bastu, mat och tid i naturen på Holmön.</p>
+                <p className="card__text">Färdiga paket med bastu, mat och tid i naturen på Holmön.</p>
                 <Link to="/upplevelser" className="btn btn--outline-light">Se paketen</Link>
               </div>
             </article>

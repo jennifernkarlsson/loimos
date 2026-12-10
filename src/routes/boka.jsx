@@ -137,7 +137,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
     const dateLabel = pkg.dates.find((d) => d.id === choice.date)?.label
     facts = [
       ['Datum', dateLabel],
-      ['Plats', 'Loimos, Holmön'],
+      ['Plats', 'Loimos, Holmön'],
       ['Antal', persons(choice.people)],
     ]
     breakdown = pkg.perPerson ? `${choice.people} × ${kr(price)}` : `${kr(price)} ${pkg.unit}`
