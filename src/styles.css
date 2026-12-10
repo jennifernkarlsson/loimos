@@ -1193,14 +1193,10 @@ html:has(.event-page) { scroll-padding-top: 184px; }
 /* ===== Samma kort överallt: Bastu, Camping och Hela Loimos följer upplevelsekorten ===== */
 .pkg-panel.garden-book h2 { text-wrap: balance; }
 .sauna-panel.garden-book { padding: 24px 0 120px; }
-.pkg-panel__book--two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.pkg-panel__book--two h3 { margin: 0 0 4px; font: 400 16px/24px var(--sans); color: var(--text-on-dark); }
-.pkg-panel__book--two .pkg-panel__btn { width: 100%; min-width: 0; }
 .venue-panel .venue-tabs { margin: 32px 0 0; }
 @media (max-width: 760px) {
   .sauna-panel.garden-book { padding-bottom: 64px; }
 }
-@media (max-width: 480px) { .pkg-panel__book--two { grid-template-columns: 1fr; gap: 32px; } }
 /* Ljusa foton: tätare ton så att texten klarar WCAG AA. */
 .sauna-panel { --ton: .64; }
 .venue-panel { --ton: .58; }

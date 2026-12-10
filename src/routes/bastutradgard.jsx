@@ -8,11 +8,6 @@ export const Route = createFileRoute('/bastutradgard')({
 })
 
 // Sidan följer Figma-ramen "Bastuträdgård" på sidan Refined.
-const options = [
-  { id: 'gemensam', name: 'Gemensam plats', price: kr(sauna.shared.price), info: 'per person' },
-  { id: 'hela', name: 'Hela bastun', price: kr(sauna.private.price), info: 'upp till 8 personer' },
-]
-
 function Bastutradgard() {
   return (
     <>
@@ -49,20 +44,13 @@ function Bastutradgard() {
           <div className="garden-book__panel">
             <div className="garden-book__blur" style={{ backgroundImage: "url('/images/bastu-inne.jpg')" }} aria-hidden="true" />
             <div className="garden-book__text">
-              <p className="garden-book__eyebrow">Boka bastu</p>
-              <h2 id="boka-rubrik">Välj hur du vill basta</h2>
-              <p className="pkg-panel__summary">Ett pass är två timmar i bastu och kallbad. Du betalar på plats. Avbokning är fri fram till 24 timmar innan.</p>
-              <div className="pkg-panel__book pkg-panel__book--two">
-                {options.map((o) => (
-                  <div key={o.id}>
-                    <h3>{o.name}</h3>
-                    <p className="pkg-panel__price">{o.price}</p>
-                    <p>{o.info}</p>
-                    <Link to="/boka" search={{ typ: 'bastu', sort: o.id }} className="btn pkg-panel__btn" aria-label={`Välj tid för ${o.name.toLowerCase()}`}>
-                      Välj tid
-                    </Link>
-                  </div>
-                ))}
+              <p className="garden-book__eyebrow">Bastu · 2 timmar</p>
+              <h2 id="boka-rubrik">Bastu och kallbad</h2>
+              <p className="pkg-panel__summary">Boka en plats och dela värmen med andra gäster, eller hyr hela bastun för ditt sällskap, upp till {sauna.maxPeople} personer. Du betalar på plats och avbokar fritt fram till 24 timmar innan.</p>
+              <div className="pkg-panel__book">
+                <p className="pkg-panel__price">En plats kostar {kr(sauna.shared.price)}</p>
+                <p>Hela bastun kostar {kr(sauna.private.price)}</p>
+                <Link to="/boka" search={{ typ: 'bastu' }} className="btn pkg-panel__btn" aria-label="Välj tid för bastu">Välj tid</Link>
               </div>
             </div>
           </div>
