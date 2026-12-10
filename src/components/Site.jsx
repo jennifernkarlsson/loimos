@@ -60,10 +60,20 @@ function SubMenu({ item, onNavigate, cta = false }) {
 }
 
 // Toppmeny. variant="over" ligger ovanpå en bild, "solid" har mörk bakgrund.
+// Menyn ligger kvar högst upp när man scrollar och får då headerns färg (is-stuck).
+// header-space håller platsen i sidan, så att innehållet inte hoppar.
 export function SiteHeader({ variant = 'solid' }) {
   const [open, setOpen] = useState(false)
+  const [stuck, setStuck] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setStuck(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   return (
-    <header className={'header header--' + variant}>
+    <div className="header-space">
+    <header className={'header header--' + variant + (stuck ? ' is-stuck' : '')}>
       <Link to="/" className="header__logo" onClick={() => setOpen(false)}>
         <img src="/images/logo.png" alt="" width="32" height="32" />
         <span>LOIMOS</span>
@@ -89,6 +99,7 @@ export function SiteHeader({ variant = 'solid' }) {
         <SubMenu item={bookMenu} cta onNavigate={() => setOpen(false)} />
       </nav>
     </header>
+    </div>
   )
 }
 
