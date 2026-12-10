@@ -20,7 +20,6 @@ import { Route as HelaLoimosRouteImport } from './routes/hela-loimos'
 import { Route as UpplevelserRouteImport } from './routes/upplevelser'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as UpplevelserIndexRouteImport } from './routes/upplevelser.index'
-import { Route as UpplevelserPaketIdRouteImport } from './routes/upplevelser.$paketId'
 import { Route as AdminBokningBookingIdRouteImport } from './routes/admin.bokning.$bookingId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -78,11 +77,6 @@ const UpplevelserIndexRoute = UpplevelserIndexRouteImport.update({
   path: '/',
   getParentRoute: () => UpplevelserRoute,
 })
-const UpplevelserPaketIdRoute = UpplevelserPaketIdRouteImport.update({
-  id: '/$paketId',
-  path: '/$paketId',
-  getParentRoute: () => UpplevelserRoute,
-})
 const AdminBokningBookingIdRoute = AdminBokningBookingIdRouteImport.update({
   id: '/bokning/$bookingId',
   path: '/bokning/$bookingId',
@@ -97,7 +91,6 @@ const AdminRouteChildren = {
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 const UpplevelserRouteChildren = {
-  UpplevelserPaketIdRoute: UpplevelserPaketIdRoute,
   UpplevelserIndexRoute: UpplevelserIndexRoute,
 }
 

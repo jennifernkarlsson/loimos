@@ -78,7 +78,6 @@ button { font: inherit; color: inherit; }
 .link { background: none; border: 0; padding: 8px 0; min-height: 44px; font: 500 14px/20px var(--sans); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .back { display: inline-flex; align-items: center; min-height: 44px; background: none; border: 0; padding: 0; font: 500 12px/16px var(--sans); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--ink-soft); cursor: pointer; }
 .back:hover { color: var(--ink); text-decoration: underline; }
-.back--light { color: var(--light); }
 
 /* Header */
 .header { position: relative; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 24px 64px; color: var(--light); }
@@ -215,19 +214,6 @@ button { font: inherit; color: inherit; }
 .option__price small { display: block; font: 400 12px/16px var(--sans); color: #6E5E50; }
 .option__text { grid-column: 2 / -1; font-size: 14px; line-height: 20px; color: var(--ink-soft); }
 .option.is-selected { border: 2px solid var(--ink); padding: 19px; background: #FFFCF8; }
-.date-list { display: grid; gap: 8px; }
-.date-row { display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 12px; min-height: 56px; padding: 12px 16px; border: 1px solid #A8998A; background: #fff; cursor: pointer; }
-.date-row input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
-.date-row small { font-size: 12px; color: #6E5E50; }
-.date-row.is-selected { border: 2px solid var(--ink); padding: 11px 15px; }
-.date-row.is-full { color: #6B5444; cursor: not-allowed; }
-.date-row.is-full small { color: inherit; }
-.date-row.is-full input { opacity: .35; }
-.date-list--dark .date-row.is-full, .date-list--dark .date-row.is-full small { color: #B8A48F; }
-.date-list--dark .date-row { background: transparent; border-color: #6E6E6E; color: var(--light); }
-.date-list--dark .date-row small { color: var(--muted); }
-.date-list--dark .date-row.is-selected { border-color: var(--orange); }
-.date-list--dark input { accent-color: var(--orange); }
 
 /* Formulär */
 .form { display: grid; gap: 24px; max-width: 640px; }
@@ -291,23 +277,6 @@ button { font: inherit; color: inherit; }
 .confirm__info h2 { font-size: 24px; line-height: 32px; margin-bottom: 8px; }
 
 /* Paketsida */
-.pkg-hero { position: relative; height: 480px; display: flex; align-items: flex-end; color: var(--light); overflow: hidden; background: var(--dark); }
-.pkg-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.pkg-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(32,23,15,0) 30%, rgba(32,23,15,.85)); }
-.pkg-hero__text { position: relative; z-index: 1; padding: 0 var(--px) 56px; display: grid; gap: 8px; justify-items: start; }
-.pkg-hero h1 { font-size: 72px; line-height: 80px; font-style: italic; }
-.pkg { display: grid; grid-template-columns: 1fr 420px; gap: 80px; align-items: start; }
-.pkg__main { display: grid; gap: 24px; }
-.pkg__lead { font: 400 28px/40px var(--serif); }
-.pkg__main .eyebrow { margin: 16px 0 0; }
-.includes { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
-.includes li { padding: 12px 0 12px 24px; border-bottom: 1px solid var(--line); position: relative; }
-.includes li::before { content: '✦'; position: absolute; left: 0; color: var(--orange); font-size: 12px; }
-.plain-list { margin: 0; padding-left: 20px; color: var(--ink-soft); display: grid; gap: 4px; }
-.pkg__book { background: var(--dark); color: var(--light); padding: 32px; display: grid; gap: 20px; position: sticky; top: 24px; }
-.pkg__book fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 12px; }
-.pkg__price strong { font: 500 40px/48px var(--serif); }
-.pkg__price span { font-size: 14px; color: var(--muted); }
 
 /* Hela Loimos */
 .venue { display: grid; grid-template-columns: 1fr 560px; gap: 80px; align-items: start; }
@@ -315,7 +284,6 @@ button { font: inherit; color: inherit; }
 .venue__info img { width: 100%; aspect-ratio: 16/9; object-fit: cover; margin: 16px 0; }
 .venue__form { background: #fff; border: 1px solid var(--line); padding: 32px; max-width: none; }
 .venue__form h2 { font-size: 28px; line-height: 36px; }
-.includes--dark li { color: var(--ink); }
 .filter-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
 
 /* Admin */
@@ -342,8 +310,8 @@ button { font: inherit; color: inherit; }
 @media (max-width: 1100px) {
   :root { --px: 48px; }
   .card-grid, .event-cards { grid-template-columns: 1fr 1fr; }
-  .booking__grid, .pkg, .venue { grid-template-columns: 1fr; gap: 40px; }
-  .booking__side, .pkg__book { position: static; }
+  .booking__grid, .venue { grid-template-columns: 1fr; gap: 40px; }
+  .booking__side { position: static; }
   .sauna__grid { gap: 48px; }
   .footer__top { grid-template-columns: repeat(3, 1fr); }
   .footer__brand { grid-column: 1 / -1; }
@@ -386,10 +354,6 @@ button { font: inherit; color: inherit; }
   .footer__top { grid-template-columns: 1fr 1fr; gap: 32px; }
   .intro-band { padding: 64px 20px; }
   .intro-band h1 { font-size: 36px; line-height: 44px; }
-  .pkg-hero { height: 360px; }
-  .pkg-hero h1 { font-size: 48px; line-height: 56px; }
-  .pkg__lead { font-size: 22px; line-height: 32px; }
-  .includes { grid-template-columns: 1fr; }
   .stepper__item:not(.stepper__item--current) .stepper__label { display: none; }
   .stepper__item + .stepper__item::before { width: 12px; margin-right: 0; }
   .booking { padding-bottom: 140px; }
