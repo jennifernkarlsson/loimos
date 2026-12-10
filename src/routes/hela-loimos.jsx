@@ -89,8 +89,8 @@ function WholeVenue() {
               <div className="garden-book__panel">
                 <div className="garden-book__blur" style={{ backgroundImage: "url('/images/hela-loimos-dukning.jpg')" }} aria-hidden="true" />
                 <div className="garden-book__text">
-                  <p className="garden-book__eyebrow">Skräddarsy er vistelse</p>
-                  <h2 id="bygg-er-dag">Välj det ni vill ha med</h2>
+                  <p className="garden-book__eyebrow">Hela Loimos</p>
+                  <h2 id="bygg-er-dag">Skräddarsy er vistelse</h2>
                   <p className="pkg-panel__summary">Se vad ni kan välja till lokal, mat och aktiviteter. Skicka förfrågan med det ni vill ha, så hör vi av oss inom två dagar.</p>
                   <OfferTabs />
                   <div className="pkg-panel__book">

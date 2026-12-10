@@ -31,7 +31,7 @@ function Camping() {
             <div className="garden-book__blur" style={{ backgroundImage: "url('/images/camping-talt.jpg')" }} aria-hidden="true" />
             <div className="garden-book__text">
               <p className="garden-book__eyebrow">Tältplats</p>
-              <h2 id="taltplats">En plats för tältet</h2>
+              <h2 id="taltplats">En tältplats under bar himmel</h2>
               <p className="pkg-panel__summary">Slå upp tältet på gräset mellan träden, några steg från bastun, tjärnen och stranden. Upp till sex personer per tältplats. Du betalar på plats och avbokar fritt fram till 24 timmar innan.</p>
               <div className="pkg-panel__book">
                 <p className="pkg-panel__price">{kr(camping.price)} {camping.unit}</p>
