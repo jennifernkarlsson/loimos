@@ -35,23 +35,19 @@ function Home() {
         </section>
 
         {/* Bastuträdgård (Figma: Startsida – med Bastuträdgård-panel): samma panel som Hela Loimos, bilden till höger. */}
-        <section className="garden-book home-venue home-sauna" aria-labelledby="bastutradgard">
+        <section className="garden-book pkg-panel home-venue home-sauna" aria-labelledby="bastutradgard">
           <img className="garden-book__img" src="/images/bastu-stuga.jpg" alt="Röd bastustuga bland björkar, med en badtunna i trä framför" />
           <div className="garden-book__panel">
             <div className="garden-book__blur" style={{ backgroundImage: "url('/images/bastu-stuga.jpg')" }} aria-hidden="true" />
             <div className="garden-book__text">
               <p className="garden-book__eyebrow">Bastuträdgård</p>
               <h2 id="bastutradgard">Vedeldad bastu</h2>
-              <p>Värm upp i den vedeldade bastun, doppa dig i kallbadet och samlas kring elden efteråt. Kom själv eller boka hela bastun till ditt sällskap.</p>
-              <ul className="garden-book__list">
-                <li>
-                  <div>
-                    <h3>Från 195 kr</h3>
-                    <p>per person och pass</p>
-                  </div>
-                  <Link to="/boka" search={{ typ: 'bastu' }} className="btn btn--light">Välj tid</Link>
-                </li>
-              </ul>
+              <p className="pkg-panel__summary">Värm upp i den vedeldade bastun, doppa dig i kallbadet och samlas kring elden efteråt. Kom själv eller boka hela bastun till ditt sällskap.</p>
+              <div className="pkg-panel__book">
+                <p className="pkg-panel__price">Från 195 kr per person</p>
+                <p>Ett pass är två timmar i bastu och kallbad</p>
+                <Link to="/boka" search={{ typ: 'bastu' }} className="btn pkg-panel__btn">Välj tid</Link>
+              </div>
             </div>
           </div>
         </section>
@@ -86,23 +82,19 @@ function Home() {
         </section>
 
         {/* Hela Loimos (Figma: Startsida – förslag B2): samma panel som "Boka bastu", före kartan. */}
-        <section className="garden-book home-venue" aria-labelledby="hela-loimos">
+        <section className="garden-book pkg-panel home-venue" aria-labelledby="hela-loimos">
           <img className="garden-book__img" src="/images/kort-hela-loimos.jpg" alt="Långbordsmiddag under ljusslingor i en skog" />
           <div className="garden-book__panel">
             <div className="garden-book__blur" style={{ backgroundImage: "url('/images/kort-hela-loimos.jpg')" }} aria-hidden="true" />
             <div className="garden-book__text">
               <p className="garden-book__eyebrow">Hela Loimos</p>
               <h2 id="hela-loimos">Boka hela gården</h2>
-              <p>Logen, bastun, stranden och boendet blir era för en dag eller en helg. Här firar ni bröllop och fester, eller samlar arbetslaget för möten, retreat och vildmat vid havet.</p>
-              <ul className="garden-book__list">
-                <li>
-                  <div>
-                    <h3>Pris efter önskemål</h3>
-                    <p>Svar inom två dagar</p>
-                  </div>
-                  <Link to="/hela-loimos" className="btn btn--light">Skicka förfrågan</Link>
-                </li>
-              </ul>
+              <p className="pkg-panel__summary">Logen, bastun, stranden och boendet blir era för en dag eller en helg. Här firar ni bröllop och fester, eller samlar arbetslaget för möten, retreat och vildmat vid havet.</p>
+              <div className="pkg-panel__book">
+                <p className="pkg-panel__price">Pris efter önskemål</p>
+                <p>Svar inom två dagar</p>
+                <Link to="/hela-loimos" className="btn pkg-panel__btn">Skicka förfrågan</Link>
+              </div>
             </div>
           </div>
         </section>

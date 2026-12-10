@@ -84,24 +84,20 @@ function WholeVenue() {
               <img className="garden-intro__img" src="/images/kort-hela-loimos.jpg" alt="Långbordsmiddag under ljusslingor i en skog" />
             </section>
 
-            <section className="garden-book venue-panel" aria-labelledby="bygg-er-dag">
+            <section className="garden-book pkg-panel venue-panel" aria-labelledby="bygg-er-dag">
               <img className="garden-book__img" src="/images/hela-loimos-dukning.jpg" alt="Långbord dukat med vit duk, ljus i mässingsstakar och små buketter i en sal med stenväggar" />
               <div className="garden-book__panel">
                 <div className="garden-book__blur" style={{ backgroundImage: "url('/images/hela-loimos-dukning.jpg')" }} aria-hidden="true" />
                 <div className="garden-book__text">
                   <p className="garden-book__eyebrow">Skräddarsy er vistelse</p>
                   <h2 id="bygg-er-dag">Välj det ni vill ha med</h2>
-                  <p>Se vad ni kan välja till lokal, mat och aktiviteter. Skicka förfrågan med det ni vill ha, så hör vi av oss inom två dagar.</p>
+                  <p className="pkg-panel__summary">Se vad ni kan välja till lokal, mat och aktiviteter. Skicka förfrågan med det ni vill ha, så hör vi av oss inom två dagar.</p>
                   <OfferTabs />
-                  <ul className="garden-book__list">
-                    <li>
-                      <div>
-                        <h3>Pris efter önskemål</h3>
-                        <p>Svar inom två dagar</p>
-                      </div>
-                      <a href="#forfragan" className="btn btn--light">Skicka förfrågan</a>
-                    </li>
-                  </ul>
+                  <div className="pkg-panel__book">
+                    <p className="pkg-panel__price">Pris efter önskemål</p>
+                    <p>Svar inom två dagar</p>
+                    <a href="#forfragan" className="btn pkg-panel__btn">Skicka förfrågan</a>
+                  </div>
                 </div>
               </div>
             </section>

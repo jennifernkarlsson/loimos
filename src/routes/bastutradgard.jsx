@@ -9,8 +9,8 @@ export const Route = createFileRoute('/bastutradgard')({
 
 // Sidan följer Figma-ramen "Bastuträdgård" på sidan Refined.
 const options = [
-  { id: 'gemensam', name: 'Gemensam plats', price: `${kr(sauna.shared.price)} per person` },
-  { id: 'hela', name: 'Hela bastun', price: `${kr(sauna.private.price)}, upp till 8 personer` },
+  { id: 'gemensam', name: 'Gemensam plats', price: kr(sauna.shared.price), info: 'per person' },
+  { id: 'hela', name: 'Hela bastun', price: kr(sauna.private.price), info: 'upp till 8 personer' },
 ]
 
 function Bastutradgard() {
@@ -44,27 +44,26 @@ function Bastutradgard() {
           <img className="garden-intro__img" src="/images/bastu-stuga.jpg" alt="Röd bastustuga bland björkar, med en badtunna i trä framför" />
         </section>
 
-        <section className="garden-book" id="boka" aria-labelledby="boka-rubrik">
+        <section className="garden-book pkg-panel sauna-panel" id="boka" aria-labelledby="boka-rubrik">
           <img className="garden-book__img" src="/images/bastu-inne.jpg" alt="Bastu i trä med vedkamin och utsikt mot en dimmig sjö" />
           <div className="garden-book__panel">
-            <div className="garden-book__blur" aria-hidden="true" />
+            <div className="garden-book__blur" style={{ backgroundImage: "url('/images/bastu-inne.jpg')" }} aria-hidden="true" />
             <div className="garden-book__text">
               <p className="garden-book__eyebrow">Boka bastu</p>
               <h2 id="boka-rubrik">Välj hur du vill basta</h2>
-              <p>Ett pass är två timmar i bastu och kallbad. Du betalar på plats. Avbokning är fri fram till 24 timmar innan.</p>
-              <ul className="garden-book__list">
+              <p className="pkg-panel__summary">Ett pass är två timmar i bastu och kallbad. Du betalar på plats. Avbokning är fri fram till 24 timmar innan.</p>
+              <div className="pkg-panel__book pkg-panel__book--two">
                 {options.map((o) => (
-                  <li key={o.id}>
-                    <div>
-                      <h3>{o.name}</h3>
-                      <p>{o.price}</p>
-                    </div>
-                    <Link to="/boka" search={{ typ: 'bastu', sort: o.id }} className="btn btn--light" aria-label={`Boka ${o.name.toLowerCase()}`}>
-                      Boka
+                  <div key={o.id}>
+                    <h3>{o.name}</h3>
+                    <p className="pkg-panel__price">{o.price}</p>
+                    <p>{o.info}</p>
+                    <Link to="/boka" search={{ typ: 'bastu', sort: o.id }} className="btn pkg-panel__btn" aria-label={`Välj tid för ${o.name.toLowerCase()}`}>
+                      Välj tid
                     </Link>
-                  </li>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
           </div>
         </section>
