@@ -1293,3 +1293,15 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
   .page-hero--photo { height: clamp(300px, 100svh - 304px, 400px); }
   .highlights { padding: 40px 0; gap: 16px; }
 }
+
+/* Startsidan: två lika breda knappar i headern. */
+.hero__btns { display: grid; grid-template-columns: repeat(2, 240px); gap: 24px; justify-content: center; }
+.hero__btns .hero__btn { width: 100%; margin: 0; justify-content: center; }
+.hero .eyebrow { margin: 0 0 16px; }
+@media (max-width: 560px) { .hero__btns { grid-template-columns: 1fr; width: 100%; max-width: 320px; margin: 0 auto; gap: 16px; } }
+.hero__text .hero__sub { font: italic 400 28px/36px var(--serif); letter-spacing: 0; color: var(--cream); max-width: 760px; margin-inline: auto; }
+.hero__btn.btn--outline-light { background: none; border: 1px solid var(--cream); color: var(--cream); }
+.hero__btn.btn--outline-light:hover { background: var(--cream); color: var(--text-on-action); }
+@media (max-width: 760px) { .hero__text .hero__sub { font-size: 22px; line-height: 30px; } }
+.hero__text .eyebrow { font: 500 12px/16px var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--text-on-dark-soft); }
+@media (min-width: 761px) { .hero__text .hero__sub { max-width: 880px; } }

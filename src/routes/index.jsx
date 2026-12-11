@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { SiteFooter, SiteHeader } from '../components/Site'
+import { Highlights, SiteFooter, SiteHeader } from '../components/Site'
 import { places } from '../data/loimos'
 
 export const Route = createFileRoute('/')({
@@ -15,15 +15,19 @@ function Home() {
         <SiteHeader variant="over" showCta={false} />
         <div className="hero__content">
           <div className="hero__text">
-            <h1>En plats för vila, <br />där elden möter havet</h1>
-            <p>Lugnare tempo, varm bastu och kallt hav.</p>
+            <p className="eyebrow">Loimos · Holmön</p>
+            <h1>Bastuträdgård och upplevelser</h1>
+            <p className="hero__sub">En plats för vila och gemenskap, där elden möter havet och värmen dröjer sig kvar.</p>
           </div>
-          <Link to="/boka" search={{ typ: 'bastu' }} className="btn btn--light hero__btn">Boka bastu</Link>
+          <div className="hero__btns">
+            <Link to="/boka" search={{ typ: 'bastu' }} className="btn btn--light hero__btn">Boka bastu</Link>
+            <Link to="/upplevelser" className="btn btn--outline-light hero__btn">Utforska paket</Link>
+          </div>
         </div>
       </div>
 
       <main id="innehall">
-        <section className="tagline" aria-label="Eld, bastu, hav"><p>Eld · Bastu · Hav</p></section>
+        <Highlights items={[['eld', 'Eld', 'Vedeldad bastu och lägereld.'], ['skopa', 'Bastu', 'Inspirerad av Japan.'], ['hav', 'Hav', 'Kallbad och havet intill.']]} />
 
         <section className="split split--intro">
           <div className="split__text">
