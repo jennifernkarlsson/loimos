@@ -1317,3 +1317,11 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 /* Samma system som startsidan: header, symbolraden och en glimt av nästa sektion syns direkt. */
 @media (min-width: 761px) { .page-hero--photo { height: clamp(340px, 100svh - 344px, 640px); } }
 @media (max-width: 760px) { .page-hero--photo, .page-hero--photo:has(.page-hero__btn) { height: clamp(380px, 100svh - 360px, 440px); } }
+
+/* Samma mått som startsidans header: 550 px på dator, och på mobil lika luft runt texten som startsidan. */
+@media (min-width: 761px) { .page-hero--photo { height: 550px; } }
+@media (max-width: 760px) {
+  .page-hero--photo, .page-hero--photo:has(.page-hero__btn) { height: auto; min-height: 480px; }
+  .page-hero--photo .page-hero__inner { padding: 64px 24px 120px; }
+}
+@media (max-width: 760px) { .page-hero--photo, .page-hero--photo:has(.page-hero__btn) { min-height: 584px; } }
