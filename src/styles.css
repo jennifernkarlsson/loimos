@@ -1334,3 +1334,5 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .header .submenu--cta .submenu__toggle:hover, .header .submenu--cta.is-open .submenu__toggle { background: #E78F3C; border-color: #E78F3C; color: var(--text-on-action); }
 .header .submenu--cta .submenu__toggle:hover :is(svg, path), .header .submenu--cta.is-open .submenu__toggle :is(svg, path) { stroke: var(--text-on-action); }
 .header .header__nav a[data-status="active"], .header .header__nav a[aria-current="page"], .header .submenu.is-active:not(.submenu--cta) > .submenu__toggle, .header .submenu__list a[data-status="active"] { color: #E78F3C; }
+/* Startsidan: "Nu tänds elden" linjerar med korten under (120 px sidpadding på 1440). */
+.split--intro { width: min(100% - 2 * var(--px), var(--max)); margin-inline: auto; }
