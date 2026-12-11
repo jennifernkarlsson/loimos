@@ -1326,3 +1326,7 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 }
 @media (max-width: 760px) { .page-hero--photo, .page-hero--photo:has(.page-hero__btn) { min-height: 584px; } }
 .header__nav > a:hover, .submenu__toggle:hover, .submenu a:hover { color: #E78F3C; }
+/* Toppmenyn: samma hover i #E78F3C på alla länkar, Boka och alla undermenyer. */
+.header .header__nav :is(a, button):hover, .header .submenu__list a:hover, .header .submenu__list a:focus-visible { color: #E78F3C; }
+.header .submenu--cta .submenu__toggle:hover { background: none; border-color: #E78F3C; color: #E78F3C; }
+.header .submenu__toggle:hover svg, .header .submenu__toggle:hover path { stroke: #E78F3C; }
