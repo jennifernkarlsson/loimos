@@ -1313,3 +1313,7 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .page-hero__btn { background: #E78F3C; color: var(--text-on-action); border: 0; }
 .page-hero__btn:hover { background: #F0A55E; }
 @media (max-width: 760px) { .page-hero--photo:has(.page-hero__btn) { height: clamp(390px, 100svh - 280px, 440px); } }
+
+/* Samma system som startsidan: header, symbolraden och en glimt av nästa sektion syns direkt. */
+@media (min-width: 761px) { .page-hero--photo { height: clamp(340px, 100svh - 344px, 640px); } }
+@media (max-width: 760px) { .page-hero--photo, .page-hero--photo:has(.page-hero__btn) { height: clamp(380px, 100svh - 360px, 440px); } }
