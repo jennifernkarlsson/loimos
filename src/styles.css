@@ -1325,3 +1325,4 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
   .page-hero--photo .page-hero__inner { padding: 64px 24px 120px; }
 }
 @media (max-width: 760px) { .page-hero--photo, .page-hero--photo:has(.page-hero__btn) { min-height: 584px; } }
+.header__nav > a:hover, .submenu__toggle:hover, .submenu a:hover { color: #E78F3C; }
