@@ -1330,3 +1330,7 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .header .header__nav :is(a, button):hover, .header .submenu__list a:hover, .header .submenu__list a:focus-visible { color: #E78F3C; }
 .header .submenu--cta .submenu__toggle:hover { background: none; border-color: #E78F3C; color: #E78F3C; }
 .header .submenu__toggle:hover svg, .header .submenu__toggle:hover path { stroke: #E78F3C; }
+/* Boka: fylls med #E78F3C vid hover och när undermenyn är öppen. Aktiv sida i menyn är också #E78F3C. */
+.header .submenu--cta .submenu__toggle:hover, .header .submenu--cta.is-open .submenu__toggle { background: #E78F3C; border-color: #E78F3C; color: var(--text-on-action); }
+.header .submenu--cta .submenu__toggle:hover :is(svg, path), .header .submenu--cta.is-open .submenu__toggle :is(svg, path) { stroke: var(--text-on-action); }
+.header .header__nav a[data-status="active"], .header .header__nav a[aria-current="page"], .header .submenu.is-active:not(.submenu--cta) > .submenu__toggle, .header .submenu__list a[data-status="active"] { color: #E78F3C; }
