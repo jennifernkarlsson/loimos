@@ -88,8 +88,8 @@ function EventPage() {
           <div className="page-hero__text">
             <p className="eyebrow eyebrow--orange">Event</p>
             <div>
-              <h1>Event på Loimos</h1>
-              <p className="page-hero__sub">Välkommen på musik, mat och dans, året runt.</p>
+              <h1>Loimos eventkalender</h1>
+              <p className="page-hero__sub">Från dans i sommarnatten till gemenskap kring vinterbrasan.</p>
             </div>
           </div>
         </div>

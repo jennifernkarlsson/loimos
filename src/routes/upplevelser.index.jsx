@@ -27,8 +27,9 @@ function Packages() {
             <p className="eyebrow eyebrow--orange">Paket</p>
             <div>
               <h1>Upplevelser på Loimos</h1>
-              <p className="page-hero__sub">Bastu, mat och tid i naturen, samlat i färdiga paket.</p>
+              <p className="page-hero__sub">Här väntar allt från naturnära retreats till middagar över öppen eld.</p>
             </div>
+            <a href="#paket" className="btn page-hero__btn">Utforska paket</a>
           </div>
         </div>
       </div>
@@ -36,7 +37,7 @@ function Packages() {
       <main id="innehall">
         <Highlights items={[['skopa', 'Basta', 'Vedeldad bastu och kallbad.'], ['gryta', 'Ät gott', 'Mat över öppen eld.'], ['trad', 'Upptäck', 'Vandra och cykla på ön.']]} />
 
-        <div className="pkg-panels">
+        <div className="pkg-panels" id="paket">
           {list.map((pkg, i) => (
             <PackagePanel key={pkg.id} pkg={pkg} flip={i % 2 === 1} />
           ))}

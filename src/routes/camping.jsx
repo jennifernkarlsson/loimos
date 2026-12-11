@@ -20,6 +20,7 @@ function Camping() {
               <h1>Tälta på Loimos</h1>
               <p className="page-hero__sub">Under trädkronorna, nära bastun och havet.</p>
             </div>
+            <Link to="/boka" search={{ typ: 'camping' }} className="btn page-hero__btn">Boka tältplats</Link>
           </div>
         </div>
       </div>

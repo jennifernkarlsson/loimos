@@ -18,8 +18,9 @@ function Bastutradgard() {
             <p className="eyebrow eyebrow--orange">Bastuträdgård</p>
             <div>
               <h1>Vedeldad bastuträdgård</h1>
-              <p className="page-hero__sub">Lugnare tempo, varm bastu och kallt hav.</p>
+              <p className="page-hero__sub">Värme, uppfriskande kallbad och skärgårdens stillhet.</p>
             </div>
+            <Link to="/boka" search={{ typ: 'bastu' }} className="btn page-hero__btn">Boka bastu</Link>
           </div>
         </div>
       </div>
