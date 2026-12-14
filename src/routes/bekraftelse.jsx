@@ -3,6 +3,9 @@ import { BookingShell, BookingSummary } from '../components/Site'
 import { getBooking } from '../data/bookingStore'
 import { kr } from '../data/loimos'
 
+// Förnamnet med stor första bokstav, även om gästen skrev med små bokstäver (t.ex. jennifer → Jennifer, anna-lena → Anna-Lena).
+const firstName = (name) => (name.trim().split(/\s+/)[0] || '').toLowerCase().replace(/(^|-)(\p{L})/gu, (m, a, b) => a + b.toUpperCase())
+
 export const Route = createFileRoute('/bekraftelse')({
   component: Confirmation,
   validateSearch: (s) => ({ id: typeof s.id === 'string' ? s.id : undefined }),
@@ -26,7 +29,7 @@ function Confirmation() {
         <>
           <div className="bk__head">
             <p className="bk__eyebrow">Bokning {booking.id}</p>
-            <h2>Tack {booking.name.split(' ')[0]}, bokningen är klar</h2>
+            <h2>Tack {firstName(booking.name)}, bokningen är klar!</h2>
           </div>
           <p className="bk-lead">Vi har skickat en bekräftelse till {booking.email}.</p>
           <BookingSummary title={sum.title} total={kr(booking.total)} facts={sum.facts} breakdown={sum.breakdown} />
