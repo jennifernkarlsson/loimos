@@ -240,9 +240,9 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
   const next = step === 1
     ? { label: 'Fortsätt till dina uppgifter', onClick: () => go(2) }
     : step === 2
-      ? { label: 'Granska bokningen', onClick: () => go(3) }
+      ? { label: 'Granska bokning', onClick: () => go(3) }
       : { label: 'Bekräfta bokning', onClick: confirm }
-  const heading = step === 1 ? (g && typ === 'bastu' ? 'Hur vill du basta?' : typ === 'paket' && pkg.options.filter((o) => !o.request).length > 1 ? 'Välj alternativ och datum' : stepTitles[typ]) : step === 2 ? 'Fyll i dina uppgifter' : 'Stämmer allt?'
+  const heading = step === 1 ? (g && typ === 'bastu' ? 'Hur vill du basta?' : typ === 'paket' && pkg.options.filter((o) => !o.request).length > 1 ? 'Välj alternativ och datum' : stepTitles[typ]) : step === 2 ? 'Fyll i dina uppgifter' : 'Granska din bokning'
   const factLine = facts.filter(([k, v]) => k !== 'Plats' && v).map(([, v]) => v).join(' · ')
 
   // Tydlig (Figma: Boka bastu - Tydlig 3): numrerade frågor i en spalt och en bokningsrad som följer med.
@@ -293,7 +293,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
         <div className="bk-bar__info">
           <p className="bk-bar__eyebrow">Din bokning</p>
           <p className="bk-bar__title">{sumTitle}</p>
-          <p className="bk-bar__facts">{facts.filter(([, v]) => v).map(([, v]) => v).join(' · ')}</p>
+          <p className="bk-bar__facts">{facts.filter(([k, v]) => v && !(typ === 'bastu' && k === 'Plats')).map(([, v]) => v).join(' · ')}</p>
         </div>
         <div className="bk-bar__right">
           <div className="bk-bar__price">
