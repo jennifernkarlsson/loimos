@@ -1377,3 +1377,6 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .bk--ljus .bk-sum__unit { color: var(--text-on-light-accent); }
 @media (max-width: 480px) { .bk-sum__unit { white-space: normal; } }
 @media (max-width: 760px) { .bk-sum__price { text-align: left; } }
+/* Header och footer: samma sidmarginal som innehållet (120 px på dator). */
+.header { padding-left: var(--px); padding-right: var(--px); }
+.footer { padding-left: var(--px); padding-right: var(--px); }
