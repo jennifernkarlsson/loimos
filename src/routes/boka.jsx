@@ -114,7 +114,9 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
     const hela = choice.kind === 'hela'
     total = hela ? sauna.private.price : sauna.shared.price * choice.people
     title = 'Bastu · ' + (hela ? 'hela bastun' : 'gemensam plats')
-    sumTitle = hela ? sauna.private.label : sauna.shared.label
+    const sortName = hela ? sauna.private.label : sauna.shared.label
+    // Tydligt vad man bokar, även i sammanfattningen (Figma: Befintliga vyer).
+    sumTitle = 'Bastu och kallbad • ' + sortName
     facts = [
       ['Dag', shortDay(choice.date)],
       ['Tid', choice.time && `${choice.time}–${addHours(choice.time, 2)}`],
@@ -125,7 +127,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
     rows = [
       ['Datum', choice.date && formatDate(choice.date)],
       ['Tid', choice.time && `${choice.time} (${sauna.passLength})`],
-      ['Typ', sumTitle],
+      ['Typ', sortName],
       ['Antal', persons(choice.people)],
       ['Pris', hela ? kr(sauna.private.price) : `${choice.people} × ${kr(sauna.shared.price)}`],
     ]

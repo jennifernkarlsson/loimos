@@ -1347,3 +1347,8 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 /* Kontaktsidan */
 .page-hero--kontakt { --img: url('/images/header-kontakt.jpg'); --pos: 50% 52%; }
 .inquiry .bk-hint { margin: 12px 0 0; }
+
+/* Siffror i bokningen i Jost, lättare att läsa än serifens siffror. */
+.bk-sum__total, .bkg-sum__total { font: 500 32px/40px var(--sans); letter-spacing: .02em; font-variant-numeric: tabular-nums lining-nums; }
+.bk-day__num { font: 400 18px/28px var(--sans); letter-spacing: .02em; font-variant-numeric: tabular-nums lining-nums; }
+@media (max-width: 760px) { .bk-sum__total, .bkg-sum__total { font-size: 28px; line-height: 36px; } .bk-day__num { font-size: 16px; line-height: 24px; } }
