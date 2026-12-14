@@ -1510,3 +1510,6 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
   .bk-bar__next { flex: 1; }
   .bk-bar__price { align-items: flex-start; }
 }
+/* Luft mellan bokningsbaren och footern, så att den inte smälter ihop med footern längst ner. */
+.bk-bar { margin-bottom: 96px; }
+.bk:has(+ .bk-bar) { margin-bottom: 64px; }
