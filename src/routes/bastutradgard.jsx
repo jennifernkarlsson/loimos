@@ -37,8 +37,8 @@ function Bastutradgard() {
               <h2 id="boka-rubrik">Bastu och kallbad</h2>
               <p className="pkg-panel__summary">Boka en plats och dela värmen med andra gäster, eller hyr hela bastun för ditt sällskap, upp till {sauna.maxPeople} personer. Du betalar på plats och avbokar fritt fram till 24 timmar innan.</p>
               <div className="pkg-panel__book">
-                <p className="pkg-panel__price">En plats kostar {kr(sauna.shared.price)}</p>
-                <p>Hela bastun kostar {kr(sauna.private.price)}</p>
+                <p className="pkg-panel__price">{kr(sauna.shared.price)} för en person</p>
+                <p className="pkg-panel__price">{kr(sauna.private.price)} för hela bastun</p>
                 <Link to="/boka" search={{ typ: 'bastu' }} className="btn pkg-panel__btn" aria-label="Välj tid för bastu">Välj tid</Link>
               </div>
             </div>
