@@ -293,7 +293,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
         <div className="bk-bar__info">
           <p className="bk-bar__eyebrow">Din bokning</p>
           <p className="bk-bar__title">{sumTitle}</p>
-          <p className="bk-bar__facts">{facts.filter(([k, v]) => v && !(typ === 'bastu' && k === 'Plats') && v !== 'Loimos, Holmön').map(([, v]) => v).join(' · ')}</p>
+          <p className="bk-bar__facts">{facts.filter(([k, v]) => v && !(typ === 'bastu' && k === 'Plats') && String(v).replace(/\s/g, ' ') !== 'Loimos, Holmön').map(([, v]) => v).join(' · ')}</p>
         </div>
         <div className="bk-bar__right">
           <div className="bk-bar__price">
