@@ -242,7 +242,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
     : step === 2
       ? { label: 'Granska bokningen', onClick: () => go(3) }
       : { label: 'Bekräfta bokning', onClick: confirm }
-  const heading = step === 1 ? (g && typ === 'bastu' ? 'Hur vill du basta?' : typ === 'paket' && pkg.options.filter((o) => !o.request).length > 1 ? 'Välj alternativ och datum' : stepTitles[typ]) : step === 2 ? 'Dina uppgifter' : 'Stämmer allt?'
+  const heading = step === 1 ? (g && typ === 'bastu' ? 'Hur vill du basta?' : typ === 'paket' && pkg.options.filter((o) => !o.request).length > 1 ? 'Välj alternativ och datum' : stepTitles[typ]) : step === 2 ? 'Fyll i dina uppgifter' : 'Stämmer allt?'
   const factLine = facts.filter(([k, v]) => k !== 'Plats' && v).map(([, v]) => v).join(' · ')
 
   // Tydlig (Figma: Boka bastu - Tydlig 3): numrerade frågor i en spalt och en bokningsrad som följer med.
