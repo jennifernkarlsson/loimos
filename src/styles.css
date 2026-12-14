@@ -1340,3 +1340,6 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .split--intro .split__text { padding-left: 80px; padding-right: 80px; }
 @media (max-width: 1100px) { .split--intro .split__text { padding-left: 48px; padding-right: 48px; } }
 @media (max-width: 760px) { .split--intro .split__text { padding-left: 24px; padding-right: 24px; } }
+/* "Nu tänds elden på Holmön": samma rubrikstil som korten (Cormorant Regular 40/48). */
+.split--intro h2 { font: 400 40px/48px var(--serif); font-style: normal; letter-spacing: 0; text-transform: none; }
+@media (max-width: 760px) { .split--intro h2 { font-size: 32px; line-height: 40px; } }
