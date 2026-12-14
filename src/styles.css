@@ -687,7 +687,7 @@ button { font: inherit; color: inherit; }
 .venue-tabs__panel { list-style: none; margin: 0; padding: 20px 0 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 28px; column-gap: 24px; height: 272px; align-content: start; }
 .venue-tabs__panel[hidden] { display: none; }
 .venue-tabs__panel li { display: grid; grid-template-columns: 15px 1fr; gap: 8px; font-size: 14px; line-height: 28px; color: var(--text-on-dark); white-space: nowrap; }
-.venue-tabs__panel li::before { content: '—'; color: var(--text-on-dark-accent); }
+.venue-tabs__panel li::before { content: '•'; color: var(--text-on-dark-accent); }
 @media (max-width: 760px) { .venue-tabs__panel { height: auto; grid-template-columns: 1fr; } }
 .venue-tabs__list button { white-space: nowrap; }
 /* Lokal och Mat: en kolumn. Aktiviteter (fler än 9): två kolumner. Höjden är densamma. */
