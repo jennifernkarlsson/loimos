@@ -1,7 +1,7 @@
 // All exempeldata för Loimos samlad på ett ställe.
 
 export const sauna = {
-  shared: { id: 'gemensam', label: 'Gemensam plats', price: 195, unit: 'per person', text: 'Dela den vedeldade bastun med andra gäster.' },
+  shared: { id: 'gemensam', label: 'Delad bastu', price: 195, unit: 'per person', text: 'Dela den vedeldade bastun med andra gäster.' },
   private: { id: 'hela', label: 'Hela bastun', price: 1400, unit: 'för upp till 8 personer', text: 'Privat för ditt sällskap, upp till 8 personer.' },
   maxPeople: 8,
   times: ['15:00', '17:00', '19:00', '21:00'],
@@ -151,7 +151,7 @@ export const places = [
 
 // Exempelbokningar som admin visar.
 export const exampleBookings = [
-  { id: 'LOI-2041', type: 'bastu', title: 'Bastu · gemensam plats', date: '2027-08-14', time: '17:00', people: 2, total: 390, name: 'Anna Lindqvist', email: 'anna@exempel.se', phone: '070-111 22 33', message: '', createdAt: '2026-11-28T10:14:00' },
+  { id: 'LOI-2041', type: 'bastu', title: 'Bastu · delad bastu', date: '2027-08-14', time: '17:00', people: 2, total: 390, name: 'Anna Lindqvist', email: 'anna@exempel.se', phone: '070-111 22 33', message: '', createdAt: '2026-11-28T10:14:00' },
   { id: 'LOI-2042', type: 'bastu', title: 'Bastu · hela bastun', date: '2027-08-14', time: '19:00', people: 6, total: 1400, name: 'Erik Sandberg', email: 'erik@exempel.se', phone: '070-222 33 44', message: 'Vi firar 40-årsdag.', createdAt: '2026-11-29T18:02:00' },
   { id: 'LOI-2043', type: 'paket', title: 'Reset', date: '2027-08-14', time: '', people: 1, total: 2400, name: 'Sara Holm', email: 'sara@exempel.se', phone: '073-555 12 12', message: 'Vegetarian.', createdAt: '2026-11-30T09:41:00' },
   { id: 'LOI-2044', type: 'camping', title: 'Camping · 3 nätter', date: '2027-08-20', time: '', people: 2, total: 900, name: 'Jonas Berg', email: 'jonas@exempel.se', phone: '076-987 65 43', message: '', createdAt: '2026-12-01T20:30:00' },

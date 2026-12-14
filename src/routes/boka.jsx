@@ -115,7 +115,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
   if (typ === 'bastu') {
     const hela = choice.kind === 'hela'
     total = hela ? sauna.private.price : sauna.shared.price * choice.people
-    title = 'Bastu · ' + (hela ? 'hela bastun' : 'gemensam plats')
+    title = 'Bastu · ' + (hela ? 'hela bastun' : 'delad bastu')
     const sortName = hela ? sauna.private.label : sauna.shared.label
     // Tydligt vad man bokar, även i sammanfattningen (Figma: Befintliga vyer).
     sumTitle = 'Bastu och kallbad • ' + sortName
