@@ -1440,3 +1440,9 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
   .bkt-bar__in .btn { width: 100%; }
   .bkt-bar__total { font-size: 24px; }
 }
+/* Stegrad som i Figma (Tydlig 3): fyra lika breda steg med linje ovanför, aktivt steg orange. */
+.bkt-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; line-height: 20px; }
+.bkt-steps li { display: block; padding-top: 12px; border-top: 1px solid #D9BFAE; }
+.bkt-steps li:not(:last-child)::after { content: none; }
+.bkt-steps li.is-active, .bkt-steps li.is-done { border-top: 3px solid var(--orange); padding-top: 10px; }
+@media (max-width: 767px) { .bkt-steps li:not(.is-active) { font-size: 0; } }

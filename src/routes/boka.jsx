@@ -247,7 +247,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
 
   // Tydlig (Figma: Boka bastu - Tydlig 3): numrerade frågor i en spalt och en bokningsrad som följer med.
   if (variant === 't' && typ === 'bastu') {
-    const steps = ['Välj tid', 'Dina uppgifter', 'Granska', 'Bekräftelse']
+    const steps = ['Välj tid', 'Dina uppgifter', 'Granska', 'Klart']
     const kind = sumTitle.split('• ')[1]
     return (
       <>
@@ -261,7 +261,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
         <main id="innehall" className="bk--ljus bkt">
           <div className="bkt__col">
             <ol className="bkt-steps" aria-label="Steg">
-              {steps.map((s, i) => <li key={s} className={i + 1 === step ? 'is-active' : ''} aria-current={i + 1 === step ? 'step' : undefined}><span>{i + 1}</span>{s}</li>)}
+              {steps.map((s, i) => <li key={s} className={i + 1 === step ? 'is-active' : i + 1 < step ? 'is-done' : ''} aria-current={i + 1 === step ? 'step' : undefined}>{i + 1}&nbsp;&nbsp;{s}</li>)}
             </ol>
             <div className="bkt-head">
               <h2>{step === 1 ? 'Välj bastu, datum och tid' : heading}</h2>
