@@ -1474,3 +1474,6 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .bk-group--date .bk-date__field.is-empty { font: 500 12px/16px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--cream); }
 .bk--ljus .bk-box { border-color: rgba(112, 64, 50, .3); }
 .bk--ljus .bk-group--date .bk-date__field.is-empty { color: var(--ink); }
+/* Exakt som Figma steg 7: datumfältet 44 px utan fyllning, antal-ramen 12/0/12/16 med ram #978B80 */
+.bk-group--date .bk-date__field { min-height: 44px; padding: 12px 16px; background: transparent; }
+.bk-box { padding: 12px 0 12px 16px; border-color: #978B80; }
