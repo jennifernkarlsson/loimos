@@ -34,7 +34,7 @@ function Camping() {
             <div className="garden-book__text">
               <p className="garden-book__eyebrow">Tältplats</p>
               <h2 id="taltplats">Tältplats under bar himmel</h2>
-              <p className="pkg-panel__summary">Slå upp tältet på gräset mellan träden, några steg från bastun, tjärnen och stranden. Upp till sex personer per tältplats. Du betalar på plats och avbokar kostnadsfritt fram till 24 timmar innan.</p>
+              <p className="pkg-panel__summary">Slå upp tältet på gräset mellan träden, några steg från bastun, tjärnen och stranden. Upp till sex personer per tältplats.</p>
               <div className="pkg-panel__book">
                 <p className="pkg-panel__price">{kr(camping.price)} {camping.unit}</p>
                 <p>Dusch, toalett, utekök och ved till elden ingår</p>
