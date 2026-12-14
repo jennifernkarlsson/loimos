@@ -355,7 +355,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
         )}
         <button type="button" className="btn bk__next" onClick={next.onClick}>{next.label}</button>
       </div>}
-      <p className="bk__note">Du betalar på plats. Avboka fritt fram till 24 timmar innan.</p>
+      <p className="bk__note">Du betalar på plats. Avboka kostnadsfritt fram till 24 timmar innan.</p>
     </BookingShell>
   )
 }

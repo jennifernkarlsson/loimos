@@ -38,7 +38,7 @@ function Confirmation() {
             <ul>
               <li>Färjan går från Norrfjärden och tar ca 45 minuter.</li>
               <li>Ta med badkläder, handduk och oömma skor.</li>
-              <li>Du betalar på plats. Avboka fritt fram till 24 timmar innan.</li>
+              <li>Du betalar på plats. Avboka kostnadsfritt fram till 24 timmar innan.</li>
             </ul>
           </div>
         </>
