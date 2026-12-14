@@ -401,7 +401,7 @@ function SaunaStep({ choice, set, setChoice, errors }) {
         <div className="bk-seg">
           {[sauna.shared, sauna.private].map((o) => (
             <button key={o.id} type="button" className={'bk-choice' + (choice.kind === o.id ? ' is-selected' : '')}
-              aria-pressed={choice.kind === o.id} onClick={() => set('kind', o.id)}>
+              aria-pressed={choice.kind === o.id} onClick={() => { set('kind', o.id); if (o.id === 'hela') set('people', sauna.maxPeople) }}>
               <span className="bk-choice__title">{o.label}</span>
               <span className="bk-choice__sub">{o.id === 'hela' ? `${kr(o.price)}, upp till ${sauna.maxPeople} personer` : `${kr(o.price)} ${o.unit}`}</span>
             </button>
