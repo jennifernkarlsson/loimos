@@ -1579,3 +1579,17 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .lost strong { font-weight: 500; font-size: 18px; line-height: 26px; color: var(--ink); }
 .lost a:hover strong, .lost a:hover > span:last-child { color: var(--orange); }
 .lost a > span:last-child { font-size: 20px; }
+/* Vanliga frågor på Kontakta oss (Figma C justerad): mörk sektion, 800 px spalt, rader med linje under. */
+.faq { background: #3D261B; color: var(--cream); padding: 96px var(--px) 120px; }
+.faq__inner { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+.faq__head { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.faq__eyebrow { margin: 0; font: 500 12px/16px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #E78F3C; }
+.faq__head h2 { margin: 0; font: 400 40px/48px var(--serif); color: var(--cream); }
+.faq__item { padding: 22px 0; border-bottom: 1px solid #6B5444; display: flex; flex-direction: column; gap: 12px; }
+.faq__item h3 { margin: 0; }
+.faq__item button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0; border: 0; background: none; color: var(--cream); font: 500 18px/26px var(--sans); letter-spacing: .02em; text-align: left; cursor: pointer; }
+.faq__icon { font: 400 24px/1 var(--sans); color: var(--cream); }
+.faq__item.is-open .faq__icon { color: #E78F3C; }
+.faq__item button:hover span:first-child { color: #EFC395; }
+.faq__item p { margin: 0; font: 400 16px/24px var(--sans); letter-spacing: .02em; color: #EBDCC9; }
+@media (max-width: 760px) { .faq { padding: 64px var(--px) 80px; } .faq__head h2 { font-size: 32px; line-height: 40px; } }

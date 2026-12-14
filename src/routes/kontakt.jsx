@@ -107,6 +107,7 @@ function Contact() {
             </section>
           </>
         )}
+        <Faq />
       </main>
       <SiteFooter />
     </>
@@ -120,5 +121,38 @@ function Field({ id, label, error, onChange, ...rest }) {
       <input id={id} {...rest} aria-invalid={!!error} aria-describedby={error ? id + '-fel' : undefined} onChange={(e) => onChange(e.target.value)} />
       {error && <p className="bk-error" id={id + '-fel'} role="alert">{error}</p>}
     </div>
+  )
+}
+
+// Vanliga frågor (Figma: REFINED, Kontakta oss – vanliga frågor, C justerad). En fråga öppen åt gången.
+const faq = [
+  ['Vad ingår i ett bastupass?', 'Två timmar i den vedeldade bastun, med kallbad och utedusch några steg bort.'],
+  ['Hur många får plats i bastun?', 'I delad bastu bokar du en plats per person. Hela bastun rymmer upp till 8 personer.'],
+  ['Vad ska jag ta med mig?', 'Badkläder, handduk och oömma skor.'],
+]
+
+function Faq() {
+  const [open, setOpen] = useState(0)
+  return (
+    <section className="faq" aria-labelledby="faq-rubrik">
+      <div className="faq__inner">
+        <div className="faq__head">
+          <p className="faq__eyebrow">Vanliga frågor</p>
+          <h2 id="faq-rubrik">Bra att veta innan du kommer</h2>
+        </div>
+        <div className="faq__list">
+          {faq.map(([q, a], i) => (
+            <div key={q} className={'faq__item' + (open === i ? ' is-open' : '')}>
+              <h3>
+                <button type="button" aria-expanded={open === i} aria-controls={'faq-' + i} onClick={() => setOpen(open === i ? -1 : i)}>
+                  <span>{q}</span><span className="faq__icon" aria-hidden="true">{open === i ? '−' : '+'}</span>
+                </button>
+              </h3>
+              <p id={'faq-' + i} hidden={open !== i}>{a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
