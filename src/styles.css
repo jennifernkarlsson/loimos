@@ -1352,3 +1352,19 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .bk-sum__total, .bkg-sum__total { font: 500 32px/40px var(--sans); letter-spacing: .02em; font-variant-numeric: tabular-nums lining-nums; }
 .bk-day__num { font: 400 18px/28px var(--sans); letter-spacing: .02em; font-variant-numeric: tabular-nums lining-nums; }
 @media (max-width: 760px) { .bk-sum__total, .bkg-sum__total { font-size: 28px; line-height: 36px; } .bk-day__num { font-size: 16px; line-height: 24px; } }
+/* Datum i bokningen och kalendern i Jost. Serifen används bara till förklarande rubriker. */
+.bk-week__range, .bk-cal__head p { font: 500 18px/28px var(--sans); letter-spacing: .02em; font-variant-numeric: lining-nums; }
+.bkg-day__num { font: 400 18px/28px var(--sans); letter-spacing: .02em; font-variant-numeric: tabular-nums lining-nums; }
+.chip--date strong { font: 500 18px/28px var(--sans); letter-spacing: .02em; font-variant-numeric: lining-nums; }
+
+/* Veckoväljaren som flikar (Figma: Bokning – veckoväljare, förslag C). Pilarna utan ram. */
+.bk-arrow { width: 44px; height: 44px; border: 0; border-radius: 0; }
+.bk-days { gap: 0; box-shadow: inset 0 -1px rgba(250, 241, 232, .3); }
+.bk-days .bk-day { border: 0; border-bottom: 3px solid transparent; background: none; color: rgba(250, 241, 232, .78); }
+.bk-days .bk-day:hover:not(:disabled) { background: rgba(250, 241, 232, .06); border-bottom-color: var(--text-on-dark-accent); }
+.bk-days .bk-day.is-selected { background: none; color: var(--cream); border-bottom-color: #E78F3C; }
+.bk-days .bk-day.is-selected .bk-day__num { font-weight: 600; }
+/* Antal: en gemensam ram runt − 2 + (Figma: C + 2). */
+.bk-counter__controls { gap: 0; border: 1px solid rgba(240, 230, 218, .45); }
+.bk-counter__controls button { border: 0; width: 44px; height: 44px; background: none; font-size: 22px; }
+.bk-counter__controls button:hover:not(:disabled) { background: rgba(250, 241, 232, .1); }

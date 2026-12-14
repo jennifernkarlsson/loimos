@@ -338,6 +338,12 @@ function SaunaStep({ choice, set, setChoice, errors }) {
         </div>
       </fieldset>
 
+      {/* Antal först, så att tider som inte räcker till sällskapet visas som otillgängliga. */}
+      <Counter label="Antal personer" hint={`Max ${sauna.maxPeople}`} value={choice.people} max={sauna.maxPeople} onChange={(v) => {
+        set('people', v)
+        if (choice.kind !== 'hela' && choice.date && choice.time && spotsLeft(choice.date, choice.time) < v) set('time', '')
+      }} />
+
       <fieldset className="bk-group">
         <legend className="sr-only">Välj dag</legend>
         <div className="bk-week">
@@ -369,11 +375,12 @@ function SaunaStep({ choice, set, setChoice, errors }) {
             {sauna.times.map((t) => {
               const full = isFull(choice.date, t)
               const left = spotsLeft(choice.date, t)
+              const tooFew = !full && choice.kind !== 'hela' && left < choice.people
               return (
-                <button type="button" key={t} disabled={full} className={'bk-choice bk-time' + (choice.time === t ? ' is-selected' : '')}
+                <button type="button" key={t} disabled={full || tooFew} className={'bk-choice bk-time' + (choice.time === t ? ' is-selected' : '')}
                   aria-pressed={choice.time === t} onClick={() => set('time', t)}>
                   <span className="bk-choice__title">{t}</span>
-                  <span className="bk-choice__sub">{full ? 'Fullbokat' : choice.kind === 'hela' ? 'Ledig' : `${left} ${left === 1 ? 'plats' : 'platser'} kvar`}</span>
+                  <span className="bk-choice__sub">{full ? 'Fullbokat' : choice.kind === 'hela' ? 'Ledig' : tooFew ? `Bara ${left} ${left === 1 ? 'plats' : 'platser'} kvar` : `${left} ${left === 1 ? 'plats' : 'platser'} kvar`}</span>
                 </button>
               )
             })}
@@ -382,7 +389,6 @@ function SaunaStep({ choice, set, setChoice, errors }) {
         <FieldError id="f-time" msg={errors.time} />
       </fieldset>
 
-      <Counter label="Antal personer" hint={`Max ${sauna.maxPeople}`} value={choice.people} max={sauna.maxPeople} onChange={(v) => set('people', v)} />
     </>
   )
 }
