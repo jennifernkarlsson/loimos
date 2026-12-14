@@ -123,7 +123,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
       ['Plats', 'Bastuträdgården'],
       ['Antal', persons(choice.people)],
     ]
-    breakdown = hela ? `Hela bastun för upp till ${sauna.maxPeople} personer` : `${choice.people} × ${kr(sauna.shared.price)}`
+    breakdown = hela ? `Upp till ${sauna.maxPeople} personer` : `${kr(sauna.shared.price)} per person`
     rows = [
       ['Datum', choice.date && formatDate(choice.date)],
       ['Tid', choice.time && `${choice.time} (${sauna.passLength})`],
@@ -142,7 +142,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
       ['Plats', 'Loimos, Holmön'],
       ['Antal', persons(choice.people)],
     ]
-    breakdown = pkg.perPerson ? `${choice.people} × ${kr(price)}` : `${kr(price)} ${pkg.unit}`
+    breakdown = pkg.perPerson ? `${kr(price)} per person` : `Pris ${pkg.unit}`
     rows = [
       ['Paket', sumTitle],
       ['Datum', dateLabel],
@@ -162,7 +162,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
       ['Plats', ev.place],
       ['Antal', team ? n + ' lag' : persons(n)],
     ]
-    breakdown = `${n} × ${kr(ev.price)}`
+    breakdown = `${kr(ev.price)} ${team ? 'per lag' : 'per person'}`
     rows = [
       ['Event', ev.title],
       ['Datum', formatDate(ev.date)],
@@ -181,7 +181,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
       ['Plats', 'Tältplatsen'],
       ['Antal', persons(choice.people)],
     ]
-    breakdown = nights ? `${kr(camping.price)} × ${choice.people} personer × ${nights} ${nights === 1 ? 'natt' : 'nätter'}` : `${kr(camping.price)} ${camping.unit}`
+    breakdown = `${kr(camping.price)} per person och natt`
     rows = [
       ['Ankomst', choice.arrive && formatDate(choice.arrive)],
       ['Avresa', choice.leave && formatDate(choice.leave)],

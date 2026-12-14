@@ -239,16 +239,18 @@ export function BookingSummary({ title, total, facts, breakdown, onEdit, editLab
           <p className="bk-sum__eyebrow">Din bokning</p>
           <h3 className="bk-sum__title">{title}</h3>
         </div>
-        <p className="bk-sum__total"><span className="sr-only">Totalt </span>{total}</p>
+        <div className="bk-sum__price">
+          <p className="bk-sum__total"><span className="sr-only">Totalt </span>{total}</p>
+          {breakdown && <p className="bk-sum__unit">{breakdown}</p>}
+        </div>
       </div>
       <dl className="bk-sum__facts">
         {facts.map(([k, v]) => (
           <div key={k} className={v ? '' : 'is-empty'}><dt>{k}</dt><dd>{v || 'Inte valt'}</dd></div>
         ))}
       </dl>
-      {(breakdown || onEdit) && (
+      {onEdit && (
         <div className="bk-sum__foot">
-          {breakdown && <p>{breakdown}</p>}
           {onEdit && <button type="button" className="bk-link" onClick={onEdit}>{editLabel || 'Ändra'}</button>}
         </div>
       )}
