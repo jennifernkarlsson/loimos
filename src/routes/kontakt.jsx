@@ -129,7 +129,7 @@ const faq = [
   ['Vad ingår i ett bastupass?', 'Två timmar i den vedeldade bastun, med kallbad och utedusch några steg bort.'],
   ['Hur många får plats i bastun?', 'I delad bastu bokar du en plats per person. Hela bastun rymmer upp till 8 personer.'],
   ['Vad ska jag ta med mig?', 'Badkläder, handduk och oömma skor.'],
-  ['Hur tar jag mig till Holmön?', 'Färjan går från Norrfjärden och tar ungefär 45 minuter.'],
+  ['Hur tar jag mig till Holmön?', 'Åk till färjeläget i Norrfjärden, norr om Umeå. Därifrån tar du den avgiftsfria vägfärjan på Holmöleden, och överfarten tar ungefär 45 minuter.'],
   ['Hur betalar jag?', 'Du betalar på plats när du kommer.'],
   ['Kan jag avboka?', 'Ja, du avbokar kostnadsfritt fram till 24 timmar innan.'],
   ['Kan jag tälta hos er?', 'Ja, på gräset mellan träden. Upp till sex personer per tältplats, 150 kr per person och natt.'],
