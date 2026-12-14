@@ -285,8 +285,8 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
     )
   }
 
-  // Bastu: sammanfattning och knappar i en bar som sitter fast i nederkant (Figma: steg 7 · sammanfattning som nedre bar).
-  const useBar = !g && typ === 'bastu'
+  // Alla flöden: sammanfattning och knappar i en bar som sitter fast i nederkant (Figma: steg 7 · sammanfattning som nedre bar).
+  const useBar = !g
   const bar = useBar && (
     <section className="bk-bar" aria-label="Din bokning">
       <div className="bk-bar__in">
@@ -489,7 +489,7 @@ function PackageStep({ pkg, choice, set, errors }) {
       {pkg.fixedPeople ? (
         <p className="bk-hint">Paketet gäller för {pkg.fixedPeople} personer.</p>
       ) : (
-        <Counter label="Antal personer" value={choice.people} max={12} onChange={(v) => set('people', v)} />
+        <div className="bk-box"><Counter label="Antal personer" value={choice.people} max={12} onChange={(v) => set('people', v)} /></div>
       )}
       <div>
         <p className="bk-label">Det här ingår</p>
@@ -504,8 +504,8 @@ function EventStep({ ev, choice, set }) {
   return (
     <>
       <p className="bk-lead">{ev.text}</p>
-      <Counter label={team ? 'Antal lag' : 'Antal personer'} hint={team ? 'Två personer per lag' : undefined}
-        value={choice.people} max={team ? 8 : 12} unit={team ? 'lag' : 'person'} onChange={(v) => set('people', v)} />
+      <div className="bk-box"><Counter label={team ? 'Antal lag' : 'Antal personer'} hint={team ? 'Två personer per lag' : undefined}
+        value={choice.people} max={team ? 8 : 12} unit={team ? 'lag' : 'person'} onChange={(v) => set('people', v)} /></div>
     </>
   )
 }
@@ -532,7 +532,7 @@ function CampingStep({ choice, set, errors }) {
           </div>
         </div>
       </fieldset>
-      <Counter label="Antal personer" hint={`Vuxna och barn över 3 år, max ${camping.maxPeople}`} value={choice.people} max={camping.maxPeople} onChange={(v) => set('people', v)} />
+      <div className="bk-box"><Counter label="Antal personer" hint={`Vuxna och barn över 3 år, max ${camping.maxPeople}`} value={choice.people} max={camping.maxPeople} onChange={(v) => set('people', v)} /></div>
     </>
   )
 }
