@@ -1572,3 +1572,10 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 @media (max-width: 760px) { .sent { padding-top: 56px; } .sent__head h2 { font-size: 32px; line-height: 40px; } .sent__steps { grid-template-columns: 1fr; } .sent__btns .btn { width: 100%; } }
 /* Tack-vyn: aktivt steg 3 px orange, som markeringen i eventkalendern. */
 .sent__steps li.is-now { border-top-width: 3px; padding-top: 14px; }
+/* 404: vägar vidare som rader med tunna linjer */
+.lost { list-style: none; margin: 0; padding: 0; border-top: 1px solid #D9BFAE; }
+.lost a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; border-bottom: 1px solid #D9BFAE; color: var(--ink); text-decoration: none; }
+.lost a > span:first-child { display: flex; flex-direction: column; gap: 2px; color: var(--text-on-light-soft); font-size: 14px; line-height: 20px; }
+.lost strong { font-weight: 500; font-size: 18px; line-height: 26px; color: var(--ink); }
+.lost a:hover strong, .lost a:hover > span:last-child { color: var(--orange); }
+.lost a > span:last-child { font-size: 20px; }
