@@ -13,6 +13,9 @@ const offer = [
   { title: 'Nöje', tab: 'Nöje', items: ['Pizzabakning i vedugn', 'Golf på sanden', 'Konstworkshop', 'Dansworkshop', 'Quiz och brädspel', 'Femkamp och disco'] },
 ]
 
+// Förnamn med stor första bokstav, även om det skrevs med små bokstäver.
+const firstName = (name) => (name.trim().split(/\s+/)[0] || '').toLowerCase().replace(/(^|-)(\p{L})/gu, (m, a, b) => a + b.toUpperCase())
+
 export const Route = createFileRoute('/hela-loimos')({
   component: WholeVenue,
   validateSearch: (s) => ({ typ: occasions.includes(s.typ) ? s.typ : undefined }),
@@ -39,7 +42,7 @@ function WholeVenue() {
     const b = saveBooking({
       type: 'forfragan', title: 'Hela Loimos · ' + v.occasion, date: '', period: v.period, time: '', people: Number(v.guests), total: null,
       name: v.name.trim(), email: v.email.trim(), phone: v.phone.trim(), message: v.message.trim(),
-      rows: [['Tillfälle', v.occasion], ['Datum eller period', v.period], ['Antal gäster', v.guests]],
+      rows: [['Typ av arrangemang', v.occasion], ['Datum eller period', v.period], ['Antal gäster', v.guests]],
     })
     setSent(b)
     window.scrollTo({ top: 0 })
@@ -47,16 +50,42 @@ function WholeVenue() {
 
   return (
     <>
-      {sent && <SiteHeader />}
       <main id="innehall">
         {sent ? (
-          <section className="container narrow section confirm">
-            <div className="confirm__icon" aria-hidden="true">✓</div>
-            <h1>Tack {sent.name.split(' ')[0]}! Vi har fått din förfrågan.</h1>
-            <p className="lead">Vi återkommer till {sent.email} inom två arbetsdagar med ett förslag. Ingen bokning är gjord ännu. Ärendenummer: <strong>{sent.id}</strong>.</p>
-            <dl className="review review--plain">{sent.rows.map(([k, val]) => <div key={k}><dt>{k}</dt><dd>{val}</dd></div>)}</dl>
-            <Link to="/" className="btn btn--dark">Till startsidan</Link>
-          </section>
+          <>
+            {/* Tack-vy (Figma: REFINED, Hela Loimos – förfrågan skickad, B – Ljus med tidslinje) */}
+            <div className="page-hero page-hero--photo page-hero--hela">
+              <SiteHeader variant="over" showCta={false} />
+              <div className="page-hero__inner">
+                <div className="page-hero__text">
+                  <p className="eyebrow eyebrow--orange">Hela Loimos</p>
+                  <div>
+                    <h1>Tack för din förfrågan</h1>
+                    <p className="page-hero__sub">Nu börjar planeringen.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <section className="sent">
+              <div className="sent__head">
+                <h2>Tack {firstName(sent.name)}, vi har fått din förfrågan!</h2>
+                <p>En bekräftelse är skickad till {sent.email}</p>
+              </div>
+              <ol className="sent__steps">
+                <li className="is-now"><span>1</span><strong>Vi läser din förfrågan</strong>Jennie går igenom dina önskemål.</li>
+                <li><span>2</span><strong>Vi hör av oss</strong>Inom två dagar, via mejl eller telefon.</li>
+                <li><span>3</span><strong>Du får ett förslag</strong>Med lokal, mat, aktiviteter och pris.</li>
+              </ol>
+              <div className="sent__sum">
+                <p className="sent__label">Din förfrågan</p>
+                <dl>{sent.rows.filter(([, val]) => val).map(([k, val]) => <div key={k}><dt>{k}</dt><dd>{val}</dd></div>)}</dl>
+              </div>
+              <div className="sent__btns">
+                <Link to="/" className="btn sent__btn">Till startsidan</Link>
+                <Link to="/upplevelser" className="btn btn--orange">Se upplevelsepaketen</Link>
+              </div>
+            </section>
+          </>
         ) : (
           <>
             <div className="page-hero page-hero--photo page-hero--hela">

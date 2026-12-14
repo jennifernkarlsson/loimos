@@ -1550,3 +1550,23 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 /* "Nu tänds elden på Holmön" på en rad på desktop: textspalten minst 583 px (423 px text + 2 × 80 px), bilden tar resten (max 600 px). */
 @media (min-width: 1101px) { .split--intro { grid-template-columns: minmax(583px, 1fr) minmax(0, 600px); } .split--intro h2 { white-space: nowrap; } }
 .nowrap { white-space: nowrap; }
+/* Hela Loimos – tack efter förfrågan (Figma B: ljus med tidslinje) */
+.sent { max-width: 800px; margin: 0 auto; padding: 80px var(--px) 96px; box-sizing: content-box; display: flex; flex-direction: column; gap: 40px; }
+.sent__head { text-align: center; }
+.sent__head h2 { margin: 0 0 8px; font: 400 40px/48px var(--serif); }
+.sent__head p { margin: 0; color: var(--text-on-light-soft); }
+.sent__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.sent__steps li { display: flex; flex-direction: column; gap: 4px; padding-top: 16px; border-top: 1px solid #D9BFAE; font-size: 14px; line-height: 20px; color: var(--text-on-light-soft); }
+.sent__steps li.is-now { border-top-color: var(--orange); }
+.sent__steps span { font: 400 28px/36px var(--serif); color: var(--text-on-light-soft); }
+.sent__steps .is-now span { color: var(--orange); }
+.sent__steps strong { font-weight: 500; font-size: 16px; line-height: 24px; color: var(--ink); }
+.sent__label { margin: 0; font: 500 12px/16px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--text-on-light-soft); }
+.sent__sum dl { margin: 0; }
+.sent__sum dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #D9BFAE; }
+.sent__sum dt { color: var(--text-on-light-soft); }
+.sent__sum dd { margin: 0; font-weight: 500; }
+.sent__btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.sent__btn { border-color: var(--ink); color: var(--ink); }
+.sent__btn:hover { background: var(--ink); color: var(--cream); }
+@media (max-width: 760px) { .sent { padding-top: 56px; } .sent__head h2 { font-size: 32px; line-height: 40px; } .sent__steps { grid-template-columns: 1fr; } .sent__btns .btn { width: 100%; } }
