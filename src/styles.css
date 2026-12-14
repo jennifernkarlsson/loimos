@@ -1525,3 +1525,5 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 /* Event: lika långt avstånd ovanför och under strecket (24 px). */
 .event-slide__text { margin-bottom: 24px; }
 .event-slide__row { padding-top: 24px; padding-bottom: 0; }
+/* Kalendern får samma ljusa färg som valda alternativ och sidans bakgrund (#FAF1E8). */
+.bk-cal { background: var(--cream); }
