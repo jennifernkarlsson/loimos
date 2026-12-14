@@ -1515,3 +1515,5 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 /* Kalendern ska ligga ovanpå bokningsbaren. */
 .bk-cal { z-index: 30; }
 .bk-cal { scroll-margin-bottom: 140px; scroll-margin-top: 96px; }
+/* Längre knapptext (Utforska upplevelsepaket) ska rymmas på en rad. Knapparna är fortfarande lika breda. */
+@media (min-width: 561px) { .hero__btns { grid-template-columns: repeat(2, 300px); } }

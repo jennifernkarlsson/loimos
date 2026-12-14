@@ -21,7 +21,7 @@ function Home() {
           </div>
           <div className="hero__btns">
             <Link to="/boka" search={{ typ: 'bastu' }} className="btn btn--light hero__btn">Boka bastu</Link>
-            <Link to="/upplevelser" className="btn btn--outline-light hero__btn">Utforska paket</Link>
+            <Link to="/upplevelser" className="btn btn--outline-light hero__btn">Utforska upplevelsepaket</Link>
           </div>
         </div>
       </div>
