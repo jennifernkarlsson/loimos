@@ -1540,3 +1540,7 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .footer__social a { border: 0; border-radius: 0; }
 .footer__social a:hover { opacity: .75; }
 .footer__social img { display: block; width: 24px; height: 24px; }
+/* Ikonerna 32 px, linjerade med toppen av texten bredvid, 12 px mellan. */
+.footer__social { gap: 12px; align-items: flex-start; align-self: flex-start; }
+.footer__social a { width: auto; height: auto; display: block; }
+.footer__social img { width: 32px; height: 32px; }
