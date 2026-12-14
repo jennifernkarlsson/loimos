@@ -100,7 +100,7 @@ function WholeVenue() {
                   <h2 id="forfragan-rubrik">Berätta om dina önskemål</h2>
                 </div>
                 <fieldset className="bk-group">
-                  <legend className="bk-label">Vad vill ni göra?</legend>
+                  <legend className="bk-label">Typ av arrangemang</legend>
                   <div className="inquiry__choices" id="h-occasion" tabIndex={-1}>
                     {occasions.map((o) => (
                       <button key={o} type="button" className={'bk-choice' + (v.occasion === o ? ' is-selected' : '')} aria-pressed={v.occasion === o} onClick={() => set('occasion', o)}>{o}</button>
