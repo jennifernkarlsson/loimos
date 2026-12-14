@@ -1380,3 +1380,5 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 /* Header och footer: samma sidmarginal som innehållet (120 px på dator). */
 .header { padding-left: var(--px); padding-right: var(--px); }
 .footer { padding-left: var(--px); padding-right: var(--px); }
+/* Header och footer linjerar med innehållet även på breda skärmar, där innehållet är max 1200 px och centrerat. */
+.header, .footer, .footer--slim { padding-left: max(var(--px), calc(50% - var(--max) / 2)); padding-right: max(var(--px), calc(50% - var(--max) / 2)); }
