@@ -1549,3 +1549,4 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .venue-tabs__panel li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 /* "Nu tänds elden på Holmön" på en rad på desktop: textspalten minst 583 px (423 px text + 2 × 80 px), bilden tar resten (max 600 px). */
 @media (min-width: 1101px) { .split--intro { grid-template-columns: minmax(583px, 1fr) minmax(0, 600px); } .split--intro h2 { white-space: nowrap; } }
+.nowrap { white-space: nowrap; }
