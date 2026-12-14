@@ -225,7 +225,8 @@ export function BookingShell({ title, sub, image, imageAlt, variant, bar, childr
         <div className="bk__panel">{children}</div>
       </main>
       {bar}
-      <SiteFooter />
+      {/* I bokningsflödet med bar ersätter baren footern, så att fokus ligger på bokningen. */}
+      {!bar && <SiteFooter />}
     </>
   )
 }
