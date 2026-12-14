@@ -1520,3 +1520,5 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .hero__btns { gap: 16px; }
 /* Event: bara strecket ovanför text och knapp, inget under. */
 .event-slide__row { border-bottom: 0; }
+@media (min-width: 561px) { .hero__btns { grid-template-columns: repeat(2, 250px); } }
+@media (min-width: 561px) { .hero__btns .hero__btn { padding-left: 12px; padding-right: 12px; } }
