@@ -19,7 +19,7 @@ export const Route = createFileRoute('/boka')({
     val: typeof s.val === 'string' ? s.val : undefined,
     // v=g visar testvarianten G (Figma: Booking page G). Utan v visas den vanliga bokningen.
     // v=ljus: standardbokningen med ljus textyta.
-    // v=t: Tydlig (standard för bastu). v=std: tidigare bokningen, sparad under /alternativ.
+    // v=t: Tydlig (testvariant, under /alternativ). v=std: samma som standard.
     v: ['g', 'ljus', 't', 'std'].includes(s.v) ? s.v : undefined,
   }),
   head: () => ({ meta: [{ title: 'Boka · Loimos' }] }),
@@ -61,7 +61,7 @@ function spotsLeft(date, time) {
 
 function Booking() {
   const { typ, paket, datum, sort, val, event, v: rawV } = Route.useSearch()
-  const v = rawV === 'std' ? undefined : rawV || (typ === 'bastu' ? 't' : undefined)
+  const v = rawV === 'std' ? undefined : rawV
   // key gör att flödet börjar om när man byter typ eller paket via menyn.
   return <BookingFlow key={typ + (paket || '') + (sort || '') + (val || '') + (event || '') + (v || '')} typ={typ} paket={paket} datum={datum} sort={sort} val={val} event={event} variant={v} />
 }

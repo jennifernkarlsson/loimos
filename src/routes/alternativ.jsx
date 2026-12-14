@@ -8,8 +8,8 @@ export const Route = createFileRoute('/alternativ')({
 })
 
 const versions = [
-  { v: 't', title: 'Tydlig (nuvarande)', text: 'Numrerade frågor i en spalt, hela månaden i kalendern och en bokningsrad som följer med.' },
-  { v: 'std', title: 'Panel med bild', text: 'Den tidigare bokningen: mörk panel bredvid en bild, veckovy för dagar.' },
+  { v: 't', title: 'Tydlig (testad)', text: 'Numrerade frågor i en spalt, hela månaden i kalendern och en bokningsrad som följer med.' },
+  { v: 'std', title: 'Panel med bild (nuvarande)', text: 'Bokningen som är live: mörk panel bredvid en bild, veckovy för dagar.' },
   { v: 'ljus', title: 'Panel med bild, ljus', text: 'Samma som ovan, med ljus textyta.' },
   { v: 'g', title: 'Variant G', text: 'Testvariant med radval och sammanfattning på en rad.' },
 ]
