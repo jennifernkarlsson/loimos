@@ -74,7 +74,6 @@ function Contact() {
                 <div className="bk__head">
                   <p className="bk__eyebrow">Kontakta oss</p>
                   <h2 id="meddelande-rubrik">Skicka ett meddelande</h2>
-                  <p className="bk-lead">Frågor om bastun, paketen eller boendet? Vi svarar inom två dagar.</p>
                 </div>
                 <fieldset className="bk-group">
                   <legend className="bk-label">Vad gäller det?</legend>
