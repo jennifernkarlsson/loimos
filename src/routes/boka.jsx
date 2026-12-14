@@ -137,7 +137,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
   } else if (typ === 'paket') {
     total = pkg.perPerson ? price * choice.people : price
     title = pkg.name + (optName ? ' · ' + optName : '')
-    sumTitle = pkg.name + (optName ? ', ' + optName.toLowerCase() : '')
+    sumTitle = pkg.name + (optName ? ' • ' + optName : '')
     const dateLabel = pkg.dates.find((d) => d.id === choice.date)?.label
     facts = [
       ['Datum', dateLabel],
