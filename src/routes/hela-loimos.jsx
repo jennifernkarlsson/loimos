@@ -97,7 +97,7 @@ function WholeVenue() {
               <form className="bk__panel" onSubmit={submit} noValidate>
                 <div className="bk__head">
                   <p className="bk__eyebrow">Skicka förfrågan</p>
-                  <h2 id="forfragan-rubrik">Berätta om era önskemål</h2>
+                  <h2 id="forfragan-rubrik">Berätta om dina önskemål</h2>
                 </div>
                 <fieldset className="bk-group">
                   <legend className="bk-label">Vad vill ni göra?</legend>
