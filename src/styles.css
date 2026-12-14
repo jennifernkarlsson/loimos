@@ -1343,3 +1343,7 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 /* "Nu tänds elden på Holmön": samma rubrikstil som korten (Cormorant Regular 40/48). */
 .split--intro h2 { font: 400 40px/48px var(--serif); font-style: normal; letter-spacing: 0; text-transform: none; }
 @media (max-width: 760px) { .split--intro h2 { font-size: 32px; line-height: 40px; } }
+
+/* Kontaktsidan */
+.page-hero--kontakt { --img: url('/images/header-kontakt.jpg'); --pos: 50% 52%; }
+.inquiry .bk-hint { margin: 12px 0 0; }

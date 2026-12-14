@@ -12,7 +12,7 @@ const menu = [
     ],
   },
   { to: '/event', label: 'Event' },
-  { to: '/', hash: 'kontakt', label: 'Kontakta oss' },
+  { to: '/kontakt', label: 'Kontakta oss' },
 ]
 
 // Boka-knappen längst till höger: välj vad du vill boka.
@@ -285,6 +285,9 @@ const symbols = {
   glas: <><path d="M12 12h15l-1.5 15a6 6 0 0 1-12 0Z M19.5 33v18 M13 51h13 M12.8 20h13.4" /><path d="M37 12h15l-1.5 15a6 6 0 0 1-12 0Z M44.5 33v18 M38 51h13 M37.8 20h13.4" /></>,
   bord: <><path d="M8 32h48M14 32v20M50 32v20" /><path d="M24 32v-9M32 32V19M40 32v-9" /><path d="M24 19v-2M32 15v-2M40 19v-2" /></>,
   hav: <path d="M6 26c5-5 10-5 15 0s10 5 15 0 10-5 15 0 6 4 7 2M6 38c5-5 10-5 15 0s10 5 15 0 10-5 15 0 6 4 7 2M6 50c5-5 10-5 15 0s10 5 15 0 10-5 15 0 6 4 7 2" />,
+  tel: <path d="M20 8h10l4 12-7 5c3 7 8 12 15 15l5-7 12 4v10c0 3-2 5-5 5C29 52 12 35 12 13c0-3 2-5 5-5z" />,
+  mejl: <><rect x="8" y="16" width="48" height="34" rx="2" /><path d="M8 18l24 18 24-18" /></>,
+  bat: <><path d="M8 40h48l-7 12H15z" /><path d="M32 40V10M32 12l16 24H32" /><path d="M4 58c5-3 9-3 14 0s9 3 14 0 9-3 14 0 9 3 14 0" /></>,
   stuga: <><path d="M8 32 30 14l22 18M13 28v24h34V28M26 52V39h8v13M6 52h52" /><path d="M52 7a7 7 0 1 0 6 11 6 6 0 0 1-6-11Z" /></>,
 }
 

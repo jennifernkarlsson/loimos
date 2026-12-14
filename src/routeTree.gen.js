@@ -17,6 +17,7 @@ import { Route as BokaRouteImport } from './routes/boka'
 import { Route as CampingRouteImport } from './routes/camping'
 import { Route as EventRouteImport } from './routes/event'
 import { Route as HelaLoimosRouteImport } from './routes/hela-loimos'
+import { Route as KontaktRouteImport } from './routes/kontakt'
 import { Route as UpplevelserRouteImport } from './routes/upplevelser'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as UpplevelserIndexRouteImport } from './routes/upplevelser.index'
@@ -60,6 +61,11 @@ const EventRoute = EventRouteImport.update({
 const HelaLoimosRoute = HelaLoimosRouteImport.update({
   id: '/hela-loimos',
   path: '/hela-loimos',
+  getParentRoute: () => rootRouteImport,
+})
+const KontaktRoute = KontaktRouteImport.update({
+  id: '/kontakt',
+  path: '/kontakt',
   getParentRoute: () => rootRouteImport,
 })
 const UpplevelserRoute = UpplevelserRouteImport.update({
@@ -107,6 +113,7 @@ const rootRouteChildren = {
   CampingRoute: CampingRoute,
   EventRoute: EventRoute,
   HelaLoimosRoute: HelaLoimosRoute,
+  KontaktRoute: KontaktRoute,
   UpplevelserRoute: UpplevelserRouteWithChildren,
 }
 export const routeTree = rootRouteImport._addFileChildren(rootRouteChildren)

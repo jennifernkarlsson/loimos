@@ -406,7 +406,7 @@ function PackageStep({ pkg, choice, set, errors }) {
       )}
       {request && (
         <p className="bk-hint">
-          {request.name}? {request.unit}. <Link to="/hela-loimos" search={{ typ: 'Annat' }} className="bk-link">Fråga om boende</Link>
+          {request.name}? {request.unit}. <Link to="/kontakt" search={{ amne: 'Boende', galler: pkg.name + ', ' + request.name.toLowerCase() }} className="bk-link">Fråga om boende</Link>
         </p>
       )}
       <fieldset className="bk-group">

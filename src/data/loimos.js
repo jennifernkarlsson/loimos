@@ -137,7 +137,7 @@ export const getEvent = (id) => events.find((e) => e.id === id)
 // cta saknas = ingen länk i rutan.
 export const places = [
   { name: 'Stranden', x: 16.75, y: 19.0, img: 'plats-stranden.jpg', text: 'Här möter skogen havet. Ta ett dopp eller sitt en stund och lyssna på vågorna.', cta: 'Se event på sanden', to: '/event' },
-  { name: 'Gårdshuset', x: 32.75, y: 35.0, img: 'plats-gardshuset.jpg', text: 'Boende på gården: en lägenhet med tre rum och kök.', cta: 'Fråga om boende', to: '/hela-loimos' },
+  { name: 'Gårdshuset', x: 32.75, y: 35.0, img: 'plats-gardshuset.jpg', text: 'Boende på gården: en lägenhet med tre rum och kök.', cta: 'Fråga om boende', to: '/kontakt', search: { amne: 'Boende', galler: 'Gårdshuset' } },
   { name: 'Yogastudion', x: 44.75, y: 24.8, img: 'plats-yogastudion.jpg', text: 'Yoga, meditation och rörelse i lugn takt. Ingår i flera av våra paket.', cta: 'Se paketen', to: '/upplevelser' },
   { name: 'Paviljongen', x: 45.83, y: 34.1, img: 'plats-paviljongen.jpg', text: 'Dansbana under tak för fest, musik och disco.', cta: 'Boka hela Loimos', to: '/hela-loimos' },
   { name: 'Logen', x: 67.58, y: 25.0, img: 'plats-logen.jpg', text: 'Dansloge med långbord och scen för middagar, möten och bröllop.', cta: 'Boka hela Loimos', to: '/hela-loimos' },
