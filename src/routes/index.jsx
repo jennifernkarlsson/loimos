@@ -95,7 +95,7 @@ function Home() {
               <h2 id="hela-loimos">Boka hela gården</h2>
               <p className="pkg-panel__summary">Logen, bastun, stranden och boendet blir era för en dag eller en helg. Här firar ni bröllop och fester, eller samlar arbetslaget för möten, retreat och vildmat vid havet.</p>
               <div className="pkg-panel__book">
-                <p className="pkg-panel__price">Pris efter önskemål</p>
+                <p className="pkg-panel__price">Pris på förfrågan</p>
                 <p>Svar inom två dagar</p>
                 <Link to="/hela-loimos" className="btn pkg-panel__btn">Skicka förfrågan</Link>
               </div>
