@@ -35,7 +35,7 @@ function Bastutradgard() {
             <div className="garden-book__text">
               <p className="garden-book__eyebrow">Bastu · 2 timmar</p>
               <h2 id="boka-rubrik">Bastu och kallbad</h2>
-              <p className="pkg-panel__summary">Boka en plats och dela värmen med andra gäster, eller hyr hela bastun för ditt sällskap, upp till {sauna.maxPeople} personer. Du betalar på plats och avbokar kostnadsfritt fram till 24 timmar innan.</p>
+              <p className="pkg-panel__summary">Boka en plats och dela värmen med andra gäster, eller hyr hela bastun för ditt sällskap, upp till {sauna.maxPeople} personer.</p>
               <div className="pkg-panel__book">
                 <p className="pkg-panel__price"><span className="nowrap">{kr(sauna.shared.price)} för en person</span> • <span className="nowrap">{kr(sauna.private.price)} för hela bastun</span></p>
                 <p>Två timmar i bastun, kallbad och utedusch ingår</p>
