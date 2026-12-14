@@ -46,7 +46,7 @@ function Home() {
             <div className="garden-book__text">
               <p className="garden-book__eyebrow">Bastuträdgård</p>
               <h2 id="bastutradgard">Vedeldad bastu och kallbad</h2>
-              <p className="pkg-panel__summary">Värm upp i den vedeldade bastun, doppa dig i kallbadet och samlas kring elden efteråt. Kom själv eller boka hela bastun till ditt sällskap.</p>
+              <p className="pkg-panel__summary">Värm upp i den vedeldade bastun, doppa dig i kallbadet och samlas kring elden. Kom själv eller boka hela bastun.</p>
               <div className="pkg-panel__book">
                 <p className="pkg-panel__price">Från 195 kr per person</p>
                 <p>Ett pass är två timmar i bastu och kallbad</p>
