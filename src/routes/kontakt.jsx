@@ -124,10 +124,10 @@ function Field({ id, label, error, onChange, ...rest }) {
   )
 }
 
-// Vanliga frågor (Figma: REFINED, Kontakta oss – vanliga frågor, C justerad). En fråga öppen åt gången.
+// Vanliga frågor (Figma: REFINED, Kontakta oss – vanliga frågor, C justerad). Alla stängda från början, en öppen åt gången.
 const faq = [
   ['Hur tar jag mig till Holmön?', 'Åk till färjeläget i Norrfjärden, norr om Umeå. Därifrån tar du den avgiftsfria vägfärjan på Holmöleden, och överfarten tar ungefär 45 minuter.'],
-  ['Vad ingår i ett bastupass?', 'Två timmar i den vedeldade bastun, med kallbad och utedusch några steg bort.'],
+  ['Vad ingår i ett bastupass?', 'Två timmar i den vedeldade bastun, med kallbad och utedusch några steg bort. Ta med egna badkläder och handduk.'],
   ['Hur betalar jag?', 'Du betalar på plats när du kommer.'],
   ['Kan jag avboka?', <>Ja, du avbokar kostnadsfritt fram till 24 timmar innan. Mejla <a href="mailto:hej@loimos.se">hej@loimos.se</a> eller skicka ett meddelande i <a href="#meddelande-rubrik">formuläret ovan</a>. Ange gärna ditt bokningsnummer.</>],
   ['Kan jag tälta hos er?', 'Ja, på gräset mellan träden. Upp till sex personer per tältplats, 150 kr per person och natt.'],
@@ -135,7 +135,7 @@ const faq = [
 ]
 
 function Faq() {
-  const [open, setOpen] = useState(0)
+  const [open, setOpen] = useState(-1)
   return (
     <section className="faq" aria-labelledby="faq-rubrik">
       <div className="faq__inner">
