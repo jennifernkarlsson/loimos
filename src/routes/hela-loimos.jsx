@@ -97,14 +97,14 @@ function WholeVenue() {
                     <h1>Boka hela Loimos</h1>
                     <p className="page-hero__sub">För arbetslaget, bröllopet eller festen.</p>
                   </div>
-                  <a href="#forfragan" className="btn page-hero__btn">Skräddarsy paket</a>
+                  <a href="#skraddarsy" className="btn page-hero__btn">Skräddarsy paket</a>
                 </div>
               </div>
             </div>
 
             <Highlights items={[['glas', 'Fira', 'Bröllop och fester.'], ['bord', 'Samlas', 'Möten och retreat.'], ['stuga', 'Sov över', 'Boendet är bara ert.']]} />
 
-            <section className="garden-book pkg-panel venue-panel" aria-labelledby="bygg-er-dag">
+            <section id="skraddarsy" className="garden-book pkg-panel venue-panel" aria-labelledby="bygg-er-dag">
               <img className="garden-book__img" src="/images/hela-loimos-dukning.jpg" alt="Långbord dukat med vit duk, ljus i mässingsstakar och små buketter i en sal med stenväggar" />
               <div className="garden-book__panel">
                 <div className="garden-book__blur" style={{ backgroundImage: "url('/images/hela-loimos-dukning.jpg')" }} aria-hidden="true" />
