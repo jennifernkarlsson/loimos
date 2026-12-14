@@ -1468,3 +1468,9 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .bkt-sum__total { font: 500 32px/40px var(--sans); white-space: nowrap; }
 .bkt-sum__back { align-self: flex-start; border: 0; background: none; padding: 0; font: 500 14px/20px var(--sans); color: var(--cream); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 @media (max-width: 767px) { .bkt-opts { grid-template-columns: 1fr 1fr; } .bkt-sum { padding: 24px 20px; } .bkt-sum__total { font-size: 24px; } }
+/* Boka bastu – steg 7: antal i en ram, datumfält i stället för veckodagar */
+.bk-box { padding: 12px 12px 12px 12px; border: 1px solid rgba(240, 230, 218, .5); }
+.bk-box .bk-counter__controls, .bk-box .bk-counter__controls button { border: 0; background: transparent; }
+.bk-group--date .bk-date__field.is-empty { font: 500 12px/16px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--cream); }
+.bk--ljus .bk-box { border-color: rgba(112, 64, 50, .3); }
+.bk--ljus .bk-group--date .bk-date__field.is-empty { color: var(--ink); }

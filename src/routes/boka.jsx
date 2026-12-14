@@ -26,7 +26,7 @@ export const Route = createFileRoute('/boka')({
 })
 
 const stepTitles = {
-  bastu: 'När vill ni basta?',
+  bastu: 'Fyll i era önskemål',
   paket: 'Välj datum',
   camping: 'När kommer ni?',
   event: 'Hur många kommer?',
@@ -381,34 +381,19 @@ function SaunaStep({ choice, set, setChoice, errors }) {
       </fieldset>
 
       {/* Antal först, så att tider som inte räcker till sällskapet visas som otillgängliga. */}
-      <Counter label="Antal personer" hint={`Max ${sauna.maxPeople}`} value={choice.people} max={sauna.maxPeople} onChange={(v) => {
-        set('people', v)
-        if (choice.kind !== 'hela' && choice.date && choice.time && spotsLeft(choice.date, choice.time) < v) set('time', '')
-      }} />
+      <div className="bk-box">
+        <Counter label="Antal personer" hint={`Max ${sauna.maxPeople}`} value={choice.people} max={sauna.maxPeople} onChange={(v) => {
+          set('people', v)
+          if (choice.kind !== 'hela' && choice.date && choice.time && spotsLeft(choice.date, choice.time) < v) set('time', '')
+        }} />
+      </div>
 
-      <fieldset className="bk-group">
-        <legend className="sr-only">Välj dag</legend>
-        <div className="bk-week">
-          <p className="bk-week__range" aria-live="polite">{range}</p>
-          <div className="bk-week__nav">
-            <button type="button" className="bk-arrow" onClick={() => setWeek(week - 1)} disabled={week === 0} aria-label="Föregående vecka">‹</button>
-            <button type="button" className="bk-arrow" onClick={() => setWeek(week + 1)} disabled={week === 3} aria-label="Nästa vecka">›</button>
-          </div>
-        </div>
-        <div className="bk-days" id="f-date" tabIndex={-1}>
-          {days.map((d) => {
-            const s = shortDate(d)
-            return (
-              <button type="button" key={d} className={'bk-choice bk-day' + (choice.date === d ? ' is-selected' : '')}
-                aria-pressed={choice.date === d} aria-label={formatDate(d)} onClick={() => { set('date', d); setChoice((c) => ({ ...c, time: '' })) }}>
-                <span className="bk-day__wd">{s.wd}</span>
-                <span className="bk-day__num">{s.day}</span>
-              </button>
-            )
-          })}
-        </div>
+      {/* Datumfält med kalender (Figma: Boka bastu – steg 7). */}
+      <div className="bk-group bk-group--date">
+        <DatePicker id="f-date" label="Välj datum" value={choice.date} min={upcomingDays(1)[0]} invalid={errors.date} describedBy="f-date-fel"
+          onChange={(d) => { set('date', d); setChoice((c) => ({ ...c, time: '' })) }} />
         <FieldError id="f-date" msg={errors.date} />
-      </fieldset>
+      </div>
 
       <fieldset className="bk-group">
         <legend className="bk-label">{choice.date ? 'Tider ' + shortDay(choice.date).toLowerCase() : 'Tider'}</legend>
