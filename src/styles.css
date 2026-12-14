@@ -1570,3 +1570,5 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .sent__btn { border-color: var(--ink); color: var(--ink); }
 .sent__btn:hover { background: var(--ink); color: var(--cream); }
 @media (max-width: 760px) { .sent { padding-top: 56px; } .sent__head h2 { font-size: 32px; line-height: 40px; } .sent__steps { grid-template-columns: 1fr; } .sent__btns .btn { width: 100%; } }
+/* Tack-vyn: aktivt steg 3 px orange, som markeringen i eventkalendern. */
+.sent__steps li.is-now { border-top-width: 3px; padding-top: 14px; }
