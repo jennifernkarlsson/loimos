@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { Highlights, SiteFooter, SiteHeader } from '../components/Site'
 import { kr, sauna } from '../data/loimos'
@@ -37,7 +38,7 @@ function Bastutradgard() {
               <h2 id="boka-rubrik">Bastu och kallbad</h2>
               <p className="pkg-panel__summary">Boka en plats och dela värmen med andra gäster, eller hyr hela bastun för ditt sällskap, upp till {sauna.maxPeople} personer.</p>
               <div className="pkg-panel__book">
-                <p className="pkg-panel__price"><span className="nowrap">{kr(sauna.shared.price)} för en person</span> • <span className="nowrap">{kr(sauna.private.price)} för hela bastun</span></p>
+                <PriceLine a={`${kr(sauna.shared.price)} för en person`} b={`${kr(sauna.private.price)} för hela bastun`} />
                 <p>Två timmar i bastun, kallbad och utedusch ingår</p>
                 <Link to="/boka" search={{ typ: 'bastu' }} className="btn pkg-panel__btn" aria-label="Välj tid för bastu">Välj tid</Link>
               </div>
@@ -47,5 +48,28 @@ function Bastutradgard() {
       </main>
       <SiteFooter />
     </>
+  )
+}
+
+// Två priser på en rad med • emellan. Om raden bryts tas • bort, så att varje pris står ensamt på sin rad.
+function PriceLine({ a, b }) {
+  const ref = useRef(null)
+  const [wrapped, setWrapped] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const check = () => {
+      const [x, y] = el.querySelectorAll('.nowrap')
+      setWrapped(y.offsetTop > x.offsetTop)
+    }
+    check()
+    const ro = new ResizeObserver(check)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  return (
+    <p className="pkg-panel__price" ref={ref}>
+      <span className="nowrap">{a}</span> <span aria-hidden="true" style={{ visibility: wrapped ? 'hidden' : 'visible' }}>•</span> <span className="nowrap">{b}</span>
+    </p>
   )
 }
