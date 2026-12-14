@@ -57,7 +57,7 @@ export const packages = [
     name: 'Kalaset mitt på dan',
     label: 'För grupper · dagstur',
     order: 4,
-    summary: 'Starta festen till lunch. Guidad tur om öns natur och historia, sedan bastu, pizza och lunchbeat. Färjan hem går 16.45.',
+    summary: 'Starta festen till lunch. Guidad tur om öns natur och historia, sedan bastu, pizza och lunchbeat.',
     options: [
       { id: 'utan', name: 'Utan provning', price: 420, unit: 'per person' },
       { id: 'provning', name: 'Med öl- eller ginprovning', price: 820, unit: 'per person' },
@@ -80,7 +80,7 @@ export const packages = [
     name: 'Söt tand',
     label: 'Mat och kultur · dagstur',
     order: 3,
-    summary: 'Smaka på Holmön under en heldag. Börja med hemrökt sik på Båtmuseet och avsluta med middag över öppen eld på Loimos innan färjan går 18.45.',
+    summary: 'Smaka på Holmön under en heldag. Börja med hemrökt sik på Båtmuseet och avsluta med middag över öppen eld.',
     options: [
       { id: 'dagstur', name: 'Dagstur', price: 580, unit: 'per person' },
       // Boendet har olika pris beroende på standard, så det går som förfrågan.
@@ -104,7 +104,7 @@ export const packages = [
     label: 'För företag · heldag',
     order: 5,
     audience: 'För företag',
-    summary: 'Frukost och möte i logen, naturvandring med Vilda Kocken och lunch över öppen eld vid havet. Sedan bastu och kallbad, och middag med livemusik innan ni åker hem.',
+    summary: 'Frukost och möte i logen, naturvandring med Vilda Kocken och lunch över öppen eld vid havet. Dagen rundas av med bastu, kallbad och middag med livemusik.',
     dateNote: 'Datum bestämmer vi tillsammans.',
     lead: 'Möte vid långbordet, vildmatslunch vid havet och bastu innan middagen.',
     text: 'Dagen börjar tidigt med smörgås och kaffe, sedan möte kring långbordet i logen. Gruppen guidas på en enkel naturvandring ut till havet, där Vilda Kocken visar hur man lagar lokala råvaror över öppen eld, och det blir lunch. På vägen tillbaka väntar en överraskning som vi planerar med er. Bastun är varm när ni kommer tillbaka, med kallbad intill, och den som inte vill basta kan vila vid brasan, i hängmattan eller ta en kaffe i trädgården. Dagen avslutas med middag i logen och livemusik. Så mycket bättre kan det inte bli!',
