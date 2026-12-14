@@ -1512,3 +1512,6 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 }
 .bk__note a { color: inherit; text-underline-offset: 3px; }
 .bk__panel .bk-date__field { min-height: 44px; padding: 12px 16px; background: transparent; }
+/* Kalendern ska ligga ovanpå bokningsbaren. */
+.bk-cal { z-index: 30; }
+.bk-cal { scroll-margin-bottom: 140px; scroll-margin-top: 96px; }

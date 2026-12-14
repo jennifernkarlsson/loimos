@@ -25,6 +25,11 @@ export function DatePicker({ id, label, value, min, rangeStart, rangeEnd, invali
   const button = useRef(null)
   const month = monthStart(focusDay)
 
+  // Rulla så att hela kalendern syns, även ovanför bokningsbaren i nederkant.
+  useEffect(() => {
+    if (open) ref.current?.querySelector('.bk-cal')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [open])
+
   // Stäng när man klickar utanför.
   useEffect(() => {
     if (!open) return
