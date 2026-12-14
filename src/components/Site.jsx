@@ -130,8 +130,8 @@ export function SiteFooter() {
           </ul>
         </div>
         <div className="footer__social">
-          <a href="https://instagram.com" aria-label="Loimos på Instagram">IG</a>
-          <a href="https://facebook.com" aria-label="Loimos på Facebook">FB</a>
+          <a href="https://instagram.com" aria-label="Loimos på Instagram"><img src="/images/social/instagram.svg" alt="" width="24" height="24" /></a>
+          <a href="https://facebook.com" aria-label="Loimos på Facebook"><img src="/images/social/facebook.png" alt="" width="24" height="24" /></a>
         </div>
         </div>
       </div>

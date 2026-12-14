@@ -1535,3 +1535,8 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
   .submenu:hover .submenu__toggle svg { transform: rotate(180deg); }
   .submenu--cta:hover .submenu__toggle { background: #EFC395; border-color: #EFC395; color: var(--dark); }
 }
+/* Sociala ikoner: Metas officiella vita logotyper (genomskinliga detaljer släpper igenom det bruna). Ingen cirkel runt, 44 px klickyta. */
+.footer__social { gap: 4px; }
+.footer__social a { border: 0; border-radius: 0; }
+.footer__social a:hover { opacity: .75; }
+.footer__social img { display: block; width: 24px; height: 24px; }
