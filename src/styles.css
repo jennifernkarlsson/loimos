@@ -896,7 +896,7 @@ button { font: inherit; color: inherit; }
 .bk-label { margin: 0 0 12px; padding: 0; font: 500 12px/16px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--light); }
 .bk-hint { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-on-dark-soft); }
 .bk-error { margin: 8px 0 0; font: 500 14px/20px var(--sans); color: var(--text-error-on-dark); }
-.bk-error::before { content: '! '; }
+.bk-error::before { content: none; }
 .bk-group { border: 0; margin: 0; padding: 0; min-width: 0; }
 .bk-group > legend.bk-label { display: block; float: left; width: 100%; }
 .bk-group > legend.bk-label + * { clear: both; }
