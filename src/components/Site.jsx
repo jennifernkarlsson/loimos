@@ -205,7 +205,7 @@ export function PageIntro({ eyebrow, title, children }) {
 // ===== Bokning i panel (Figma: Booking page A) =====
 // Hero överst och en panel med bild till vänster och mörk textyta till höger, som bokningspanelerna
 // på Bastuträdgård och Upplevelser. Används av /boka och /bekraftelse.
-export function BookingShell({ title, sub, image, imageAlt, variant, children }) {
+export function BookingShell({ title, sub, image, imageAlt, variant, bar, children }) {
   return (
     <>
       <div className="page-hero">
@@ -224,6 +224,7 @@ export function BookingShell({ title, sub, image, imageAlt, variant, children })
         <img className="bk__img" src={image} alt={imageAlt} />
         <div className="bk__panel">{children}</div>
       </main>
+      {bar}
       <SiteFooter />
     </>
   )

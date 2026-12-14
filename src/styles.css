@@ -1477,3 +1477,36 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 /* Exakt som Figma steg 7: datumfältet 44 px utan fyllning, antal-ramen 12/0/12/16 med ram #978B80 */
 .bk-group--date .bk-date__field { min-height: 44px; padding: 12px 16px; background: transparent; }
 .bk-box { padding: 12px 0 12px 16px; border-color: #978B80; }
+/* Bokningsbar i nederkant (Figma: Boka bastu – steg 7 · sammanfattning som nedre bar) */
+.bk-bar { position: sticky; bottom: 0; z-index: 20; background: #483227; border-top: 1px solid rgba(240, 230, 218, .25); color: var(--cream);
+  padding: 20px max(var(--px), calc(50% - var(--max) / 2)); }
+.bk-bar__in { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.bk-bar__info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.bk-bar p { margin: 0; }
+.bk-bar__eyebrow { font: 500 12px/16px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #EBDCC9; }
+.bk-bar__title { font: 400 22px/28px var(--serif); color: var(--cream); }
+.bk-bar__facts { font: 400 14px/20px var(--sans); letter-spacing: .02em; color: #EBDCC9; }
+.bk-bar__right { display: flex; align-items: center; gap: 32px; flex-shrink: 0; }
+.bk-bar__price { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.bk-bar__total { font: 500 28px/36px var(--sans); letter-spacing: .02em; }
+.bk-bar__unit { font: 400 13px/18px var(--sans); letter-spacing: .02em; color: #E78F3C; }
+.bk-bar__btns { display: flex; align-items: center; gap: 16px; }
+.bk-bar__back, .bk-bar__next { display: inline-flex; align-items: center; justify-content: center; font: 500 12px/17px var(--sans); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+.bk-bar__back { padding: 14px 24px; border: 1px solid var(--cream); background: transparent; color: var(--cream); }
+.bk-bar__back:hover { background: rgba(250, 241, 232, .1); }
+.bk-bar__next { padding: 15px 32px; border: 0; background: #E78F3C; color: #20170F; }
+.bk-bar__next:hover { background: #EFC395; }
+@media (max-width: 900px) {
+  .bk-bar__in { flex-direction: column; align-items: stretch; gap: 12px; }
+  .bk-bar__facts, .bk-bar__eyebrow { display: none; }
+  .bk-bar__right { justify-content: space-between; gap: 16px; }
+  .bk-bar__btns { flex: 1; justify-content: flex-end; }
+}
+@media (max-width: 600px) {
+  .bk-bar { padding: 12px var(--px); }
+  .bk-bar__title { font-size: 18px; line-height: 24px; }
+  .bk-bar__right { flex-wrap: wrap; }
+  .bk-bar__btns { width: 100%; }
+  .bk-bar__next { flex: 1; }
+  .bk-bar__price { align-items: flex-start; }
+}

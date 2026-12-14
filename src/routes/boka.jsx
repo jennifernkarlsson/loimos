@@ -285,8 +285,36 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
     )
   }
 
+  // Bastu: sammanfattning och knappar i en bar som sitter fast i nederkant (Figma: steg 7 · sammanfattning som nedre bar).
+  const useBar = !g && typ === 'bastu'
+  const bar = useBar && (
+    <section className="bk-bar" aria-label="Din bokning">
+      <div className="bk-bar__in">
+        <div className="bk-bar__info">
+          <p className="bk-bar__eyebrow">Din bokning</p>
+          <p className="bk-bar__title">{sumTitle}</p>
+          <p className="bk-bar__facts">{facts.filter(([, v]) => v).map(([, v]) => v).join(' · ')}</p>
+        </div>
+        <div className="bk-bar__right">
+          <div className="bk-bar__price">
+            <p className="bk-bar__total"><span className="sr-only">Totalt </span>{total ? kr(total) : '–'}</p>
+            <p className="bk-bar__unit">{breakdown}</p>
+          </div>
+          <div className="bk-bar__btns">
+            {step === 1 ? (
+              <Link to={origin[typ].to} className="bk-bar__back" aria-label={'Tillbaka till ' + origin[typ].label}>Tillbaka</Link>
+            ) : (
+              <button type="button" className="bk-bar__back" onClick={() => go(step - 1)}>Tillbaka</button>
+            )}
+            <button type="button" className="bk-bar__next" onClick={next.onClick}>{next.label}</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+
   return (
-    <BookingShell title={hero.title} sub={hero.sub} image={hero.image} imageAlt={hero.alt} variant={variant}>
+    <BookingShell title={hero.title} sub={hero.sub} image={hero.image} imageAlt={hero.alt} variant={variant} bar={bar}>
       <div className="bk__head">
         <p className="bk__eyebrow" aria-live="polite">Steg {step} av 3</p>
         <h2>{heading}</h2>
@@ -309,7 +337,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
           onEdit={step === 3 ? () => go(1) : undefined}
           editLabel={typ === 'bastu' ? 'Ändra tid' : 'Ändra bokning'}
         />
-      ) : <BookingSummary
+      ) : useBar ? null : <BookingSummary
         title={sumTitle}
         total={total ? kr(total) : '–'}
         facts={facts}
@@ -318,7 +346,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
         editLabel={typ === 'bastu' ? 'Ändra tid' : 'Ändra bokning'}
       />}
 
-      <div className="bk__actions">
+      {!useBar && <div className="bk__actions">
         {step === 1 ? (
           <Link to={origin[typ].to} className="btn bk__back" aria-label={'Tillbaka till ' + origin[typ].label}>Tillbaka</Link>
         ) : (
@@ -326,7 +354,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
             aria-label={step === 2 ? 'Tillbaka till ' + stepTitles[typ].toLowerCase() : 'Tillbaka till dina uppgifter'}>Tillbaka</button>
         )}
         <button type="button" className="btn bk__next" onClick={next.onClick}>{next.label}</button>
-      </div>
+      </div>}
       <p className="bk__note">Du betalar på plats. Avboka fritt fram till 24 timmar innan.</p>
     </BookingShell>
   )
