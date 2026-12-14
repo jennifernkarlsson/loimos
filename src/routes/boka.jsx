@@ -19,7 +19,8 @@ export const Route = createFileRoute('/boka')({
     val: typeof s.val === 'string' ? s.val : undefined,
     // v=g visar testvarianten G (Figma: Booking page G). Utan v visas den vanliga bokningen.
     // v=ljus: standardbokningen med ljus textyta.
-    v: ['g', 'ljus'].includes(s.v) ? s.v : undefined,
+    // v=t: Tydlig (standard för bastu). v=std: tidigare bokningen, sparad under /alternativ.
+    v: ['g', 'ljus', 't', 'std'].includes(s.v) ? s.v : undefined,
   }),
   head: () => ({ meta: [{ title: 'Boka · Loimos' }] }),
 })
@@ -59,7 +60,8 @@ function spotsLeft(date, time) {
 }
 
 function Booking() {
-  const { typ, paket, datum, sort, val, event, v } = Route.useSearch()
+  const { typ, paket, datum, sort, val, event, v: rawV } = Route.useSearch()
+  const v = rawV === 'std' ? undefined : rawV || (typ === 'bastu' ? 't' : undefined)
   // key gör att flödet börjar om när man byter typ eller paket via menyn.
   return <BookingFlow key={typ + (paket || '') + (sort || '') + (val || '') + (event || '') + (v || '')} typ={typ} paket={paket} datum={datum} sort={sort} val={val} event={event} variant={v} />
 }
@@ -242,6 +244,49 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
       : { label: 'Bekräfta bokning', onClick: confirm }
   const heading = step === 1 ? (g && typ === 'bastu' ? 'Hur vill du basta?' : typ === 'paket' && pkg.options.filter((o) => !o.request).length > 1 ? 'Välj alternativ och datum' : stepTitles[typ]) : step === 2 ? 'Dina uppgifter' : 'Stämmer allt?'
   const factLine = facts.filter(([k, v]) => k !== 'Plats' && v).map(([, v]) => v).join(' · ')
+
+  // Tydlig (Figma: Boka bastu - Tydlig 3): numrerade frågor i en spalt och en bokningsrad som följer med.
+  if (variant === 't' && typ === 'bastu') {
+    const steps = ['Välj tid', 'Dina uppgifter', 'Granska', 'Bekräftelse']
+    const kind = sumTitle.split('• ')[1]
+    return (
+      <>
+        <div className="page-hero">
+          <SiteHeader variant="over" />
+          <div className="page-hero__inner"><div className="page-hero__text">
+            <p className="eyebrow eyebrow--orange">Boka</p>
+            <div><h1>{hero.title}</h1><p className="page-hero__sub">{hero.sub}</p></div>
+          </div></div>
+        </div>
+        <main id="innehall" className="bk--ljus bkt">
+          <div className="bkt__col">
+            <ol className="bkt-steps" aria-label="Steg">
+              {steps.map((s, i) => <li key={s} className={i + 1 === step ? 'is-active' : ''} aria-current={i + 1 === step ? 'step' : undefined}><span>{i + 1}</span>{s}</li>)}
+            </ol>
+            <div className="bkt-head">
+              <h2>{step === 1 ? 'Välj bastu, datum och tid' : heading}</h2>
+              {step === 1 && <p>Bastun är varm när ni kommer. Ni betalar på plats.</p>}
+            </div>
+            {step === 1 && <SaunaStepT choice={choice} set={set} setChoice={setChoice} errors={errors} />}
+            {step === 2 && <div className="bkt-q"><ContactStep contact={contact} setContact={setContact} errors={errors} setErrors={setErrors} /></div>}
+            {step === 3 && <div className="bkt-q"><ReviewStep contact={contact} onEdit={() => go(2)} /></div>}
+          </div>
+          <div className="bkt-bar">
+            <div className="bkt-bar__in">
+              <div className="bkt-bar__info">
+                <p className="bkt-bar__line">{[kind, factLine].filter(Boolean).join(' · ')}</p>
+                <p className="bkt-bar__unit">{breakdown}</p>
+              </div>
+              <p className="bkt-bar__total"><span className="sr-only">Totalt </span>{total ? kr(total) : '–'}</p>
+              {step > 1 && <button type="button" className="bkt-bar__back" onClick={() => go(step - 1)}>{step === 2 ? '← Ändra tid' : '← Ändra uppgifter'}</button>}
+              <button type="button" className="btn btn--orange" onClick={next.onClick}>{next.label}</button>
+            </div>
+          </div>
+        </main>
+        <SiteFooter />
+      </>
+    )
+  }
 
   return (
     <BookingShell title={hero.title} sub={hero.sub} image={hero.image} imageAlt={hero.alt} variant={variant}>
@@ -613,6 +658,81 @@ function SaunaStepG({ choice, set, setChoice, errors }) {
             Pass om två timmar.{left != null && choice.kind !== 'hela' ? ` ${left} ${left === 1 ? 'plats' : 'platser'} kvar ${choice.time}.` : ''}
           </p>
         )}
+        <FieldError id="f-time" msg={errors.time} />
+      </fieldset>
+    </>
+  )
+}
+
+// Tydlig: 1 Hur vill du basta? 2 Välj datum (hela månaden) 3 Välj tid (hela intervall).
+function SaunaStepT({ choice, set, setChoice, errors }) {
+  const avail = upcomingDays(28)
+  const months = [...new Set(avail.map((d) => d.slice(0, 7)))]
+  const [m, setM] = useState(Math.max(0, months.indexOf((choice.date || avail[0]).slice(0, 7))))
+  const ym = months[m]
+  const first = new Date(ym + '-01T12:00:00')
+  const offset = (first.getDay() + 6) % 7
+  const count = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate()
+  const cells = [...Array(offset).fill(null), ...Array.from({ length: count }, (_, i) => `${ym}-${String(i + 1).padStart(2, '0')}`)]
+  const monthLabel = cap(formatDate(ym + '-01', false).split(' ').slice(1).join(' '))
+  const dayLabel = choice.date ? formatDate(choice.date).replace(/ \d{4}$/, '').toLowerCase() : ''
+  const pick = (d) => { set('date', d); setChoice((c) => ({ ...c, time: '' })) }
+  return (
+    <>
+      <fieldset className="bkt-q">
+        <legend className="bkt-q__title">1. Hur vill du basta?</legend>
+        <div className="bkt-opts">
+          {[sauna.shared, sauna.private].map((o) => (
+            <label key={o.id} className={'bkt-opt' + (choice.kind === o.id ? ' is-selected' : '')}>
+              <input type="radio" name="kind" value={o.id} checked={choice.kind === o.id} onChange={() => set('kind', o.id)} />
+              <span className="bkt-opt__top"><span>{o.label}</span><span>{o.id === 'hela' ? `${kr(o.price)} per pass` : `${kr(o.price)} per person`}</span></span>
+              <span className="bkt-opt__sub">{o.id === 'hela' ? `Privat, upp till ${sauna.maxPeople} personer` : 'Dela bastun med andra gäster'}</span>
+            </label>
+          ))}
+        </div>
+        <Counter label="Antal personer" hint={choice.kind === 'hela' ? `Max ${sauna.maxPeople}` : `${kr(sauna.shared.price)} per person`} value={choice.people} max={sauna.maxPeople} onChange={(v) => {
+          set('people', v)
+          if (choice.kind !== 'hela' && choice.date && choice.time && spotsLeft(choice.date, choice.time) < v) set('time', '')
+        }} />
+      </fieldset>
+
+      <fieldset className="bkt-q">
+        <legend className="bkt-q__title">2. Välj datum</legend>
+        <div className="bkt-month">
+          <button type="button" className="bk-arrow" onClick={() => setM(m - 1)} disabled={m === 0} aria-label="Föregående månad">‹</button>
+          <p aria-live="polite">{monthLabel}</p>
+          <button type="button" className="bk-arrow" onClick={() => setM(m + 1)} disabled={m === months.length - 1} aria-label="Nästa månad">›</button>
+        </div>
+        <div className="bkt-cal" id="f-date" tabIndex={-1}>
+          {['Mån', 'Tis', 'Ons', 'Tor', 'Fre', 'Lör', 'Sön'].map((d) => <span key={d} className="bkt-cal__wd" aria-hidden="true">{d}</span>)}
+          {cells.map((d, i) => d ? (
+            <button type="button" key={d} disabled={!avail.includes(d)} className={'bkt-cal__day' + (choice.date === d ? ' is-selected' : '')}
+              aria-pressed={choice.date === d} aria-label={formatDate(d)} onClick={() => pick(d)}>{Number(d.slice(8))}</button>
+          ) : <span key={'x' + i} />)}
+        </div>
+        <p className="bk-hint">Ljusa dagar går inte att boka.</p>
+        <FieldError id="f-date" msg={errors.date} />
+      </fieldset>
+
+      <fieldset className="bkt-q">
+        <legend className="bkt-q__title">3. Välj tid{dayLabel && ' – ' + dayLabel}</legend>
+        {choice.date ? (
+          <div className="bkt-times" id="f-time" tabIndex={-1}>
+            {sauna.times.map((t) => {
+              const full = isFull(choice.date, t)
+              const left = spotsLeft(choice.date, t)
+              const tooFew = !full && choice.kind !== 'hela' && left < choice.people
+              return (
+                <button type="button" key={t} disabled={full || tooFew} className={'bkt-time' + (choice.time === t ? ' is-selected' : '')}
+                  aria-pressed={choice.time === t} onClick={() => set('time', t)}>
+                  <span className="bkt-time__t">{t}–{addHours(t, 2)}</span>
+                  <span className="bkt-time__s">{full ? 'Fullbokat' : choice.kind === 'hela' ? 'Ledig' : `${left} ${left === 1 ? 'plats' : 'platser'} kvar`}</span>
+                </button>
+              )
+            })}
+          </div>
+        ) : <p className="bk-hint" id="f-time" tabIndex={-1}>Välj en dag, så visas lediga tider.</p>}
+        {choice.date && choice.kind !== 'hela' && <p className="bk-hint">Tider med för få platser för {persons(choice.people)} går inte att välja.</p>}
         <FieldError id="f-time" msg={errors.time} />
       </fieldset>
     </>

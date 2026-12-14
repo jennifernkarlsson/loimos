@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AlternativRouteImport } from './routes/alternativ'
 import { Route as BastutradgardRouteImport } from './routes/bastutradgard'
 import { Route as BekraftelseRouteImport } from './routes/bekraftelse'
 import { Route as BokaRouteImport } from './routes/boka'
@@ -31,6 +32,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+})
+const AlternativRoute = AlternativRouteImport.update({
+  id: '/alternativ',
+  path: '/alternativ',
   getParentRoute: () => rootRouteImport,
 })
 const BastutradgardRoute = BastutradgardRouteImport.update({
@@ -107,6 +113,7 @@ const UpplevelserRouteWithChildren = UpplevelserRoute._addFileChildren(
 const rootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
+  AlternativRoute: AlternativRoute,
   BastutradgardRoute: BastutradgardRoute,
   BekraftelseRoute: BekraftelseRoute,
   BokaRoute: BokaRoute,
