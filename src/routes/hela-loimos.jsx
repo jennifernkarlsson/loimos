@@ -85,7 +85,7 @@ function WholeVenue() {
                   <p className="pkg-panel__summary">Se vad ni kan välja till lokal, mat och aktiviteter. Skicka förfrågan med det ni vill ha, så hör vi av oss inom två dagar.</p>
                   <OfferTabs />
                   <div className="pkg-panel__book">
-                    <p className="pkg-panel__price">Pris efter önskemål</p>
+                    <p className="pkg-panel__price">Pris efter innehåll.</p>
                     <p>Svar inom två dagar</p>
                     <a href="#forfragan" className="btn pkg-panel__btn">Skicka förfrågan</a>
                   </div>
