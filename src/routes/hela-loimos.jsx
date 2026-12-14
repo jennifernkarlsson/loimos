@@ -72,7 +72,7 @@ function WholeVenue() {
                 <p>En bekräftelse är skickad till {sent.email}</p>
               </div>
               <ol className="sent__steps">
-                <li className="is-now"><span>1</span><strong>Vi läser din förfrågan</strong>Jennie går igenom dina önskemål.</li>
+                <li className="is-now"><span>1</span><strong>Vi läser din förfrågan</strong>Vi går igenom dina önskemål.</li>
                 <li><span>2</span><strong>Vi hör av oss</strong>Inom två dagar, via mejl eller telefon.</li>
                 <li><span>3</span><strong>Du får ett förslag</strong>Med lokal, mat, aktiviteter och pris.</li>
               </ol>
