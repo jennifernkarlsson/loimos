@@ -17,7 +17,7 @@ function Layout() {
   )
 }
 
-// 404 i samma stil som tack-vyn efter förfrågan: fotoheader och en ljus spalt med vägar vidare.
+// 404 (Figma: REFINED, 404 förslag v2): enkel mörk header och en ljus spalt med vägar vidare.
 function NotFound() {
   const links = [
     ['/bastutradgard', 'Bastuträdgård', 'Vedeldad bastu och kallbad'],
@@ -26,22 +26,21 @@ function NotFound() {
   ]
   return (
     <>
-      <div className="page-hero page-hero--photo page-hero--bastu">
+      <div className="page-hero">
         <SiteHeader variant="over" />
         <div className="page-hero__inner">
           <div className="page-hero__text">
             <p className="eyebrow eyebrow--orange">404</p>
             <div>
               <h1>Sidan finns inte</h1>
-              <p className="page-hero__sub">Men elden brinner fortfarande.</p>
             </div>
           </div>
         </div>
       </div>
       <main id="innehall" className="sent">
         <div className="sent__head">
-          <h2>Här tog stigen slut</h2>
-          <p>Sidan du letar efter har flyttat eller finns inte. Hitta rätt härifrån.</p>
+          <h2>Hitta rätt härifrån</h2>
+          <p>Sidan har flyttat eller finns inte.</p>
         </div>
         <ul className="lost">
           {links.map(([to, title, text]) => (
