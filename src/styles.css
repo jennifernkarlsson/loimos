@@ -1527,3 +1527,5 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .event-slide__row { padding-top: 24px; padding-bottom: 0; }
 /* Kalendern får samma ljusa färg som valda alternativ och sidans bakgrund (#FAF1E8). */
 .bk-cal { background: var(--cream); }
+/* Bekräftelsen: meningen om mejlet hör ihop med rubriken, 12 px i stället för 32 px. */
+.bk-lead--tight { margin-top: -20px; }

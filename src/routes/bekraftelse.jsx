@@ -31,7 +31,7 @@ function Confirmation() {
             <p className="bk__eyebrow">Bokning {booking.id}</p>
             <h2>Tack {firstName(booking.name)}, bokningen är klar!</h2>
           </div>
-          <p className="bk-lead">Vi har skickat en bekräftelse till {booking.email}.</p>
+          <p className="bk-lead bk-lead--tight">Vi har skickat en bekräftelse till {booking.email}</p>
           <BookingSummary title={sum.title} total={kr(booking.total)} facts={sum.facts} breakdown={sum.breakdown} />
           <div className="bk-info">
             <p className="bk-label">Inför besöket</p>
