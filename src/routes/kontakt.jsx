@@ -126,14 +126,11 @@ function Field({ id, label, error, onChange, ...rest }) {
 
 // Vanliga frågor (Figma: REFINED, Kontakta oss – vanliga frågor, C justerad). En fråga öppen åt gången.
 const faq = [
-  ['Vad ingår i ett bastupass?', 'Två timmar i den vedeldade bastun, med kallbad och utedusch några steg bort.'],
-  ['Hur många får plats i bastun?', 'I delad bastu bokar du en plats per person. Hela bastun rymmer upp till 8 personer.'],
-  ['Vad ska jag ta med mig?', 'Badkläder, handduk och oömma skor.'],
   ['Hur tar jag mig till Holmön?', 'Åk till färjeläget i Norrfjärden, norr om Umeå. Därifrån tar du den avgiftsfria vägfärjan på Holmöleden, och överfarten tar ungefär 45 minuter.'],
+  ['Vad ingår i ett bastupass?', 'Två timmar i den vedeldade bastun, med kallbad och utedusch några steg bort.'],
   ['Hur betalar jag?', 'Du betalar på plats när du kommer.'],
   ['Kan jag avboka?', <>Ja, du avbokar kostnadsfritt fram till 24 timmar innan. Mejla <a href="mailto:hej@loimos.se">hej@loimos.se</a> eller skicka ett meddelande i <a href="#meddelande-rubrik">formuläret ovan</a>. Ange gärna ditt bokningsnummer.</>],
   ['Kan jag tälta hos er?', 'Ja, på gräset mellan träden. Upp till sex personer per tältplats, 150 kr per person och natt.'],
-  ['Vad är ett upplevelsepaket?', 'Färdiga dagar med bastu, mat och tid i naturen på Holmön.'],
   ['Kan vi boka hela Loimos?', 'Ja, för bröllop, företag eller fest. Skicka en förfrågan så hör vi av oss inom två dagar.'],
 ]
 
