@@ -1446,3 +1446,25 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .bkt-steps li:not(:last-child)::after { content: none; }
 .bkt-steps li.is-active, .bkt-steps li.is-done { border-top: 3px solid var(--orange); padding-top: 10px; }
 @media (max-width: 767px) { .bkt-steps li:not(.is-active) { font-size: 0; } }
+/* Tydlig 5 */
+.bkt-steps + .bkt-q { border-top: 0; padding-top: 0; }
+.bkt-opt { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 18px 16px; background: #fff; }
+.bkt-opt__title { font: 400 18px/26px var(--sans); letter-spacing: .02em; margin-bottom: 2px; }
+.bkt-opt__price, .bkt-opt__sub { font-size: 13px; line-height: 18px; color: var(--text-on-light-soft); }
+.bkt-opt.is-selected { background: var(--brand); border-color: var(--orange); color: var(--cream); }
+.bkt-opt.is-selected .bkt-opt__price { color: #EFC395; }
+.bkt-opt.is-selected .bkt-opt__sub { color: #EBDCC9; }
+.bkt-opt:has(input:focus-visible) { outline: 3px solid var(--orange); outline-offset: 3px; }
+.bkt .bk-counter__controls button, .bkt .bk-counter output { background: #fff; }
+.bkt-month .bk-arrow { border: 0; background: none; }
+.bkt-cal__day.is-selected, .bkt-time.is-selected { background: var(--brand); border-color: var(--brand); }
+.bkt-cal__day.is-full { text-decoration: line-through; }
+.bkt-time { background: #fff; }
+.bkt-time:disabled { background: transparent; }
+.bkt-sum { margin-top: 32px; padding: 28px 30px; background: var(--brand); color: var(--cream); display: flex; flex-direction: column; gap: 20px; }
+.bkt-sum__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.bkt-sum__line, .bkt-sum__unit, .bkt-sum__total { margin: 0; }
+.bkt-sum__unit { font-size: 13px; color: var(--orange); }
+.bkt-sum__total { font: 500 32px/40px var(--sans); white-space: nowrap; }
+.bkt-sum__back { align-self: flex-start; border: 0; background: none; padding: 0; font: 500 14px/20px var(--sans); color: var(--cream); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+@media (max-width: 767px) { .bkt-opts { grid-template-columns: 1fr 1fr; } .bkt-sum { padding: 24px 20px; } .bkt-sum__total { font-size: 24px; } }

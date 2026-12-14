@@ -263,24 +263,21 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
             <ol className="bkt-steps" aria-label="Steg">
               {steps.map((s, i) => <li key={s} className={i + 1 === step ? 'is-active' : i + 1 < step ? 'is-done' : ''} aria-current={i + 1 === step ? 'step' : undefined}>{i + 1}&nbsp;&nbsp;{s}</li>)}
             </ol>
-            <div className="bkt-head">
-              <h2>{step === 1 ? 'Välj bastu, datum och tid' : heading}</h2>
-              {step === 1 && <p>Bastun är varm när ni kommer. Ni betalar på plats.</p>}
-            </div>
+            {step > 1 && <div className="bkt-head"><h2>{heading}</h2></div>}
             {step === 1 && <SaunaStepT choice={choice} set={set} setChoice={setChoice} errors={errors} />}
             {step === 2 && <div className="bkt-q"><ContactStep contact={contact} setContact={setContact} errors={errors} setErrors={setErrors} /></div>}
             {step === 3 && <div className="bkt-q"><ReviewStep contact={contact} onEdit={() => go(2)} /></div>}
-          </div>
-          <div className="bkt-bar">
-            <div className="bkt-bar__in">
-              <div className="bkt-bar__info">
-                <p className="bkt-bar__line">{[kind, factLine].filter(Boolean).join(' · ')}</p>
-                <p className="bkt-bar__unit">{breakdown}</p>
+            <section className="bkt-sum" aria-label="Din bokning">
+              <div className="bkt-sum__top">
+                <div>
+                  <p className="bkt-sum__line">{[kind, factLine].filter(Boolean).join(' · ')}</p>
+                  <p className="bkt-sum__unit">{breakdown}</p>
+                </div>
+                <p className="bkt-sum__total"><span className="sr-only">Totalt </span>{total ? kr(total) : '–'}</p>
               </div>
-              <p className="bkt-bar__total"><span className="sr-only">Totalt </span>{total ? kr(total) : '–'}</p>
-              {step > 1 && <button type="button" className="bkt-bar__back" onClick={() => go(step - 1)}>{step === 2 ? '← Ändra tid' : '← Ändra uppgifter'}</button>}
-              <button type="button" className="btn btn--orange" onClick={next.onClick}>{next.label}</button>
-            </div>
+              {step > 1 && <button type="button" className="bkt-sum__back" onClick={() => go(step - 1)}>{step === 2 ? '← Ändra tid' : '← Ändra uppgifter'}</button>}
+              <button type="button" className="btn btn--orange btn--block" onClick={next.onClick}>{next.label}</button>
+            </section>
           </div>
         </main>
         <SiteFooter />
@@ -593,7 +590,7 @@ function SaunaStepG({ choice, set, setChoice, errors }) {
         <div className="bk-rows">
           {[sauna.shared, sauna.private].map((o) => (
             <label key={o.id} className={'bk-row' + (choice.kind === o.id ? ' is-selected' : '')}>
-              <input type="radio" name="kind" value={o.id} checked={choice.kind === o.id} onChange={() => set('kind', o.id)} />
+              <input className="sr-only" type="radio" name="kind" value={o.id} checked={choice.kind === o.id} onChange={() => set('kind', o.id)} />
               <span className="bk-row__title">{o.label}</span>
               <span className="bk-row__sub">{o.id === 'hela' ? `${kr(o.price)}, upp till ${sauna.maxPeople} personer` : `${kr(o.price)} ${o.unit}`}</span>
             </label>
@@ -664,6 +661,9 @@ function SaunaStepG({ choice, set, setChoice, errors }) {
   )
 }
 
+// Prototyp: vissa dagar är fullbokade, alltid samma dagar.
+const dayFull = (d) => [...d].reduce((a, c) => a + c.charCodeAt(0), 0) % 9 === 0
+
 // Tydlig: 1 Hur vill du basta? 2 Välj datum (hela månaden) 3 Välj tid (hela intervall).
 function SaunaStepT({ choice, set, setChoice, errors }) {
   const avail = upcomingDays(28)
@@ -684,9 +684,10 @@ function SaunaStepT({ choice, set, setChoice, errors }) {
         <div className="bkt-opts">
           {[sauna.shared, sauna.private].map((o) => (
             <label key={o.id} className={'bkt-opt' + (choice.kind === o.id ? ' is-selected' : '')}>
-              <input type="radio" name="kind" value={o.id} checked={choice.kind === o.id} onChange={() => set('kind', o.id)} />
-              <span className="bkt-opt__top"><span>{o.label}</span><span>{o.id === 'hela' ? `${kr(o.price)} per pass` : `${kr(o.price)} per person`}</span></span>
-              <span className="bkt-opt__sub">{o.id === 'hela' ? `Privat, upp till ${sauna.maxPeople} personer` : 'Dela bastun med andra gäster'}</span>
+              <input className="sr-only" type="radio" name="kind" value={o.id} checked={choice.kind === o.id} onChange={() => set('kind', o.id)} />
+              <span className="bkt-opt__title">{o.label}</span>
+              <span className="bkt-opt__price">{o.id === 'hela' ? `${kr(o.price)} · Privat` : `${kr(o.price)} per person`}</span>
+              <span className="bkt-opt__sub">{o.id === 'hela' ? `Upp till ${sauna.maxPeople} personer` : 'Dela bastun med andra gäster'}</span>
             </label>
           ))}
         </div>
@@ -706,11 +707,11 @@ function SaunaStepT({ choice, set, setChoice, errors }) {
         <div className="bkt-cal" id="f-date" tabIndex={-1}>
           {['Mån', 'Tis', 'Ons', 'Tor', 'Fre', 'Lör', 'Sön'].map((d) => <span key={d} className="bkt-cal__wd" aria-hidden="true">{d}</span>)}
           {cells.map((d, i) => d ? (
-            <button type="button" key={d} disabled={!avail.includes(d)} className={'bkt-cal__day' + (choice.date === d ? ' is-selected' : '')}
+            <button type="button" key={d} disabled={!avail.includes(d) || dayFull(d)} className={'bkt-cal__day' + (choice.date === d ? ' is-selected' : '') + (avail.includes(d) && dayFull(d) ? ' is-full' : '')}
               aria-pressed={choice.date === d} aria-label={formatDate(d)} onClick={() => pick(d)}>{Number(d.slice(8))}</button>
           ) : <span key={'x' + i} />)}
         </div>
-        <p className="bk-hint">Ljusa dagar går inte att boka.</p>
+        <p className="bk-hint">Överstrukna dagar är fullbokade.</p>
         <FieldError id="f-date" msg={errors.date} />
       </fieldset>
 
