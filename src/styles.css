@@ -1732,3 +1732,7 @@ a.adm-cal__hela { text-decoration: none; }
 a.adm-cal__hela:hover { text-decoration: underline; }
 .adm-cal__day.is-hela:has(a:hover) { background: #4A2F22; }
 button.adm-btn { width: 100%; cursor: pointer; }
+/* Inga små scrollbars: understrykningen ritas inuti flikraden. */
+.adm-tabs { border-bottom: 0; box-shadow: inset 0 -1px 0 #D9BFAE; overflow-y: hidden; }
+.adm-tab { margin-bottom: 0; }
+.adm-table--q { min-width: 0; }
