@@ -93,7 +93,7 @@ function Home() {
             <div className="garden-book__text">
               <p className="garden-book__eyebrow">Hela Loimos</p>
               <h2 id="hela-loimos">Boka hela gården</h2>
-              <p className="pkg-panel__summary">Logen, bastun, stranden och boendet blir era för en dag eller en helg. Här firar ni bröllop och fester, eller samlar arbetslaget för möten, retreat och vildmat vid havet.</p>
+              <p className="pkg-panel__summary">För en dag eller en helg blir hela Loimos ert eget, från logen och bastun till stranden och boendet. Fira bröllop under öppen himmel, eller samla arbetslaget kring möten, vildmat och havsluft.</p>
               <div className="pkg-panel__book">
                 <p className="pkg-panel__price">Pris på förfrågan</p>
                 <p>Svar inom två dagar</p>
