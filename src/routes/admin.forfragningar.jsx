@@ -1,0 +1,123 @@
+import { useMemo, useState } from 'react'
+import { createFileRoute, Link } from '@tanstack/react-router'
+import { allBookings, allInquiries, setInquiryStatus } from '../data/bookingStore'
+import { rangeText, daysBetween, monthNames } from '../data/adminDates'
+
+export const Route = createFileRoute('/admin/forfragningar')({
+  component: AdminInquiries,
+  head: () => ({ meta: [{ title: 'Förfrågningar · Loimos admin' }] }),
+})
+
+const tabs = [['alla', 'Alla'], ['ny', 'Nya'], ['besvarad', 'Besvarade'], ['bokad', 'Bokade'], ['avbojd', 'Avböjda']]
+const statusText = { ny: 'Ny', besvarad: 'Besvarad', bokad: 'Bokad', avbojd: 'Avböjd' }
+
+function received(at) {
+  const d = new Date(at)
+  const t = d.toTimeString().slice(0, 5)
+  const day = new Date(); day.setHours(0, 0, 0, 0)
+  const diff = Math.round((day - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5)
+  if (diff === 0) return 'I dag ' + t
+  if (diff === 1) return 'I går ' + t
+  return `${d.getDate()} ${monthNames[d.getMonth()].slice(0, 3)}`
+}
+
+const firstNames = (name) => name.split(',')[0]
+
+function AdminInquiries() {
+  const [version, setVersion] = useState(0)
+  const all = useMemo(() => allInquiries(), [version])
+  const bookings = useMemo(() => allBookings().filter((b) => b.date), [])
+  const [tab, setTab] = useState('ny')
+  const list = all.filter((q) => tab === 'alla' || q.status === tab)
+  const [selId, setSelId] = useState(() => (all.find((q) => q.status === 'ny') || all[0])?.id)
+  const sel = all.find((q) => q.id === selId)
+  const nya = all.filter((q) => q.status === 'ny').length
+
+  // Krockar: bokningar (utom förfrågan själv) som ligger på samma dagar.
+  const clashes = (q) => {
+    if (!q.date) return null
+    const days = daysBetween(q.date, q.endDate)
+    return bookings.filter((b) => b.id !== q.id && days.some((d) => d >= b.date && d <= (b.endDate || b.date)))
+  }
+  const mark = (status) => { setInquiryStatus(sel.id, status); setVersion((v) => v + 1) }
+
+  return (
+    <div className="adm-split">
+      <div className="adm-split__main">
+        <div className="adm-top">
+          <div className="adm-cal__head">
+            <h1>Förfrågningar</h1>
+            <p><b className="adm-unpaid">{nya} nya</b> · {all.length} totalt</p>
+          </div>
+        </div>
+        <div className="adm-tabs" role="group" aria-label="Filtrera på status">
+          {tabs.map(([k, l]) => <button key={k} type="button" className={'adm-tab' + (tab === k ? ' is-active' : '')} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}
+        </div>
+        <div className="adm-table-wrap">
+          <table className="adm-table adm-table--q">
+            <thead>
+              <tr><th scope="col">Inkommen</th><th scope="col">Namn</th><th scope="col">Arrangemang</th><th scope="col">Datum</th><th scope="col" className="r">Gäster</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody>
+              {list.map((q) => (
+                <tr key={q.id} className={q.id === selId ? 'is-selected' : ''} onClick={() => setSelId(q.id)}>
+                  <td>{received(q.receivedAt)}</td>
+                  <td><button type="button" className={'adm-name' + (q.status === 'ny' ? '' : ' adm-name--read')} aria-pressed={q.id === selId} onClick={(e) => { e.stopPropagation(); setSelId(q.id) }}>{q.name}</button></td>
+                  <td>{q.occasion}</td>
+                  <td>{q.date ? rangeText(q.date, q.endDate) : q.period || '–'}</td>
+                  <td className="r">{q.people}</td>
+                  <td>{q.status === 'ny' ? <span className="adm-unpaid">Ny</span> : <span className="adm-paid">{statusText[q.status]}</span>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {list.length === 0 && <p className="adm-empty">Inga förfrågningar här.</p>}
+        </div>
+      </div>
+
+      {sel && (
+        <aside className="adm-panel" aria-label={'Förfrågan från ' + sel.name}>
+          <div className="adm-panel__head">
+            <div>
+              <span className="adm-stat__label">Förfrågan {sel.id} · {statusText[sel.status]}</span>
+              <h2>{sel.name}</h2>
+            </div>
+            <button type="button" className="adm-panel__close" aria-label="Stäng" onClick={() => setSelId(null)}>✕</button>
+          </div>
+
+          <section className="adm-kv">
+            <h3 className="adm-stat__label">Förfrågan</h3>
+            <dl>
+              <dt>Arrangemang</dt><dd>{sel.occasion}</dd>
+              <dt>Datum</dt><dd>{sel.date ? rangeText(sel.date, sel.endDate, true) : sel.period || '–'}</dd>
+              <dt>Gäster</dt><dd>{sel.people}</dd>
+              {sel.message && <><dt>Önskemål</dt><dd>”{sel.message}”</dd></>}
+            </dl>
+          </section>
+
+          {sel.date && sel.status !== 'bokad' && (() => {
+            const c = clashes(sel)
+            return c.length === 0
+              ? <p className="adm-avail">✓ Datumen är lediga för hela Loimos</p>
+              : <p className="adm-avail adm-avail--busy">{c.length} {c.length === 1 ? 'bokning' : 'bokningar'} redan på de datumen</p>
+          })()}
+
+          <section className="adm-kv">
+            <h3 className="adm-stat__label">Kontakt</h3>
+            <dl>
+              <dt>E-post</dt><dd><a href={'mailto:' + sel.email}>{sel.email}</a></dd>
+              {sel.phone && <><dt>Telefon</dt><dd><a href={'tel:' + sel.phone.replace(/[\s-]/g, '')}>{sel.phone}</a></dd></>}
+            </dl>
+          </section>
+
+          <div className="adm-panel__actions">
+            <a className="adm-btn adm-btn--primary" href={`mailto:${sel.email}?subject=${encodeURIComponent('Er förfrågan till Loimos')}`}>Svara {firstNames(sel.name)}</a>
+            {sel.date && <Link className="adm-btn" to="/admin/kalender" search={{ m: sel.date.slice(0, 7) }}>Visa datumen i kalendern</Link>}
+            {sel.status === 'ny' && <button type="button" className="adm-textlink" onClick={() => mark('besvarad')}>Markera som besvarad</button>}
+            {sel.status === 'besvarad' && <button type="button" className="adm-textlink" onClick={() => mark('bokad')}>Markera som bokad</button>}
+          </div>
+        </aside>
+      )}
+    </div>
+  )
+}

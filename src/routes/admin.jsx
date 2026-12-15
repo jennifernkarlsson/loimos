@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { createFileRoute, Link, Outlet } from '@tanstack/react-router'
-import { allBookings } from '../data/bookingStore'
+import { allBookings, allInquiries } from '../data/bookingStore'
 
 // Gemensam ram för /admin och /admin/bokning/<id>
 export const Route = createFileRoute('/admin')({
@@ -19,16 +19,16 @@ function Badge({ n, label }) {
 function AdminLayout() {
   const bookings = useMemo(() => allBookings(), [])
   const nyaBokningar = bookings.filter((b) => b.type !== 'forfragan' && isNew(b)).length
-  const forfragningar = bookings.filter((b) => b.type === 'forfragan').length
+  const forfragningar = useMemo(() => allInquiries().filter((q) => q.status === 'ny').length, [])
 
   return (
     <div className="adm">
       <header className="adm-header">
         <Link to="/admin" className="header__logo"><img src="/images/logo.png" alt="" width="32" height="32" /><span>LOIMOS</span><small>Admin</small></Link>
         <nav aria-label="Adminmeny" className="adm-nav">
-          <Link to="/admin" search={{}} activeOptions={{ includeSearch: false }} className="adm-nav__link">Bokningar<Badge n={nyaBokningar} label="nya" /></Link>
-          <span className="adm-nav__link adm-nav__link--off" title="Kommer snart">Kalender</span>
-          <Link to="/admin" search={{ typ: 'forfragan' }} className="adm-nav__link adm-nav__link--plain">Förfrågningar<Badge n={forfragningar} label="förfrågningar" /></Link>
+          <Link to="/admin" activeOptions={{ exact: true, includeSearch: false }} className="adm-nav__link">Bokningar<Badge n={nyaBokningar} label="nya" /></Link>
+          <Link to="/admin/kalender" activeOptions={{ includeSearch: false }} className="adm-nav__link">Kalender</Link>
+          <Link to="/admin/forfragningar" className="adm-nav__link">Förfrågningar<Badge n={forfragningar} label="nya" /></Link>
           <Link to="/" className="adm-nav__site">Till webbplatsen →</Link>
         </nav>
       </header>

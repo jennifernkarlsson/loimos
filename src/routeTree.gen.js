@@ -21,6 +21,8 @@ import { Route as HelaLoimosRouteImport } from './routes/hela-loimos'
 import { Route as KontaktRouteImport } from './routes/kontakt'
 import { Route as UpplevelserRouteImport } from './routes/upplevelser'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminForfragningarRouteImport } from './routes/admin.forfragningar'
+import { Route as AdminKalenderRouteImport } from './routes/admin.kalender'
 import { Route as UpplevelserIndexRouteImport } from './routes/upplevelser.index'
 import { Route as AdminBokningBookingIdRouteImport } from './routes/admin.bokning.$bookingId'
 
@@ -84,6 +86,16 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 })
+const AdminForfragningarRoute = AdminForfragningarRouteImport.update({
+  id: '/forfragningar',
+  path: '/forfragningar',
+  getParentRoute: () => AdminRoute,
+})
+const AdminKalenderRoute = AdminKalenderRouteImport.update({
+  id: '/kalender',
+  path: '/kalender',
+  getParentRoute: () => AdminRoute,
+})
 const UpplevelserIndexRoute = UpplevelserIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -96,6 +108,8 @@ const AdminBokningBookingIdRoute = AdminBokningBookingIdRouteImport.update({
 })
 
 const AdminRouteChildren = {
+  AdminForfragningarRoute: AdminForfragningarRoute,
+  AdminKalenderRoute: AdminKalenderRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminBokningBookingIdRoute: AdminBokningBookingIdRoute,
 }

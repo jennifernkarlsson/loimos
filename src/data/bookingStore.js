@@ -1,4 +1,4 @@
-import { exampleBookings } from './loimos'
+import { exampleBookings, exampleInquiries } from './loimos'
 
 // Prototypens bokningar sparas i webbläsarens localStorage.
 // Inget skickas någonstans. Admin visar exempeldatan plus det som bokats i den här webbläsaren.
@@ -40,4 +40,23 @@ export function getBooking(id) {
 
 export function lastBooking() {
   return readSaved()[0] || null
+}
+
+// Förfrågningar: exempel + de som skickats via Hela Loimos-formuläret i den här webbläsaren.
+// Status (ny/besvarad/bokad/avbojd) sparas också i localStorage.
+const SKEY = 'loimos-forfragan-status'
+function readStatus() {
+  try { return JSON.parse(localStorage.getItem(SKEY)) || {} } catch { return {} }
+}
+export function setInquiryStatus(id, status) {
+  const all = { ...readStatus(), [id]: status }
+  try { localStorage.setItem(SKEY, JSON.stringify(all)) } catch { /* minnet räcker */ }
+}
+export function allInquiries() {
+  const status = readStatus()
+  const fromForm = readSaved().filter((b) => b.type === 'forfragan' && !b.date).map((b) => ({
+    id: b.id, status: 'ny', occasion: b.title.split(' · ')[1] || 'Hela Loimos', date: '', period: b.period, people: b.people,
+    name: b.name, email: b.email, phone: b.phone, message: b.message, receivedAt: b.createdAt,
+  }))
+  return [...fromForm, ...exampleInquiries].map((q) => ({ ...q, status: status[q.id] || q.status })).sort((a, b) => b.receivedAt.localeCompare(a.receivedAt))
 }

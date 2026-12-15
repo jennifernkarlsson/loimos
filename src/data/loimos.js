@@ -200,3 +200,12 @@ export function isFull(date, time) {
   const n = [...(date + time)].reduce((a, c) => a + c.charCodeAt(0), 0)
   return n % 5 === 0
 }
+
+// Exempelförfrågningar för Hela Loimos som admin visar under Förfrågningar.
+export const exampleInquiries = [
+  { id: 'LOI-2048', status: 'ny', occasion: 'Företag', date: '2027-09-06', endDate: '2027-09-10', people: 24, name: 'Kalle Nord, Nordbolaget', email: 'kalle@nordbolaget.se', phone: '070-333 44 55', message: 'Planeringsdagar för ledningsgruppen, gärna med bastu på kvällarna.', receivedAt: '2026-12-14T16:40:00' },
+  { id: 'LOI-2049', status: 'ny', occasion: 'Familjefest', date: '2027-09-04', people: 35, name: 'Sofia Lund', email: 'sofia@exempel.se', phone: '073-111 22 33', message: 'Mammas 70-årsdag. Middag ute om vädret tillåter.', receivedAt: '2026-12-12T09:05:00' },
+  { id: 'LOI-2050', status: 'ny', occasion: 'Retreat', date: '2028-06-09', endDate: '2028-06-11', people: 12, name: 'Elin Ström', email: 'elin@exempel.se', phone: '076-444 55 66', message: 'Yogahelg med egen instruktör. Behöver plats för tält.', receivedAt: '2026-12-15T09:12:00' },
+  { id: 'LOI-2051', status: 'besvarad', occasion: 'Bröllop', date: '2027-08-28', endDate: '2027-08-29', people: 60, name: 'Per Ek', email: 'per@exempel.se', phone: '070-777 88 99', message: 'Liten vigsel vid vattnet och fest i logen.', receivedAt: '2026-12-08T13:30:00' },
+  { id: 'LOI-2046', status: 'bokad', occasion: 'Bröllop', date: '2027-08-21', endDate: '2027-08-22', people: 80, name: 'Lina och Oskar', email: 'lina@exempel.se', phone: '070-123 45 67', message: 'Vigsel på stranden, middag i logen och bastu på kvällen.', receivedAt: '2026-12-03T16:20:00' },
+]
