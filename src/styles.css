@@ -2147,3 +2147,11 @@ a.adm-name--read { font-weight: 400; }
   font-size: 0; color: transparent;
   background: #4F7A4A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3l2.3 2.2 4.5-4.9' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px 11px no-repeat;
 }
+/* Mobil: detaljvyn som ett popup-kort ovanpå en dämpad bakgrund */
+@media (max-width: 768px) {
+  .adm-split::before, .adm-solo:has(.adm-panel)::before { content: ''; position: fixed; inset: 0; z-index: 55; background: rgba(42, 31, 23, .45); }
+  .adm-panel { inset: 16px 12px; border-radius: 16px; padding: 0 24px 28px; box-shadow: 0 20px 48px rgba(42, 31, 23, .25); }
+  .adm-panel__head { margin: 0 -24px; padding: 22px 24px 16px; border-radius: 16px 16px 0 0; }
+  .adm-panel__head::after { left: 24px; right: 24px; }
+}
+@media (hover: none) { .adm-btn:not(.adm-btn--primary):not(.adm-btn--dark):hover, button.adm-btn:not(.adm-btn--primary):not(.adm-btn--dark):hover { background: #fff; color: #2A1F17; } }
