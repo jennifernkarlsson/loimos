@@ -1981,3 +1981,8 @@ a.adm-name--read { font-weight: 400; }
 .adm-panel { gap: 24px; padding-top: 0; }
 .adm-panel__head { position: sticky; top: 0; z-index: 5; background: #fff; margin: 0 -36px; padding: 40px 36px 20px; border-bottom: 1px solid #E6DED4; }
 .adm-panel > .adm-kv + .adm-kv, .adm-panel > .adm-panel__actions, .adm-panel > .adm-avail + .adm-kv { border-top: 1px solid #F0EBE4; padding-top: 24px; }
+/* Avbokad: grå rad, ring med kryss så texten linjerar med Betald/Obetald */
+.adm-table tr.is-cancelled td { background: #F1ECE6; }
+.adm-table tr.is-cancelled:hover td { background: #ECE5DD; }
+.adm-cancelled { display: inline-flex; align-items: center; gap: 8px; font: 500 13px/18px var(--sans); letter-spacing: .02em; color: #6B5444; }
+.adm-cancelled .adm-check__ring { background: #6B5444; border-color: #6B5444; color: #fff; font-size: 12px; }
