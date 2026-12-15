@@ -2106,3 +2106,9 @@ a.adm-name--read { font-weight: 400; }
 .adm-main { grid-template-columns: minmax(0, 1fr); }
 .adm-split__main, .adm-solo__main { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 768px) { .adm-split .adm-filters:has(.adm-search) { grid-template-columns: 1.25fr 1fr 1fr; } }
+/* Mobil: hover/vald/avbokad färgar hela kortet, inte varje cell */
+@media (max-width: 768px) {
+  .adm-table tbody tr td, .adm-table tbody tr:hover td, .adm-table tbody tr.is-selected td, .adm-table tr.is-cancelled td, .adm-table tr.is-cancelled:hover td { background: transparent; }
+  .adm-table tbody tr:hover, .adm-table tbody tr.is-selected { background: #FDF9F4; }
+  .adm-table tbody tr.is-cancelled { background: #FAF8F5; }
+}
