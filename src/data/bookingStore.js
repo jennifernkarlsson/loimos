@@ -77,3 +77,13 @@ export function setPaid(id, paid) {
 export function paidOverrides() {
   return paidMem
 }
+
+// Avbokningar som Jennie gör i admin sparas bara i minnet.
+let cancelMem = {}
+export function setCancelled(id, cancelled) {
+  cancelMem = { ...cancelMem, [id]: cancelled }
+  ping()
+}
+export function cancelledIds() {
+  return cancelMem
+}

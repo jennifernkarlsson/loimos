@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
-import { allBookings } from '../data/bookingStore'
+import { allBookings, cancelledIds } from '../data/bookingStore'
 import { monthNames, toDate, iso, daysBetween } from '../data/adminDates'
 import { AdminTitle, todayText } from '../components/AdminParts'
 import { TODAY } from '../data/now'
@@ -32,7 +32,7 @@ function AdminCalendar() {
   const { m, typ } = Route.useSearch()
   const tab = typ || 'alla'
   const navigate = useNavigate()
-  const bookings = useMemo(() => allBookings().filter((b) => b.date), [])
+  const bookings = useMemo(() => { const c = cancelledIds(); return allBookings().filter((b) => b.date && !c[b.id]) }, [])
   const today = TODAY
   const next = bookings.filter((b) => b.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0]
   // Förvald månad: den aktuella, men tidigast augusti 2027 när Loimos öppnar.

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
-import { allBookings, paidOverrides, setPaid } from '../data/bookingStore'
+import { allBookings, paidOverrides, setPaid, cancelledIds, setCancelled } from '../data/bookingStore'
 import { rangeText, monthNames, dayShort, toDate } from '../data/adminDates'
 import { typeLabels } from '../data/loimos'
 import { AdminTitle, todayText } from '../components/AdminParts'
@@ -44,13 +44,16 @@ function AdminOverview() {
   const [version, setVersion] = useState(0)
   const bookings = useMemo(() => {
     const paid = paidOverrides()
-    return allBookings().filter((b) => b.date).map((b) => ({ ...b, endDate: b.endDate || b.leave, paid: paid[b.id] ?? !!b.paid }))
+    const cancelled = cancelledIds()
+    return allBookings().filter((b) => b.date).map((b) => ({ ...b, endDate: b.endDate || b.leave, paid: paid[b.id] ?? !!b.paid, cancelled: !!cancelled[b.id] }))
   }, [version])
   const sel = bookings.find((b) => b.id === selId)
   const go = (search) => navigate({ to: '/admin', search: (prev) => ({ ...prev, ...search }) })
 
   // Markera betald, med en ruta där man kan ångra i några sekunder.
   const [toast, setToast] = useState(null)
+  const [confirm, setConfirm] = useState(false)
+  useEffect(() => setConfirm(false), [selId])
   const markPaid = (b, v) => {
     setPaid(b.id, v)
     setVersion((x) => x + 1)
@@ -63,7 +66,8 @@ function AdminOverview() {
   }, [toast])
 
   const today = TODAY
-  const upcoming = bookings.filter((b) => b.date >= today).sort((a, b) => key(a).localeCompare(key(b)))
+  const active = bookings.filter((b) => !b.cancelled)
+  const upcoming = active.filter((b) => b.date >= today).sort((a, b) => key(a).localeCompare(key(b)))
   const nextDay = upcoming[0]?.date
   const nextList = upcoming.filter((b) => b.date === nextDay)
 
@@ -77,10 +81,11 @@ function AdminOverview() {
   const query = q.trim().toLowerCase()
   const list = (query ? bookings : inMonth)
     .filter((b) => tab === 'alla' || b.type === tab)
-    .filter((b) => status === 'alla' || (status === 'betald') === b.paid)
+    .filter((b) => (status === 'avbokad' ? b.cancelled : status === 'alla' || (!b.cancelled && (status === 'betald') === b.paid)))
     .filter((b) => !query || (b.name + ' ' + b.id).toLowerCase().includes(query))
     .sort((a, b) => key(a).localeCompare(key(b)))
-  const revenue = inMonth.reduce((s, b) => s + (b.total || 0), 0)
+  const activeMonth = inMonth.filter((b) => !b.cancelled)
+  const revenue = activeMonth.reduce((s, b) => s + (b.total || 0), 0)
   const monthName = (k) => monthNames[Number(k.slice(5)) - 1]
   const nd = nextDay && toDate(nextDay)
   const names = [...new Set(nextList.map(shortName))].join(', ')
@@ -93,7 +98,7 @@ function AdminOverview() {
           <div className="adm-info__part">
             <span className="adm-info__label">Omsättning {month === 'alla' ? 'totalt' : monthName(month)}</span>
             <span className="adm-info__value adm-info__value--big">{num(revenue)}</span>
-            <span className="adm-info__sub">{inMonth.length} {inMonth.length === 1 ? 'bokning' : 'bokningar'}</span>
+            <span className="adm-info__sub">{activeMonth.length} {activeMonth.length === 1 ? 'bokning' : 'bokningar'}</span>
           </div>
           {nd && (
             <div className="adm-info__part">
@@ -128,6 +133,7 @@ function AdminOverview() {
             <option value="alla">Alla statusar</option>
             <option value="obetald">Obetalda</option>
             <option value="betald">Betalda</option>
+            <option value="avbokad">Avbokade</option>
           </select>
         </label>
       </div>
@@ -139,19 +145,21 @@ function AdminOverview() {
           </thead>
           <tbody>
             {list.map((b) => (
-              <tr key={b.id} className={b.id === selId ? 'is-selected' : ''} onClick={() => go({ b: b.id })}>
+              <tr key={b.id} className={(b.id === selId ? 'is-selected' : '') + (b.cancelled ? ' is-cancelled' : '')} onClick={() => go({ b: b.id })}>
                 <td>{when(b)}</td>
                 <td><Link to="/admin" search={(prev) => ({ ...prev, b: b.id })} className="adm-name" onClick={(e) => e.stopPropagation()}>{b.name}</Link></td>
                 <td><span className={'adm-tag adm-tag--' + b.type}>{label(b)}</span></td>
                 <td className="r">{b.people}</td>
                 <td className="r">{b.total == null ? 'Offert' : num(b.total)}</td>
                 <td>
+                  {b.cancelled ? <span className="adm-cancelled">Avbokad</span> : (
                   <button type="button" className={'adm-check' + (b.paid ? ' is-paid' : '')} aria-pressed={b.paid}
                     aria-label={b.paid ? b.name + ' är betald. Klicka för att ångra.' : 'Markera ' + b.name + ' som betald'}
                     onClick={(e) => { e.stopPropagation(); markPaid(b, !b.paid) }}>
                     <span className="adm-check__ring" aria-hidden="true">{b.paid ? '✓' : ''}</span>
                     {b.paid ? <span>Betald</span> : <><span className="adm-check__rest">Obetald</span><span className="adm-check__hover">Markera betald</span></>}
                   </button>
+                  )}
                 </td>
               </tr>
             ))}
@@ -171,13 +179,14 @@ function AdminOverview() {
 
   if (!sel) return table
   const first = sel.name.split(' ')[0]
+  const cancel = () => { setCancelled(sel.id, true); setConfirm(false); setVersion((x) => x + 1) }
   return (
     <div className="adm-split">
       <div className="adm-split__main">{table}</div>
       <aside className="adm-panel" aria-label={'Bokning ' + sel.id}>
         <div className="adm-panel__head">
           <div>
-            <span className="adm-info__label">Bokning {sel.id} · {sel.paid ? 'Betald' : 'Obetald'}</span>
+            <span className="adm-info__label">Bokning {sel.id} · {sel.cancelled ? 'Avbokad' : sel.paid ? 'Betald' : 'Obetald'}</span>
             <h2>{sel.name}</h2>
           </div>
           <Link to="/admin" search={(prev) => ({ ...prev, b: undefined })} className="adm-panel__close" aria-label="Stäng">✕</Link>
@@ -202,6 +211,24 @@ function AdminOverview() {
           </dl>
         </section>
         {/* Före besöket är mejl troligast; från besöksdagen är det att markera betald */}
+        {sel.cancelled ? (
+          <div className="adm-panel__actions">
+            <p className="adm-note">Bokningen är avbokad och räknas inte med i omsättningen eller kalendern.</p>
+            <a className="adm-btn" href={`mailto:${sel.email}?subject=${encodeURIComponent('Din avbokning på Loimos')}`}>Mejla {first}</a>
+            <div className="adm-panel__links">
+              <button type="button" className="adm-textlink" onClick={() => { setCancelled(sel.id, false); setVersion((x) => x + 1) }}>Ångra avbokning</button>
+            </div>
+          </div>
+        ) : confirm ? (
+          <div className="adm-confirm" role="alertdialog" aria-labelledby="avboka-rubrik">
+            <p id="avboka-rubrik" className="adm-confirm__title">Avboka {first}s bokning?</p>
+            <p>{label(sel)}, {rangeText(sel.date, sel.endDate, true).toLowerCase()}{sel.time ? ' kl. ' + sel.time : ''}. Kom ihåg att meddela gästen.</p>
+            <div className="adm-confirm__actions">
+              <button type="button" className="adm-btn adm-btn--dark" onClick={cancel}>Ja, avboka</button>
+              <button type="button" className="adm-btn" onClick={() => setConfirm(false)}>Behåll bokningen</button>
+            </div>
+          </div>
+        ) : (
         <div className="adm-panel__actions">
           {(() => {
             const before = sel.date > today
@@ -213,8 +240,10 @@ function AdminOverview() {
           <div className="adm-panel__links">
             <Link className="adm-textlink" to="/admin/kalender" search={{ m: sel.date.slice(0, 7) }}>Visa i kalendern</Link>
             {sel.paid && <button type="button" className="adm-textlink" onClick={() => markPaid(sel, false)}>Ångra betald</button>}
+            <button type="button" className="adm-textlink" onClick={() => setConfirm(true)}>Avboka</button>
           </div>
         </div>
+        )}
       </aside>
     </div>
   )

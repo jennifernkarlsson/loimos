@@ -1928,3 +1928,16 @@ button.adm-name--read { font-weight: 400; }
 .adm-tag { padding: 5px 12px; }
 .adm-cal__day .adm-tag { padding: 2px 7px; }
 .adm-main, .adm-solo__main { align-content: start; }
+/* Avbokning */
+.adm-table tr.is-cancelled td { color: #A3958A; }
+.adm-table tr.is-cancelled .adm-name { color: #A3958A; text-decoration: line-through; }
+.adm-table tr.is-cancelled .adm-tag { opacity: .5; }
+.adm-cancelled { font: 400 13px/18px var(--sans); color: #A3958A; }
+.adm-confirm { display: grid; gap: 12px; padding: 20px; border: 1px solid #E6DED4; border-radius: 12px; background: #FBF8F4; }
+.adm-confirm p { margin: 0; font: 400 14px/22px var(--sans); color: #4A3A2E; }
+.adm-confirm .adm-confirm__title { font-weight: 500; font-size: 16px; color: #2A1F17; }
+.adm-confirm__actions { display: grid; gap: 10px; margin-top: 4px; }
+.adm-btn--dark { background: #2A1F17; border-color: #2A1F17; color: #FAF1E8; }
+.adm-btn--dark:hover { background: #3D261B; }
+.adm-note { margin: 0; font: 400 14px/22px var(--sans); color: #6B5444; }
+button.adm-btn:not(.adm-btn--primary):not(.adm-btn--dark) { background: #fff; } button.adm-btn:not(.adm-btn--primary):not(.adm-btn--dark):hover { background: #2A1F17; color: #FAF1E8; }
