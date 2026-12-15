@@ -1990,3 +1990,6 @@ a.adm-name--read { font-weight: 400; }
 .adm-header { position: sticky; top: 0; z-index: 40; }
 .adm-panel__head { top: 96px; }
 @media (max-width: 760px) { .adm-header { position: static; } .adm-panel__head { top: 0; } }
+/* Linjen under panelens rubrik går bara så långt som innehållet */
+.adm-panel__head { border-bottom: 0; }
+.adm-panel__head::after { content: ''; position: absolute; left: 36px; right: 36px; bottom: 0; height: 1px; background: #F0EBE4; }
