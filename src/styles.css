@@ -2155,3 +2155,10 @@ a.adm-name--read { font-weight: 400; }
   .adm-panel__head::after { left: 24px; right: 24px; }
 }
 @media (hover: none) { .adm-btn:not(.adm-btn--primary):not(.adm-btn--dark):hover, button.adm-btn:not(.adm-btn--primary):not(.adm-btn--dark):hover { background: #fff; color: #2A1F17; } }
+/* Mobil: ingen hover-effekt på knappar, så de aldrig fastnar i mörkt läge */
+@media (max-width: 768px) {
+  .adm .adm-btn:hover, .adm button.adm-btn:not(.adm-btn--primary):not(.adm-btn--dark):hover { background: #fff; color: #2A1F17; }
+  .adm .adm-btn--primary:hover { background: #E78F3C; border-color: #E78F3C; color: #20170F; }
+  .adm .adm-btn--dark:hover { background: #2A1F17; color: #FAF1E8; }
+  .adm .adm-pay:hover, .adm .adm-round:hover { background: #fff; color: #2A1F17; }
+}
