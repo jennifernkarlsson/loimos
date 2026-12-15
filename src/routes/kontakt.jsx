@@ -137,7 +137,7 @@ const faq = [
 function Faq() {
   const [open, setOpen] = useState(-1)
   return (
-    <section className="faq" aria-labelledby="faq-rubrik">
+    <section id="vanliga-fragor" className="faq" aria-labelledby="faq-rubrik">
       <div className="faq__inner">
         <div className="faq__head">
           <p className="faq__eyebrow">Vanliga frågor</p>

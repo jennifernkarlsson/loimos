@@ -1595,3 +1595,4 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 @media (max-width: 760px) { .faq { padding: 64px var(--px) 80px; } .faq__head h2 { font-size: 32px; line-height: 40px; } }
 .faq__item p a { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
 .faq__item p a:hover { color: #EFC395; }
+.faq { scroll-margin-top: 70px; }
