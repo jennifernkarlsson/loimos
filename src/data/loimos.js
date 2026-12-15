@@ -151,12 +151,13 @@ export const places = [
 
 // Exempelbokningar som admin visar.
 export const exampleBookings = [
-  { id: 'LOI-2041', type: 'bastu', title: 'Bastu · delad bastu', date: '2027-08-14', time: '17:00', people: 2, total: 390, name: 'Anna Lindqvist', email: 'anna@exempel.se', phone: '070-111 22 33', message: '', createdAt: '2026-11-28T10:14:00' },
-  { id: 'LOI-2042', type: 'bastu', title: 'Bastu · hela bastun', date: '2027-08-14', time: '19:00', people: 6, total: 1400, name: 'Erik Sandberg', email: 'erik@exempel.se', phone: '070-222 33 44', message: 'Vi firar 40-årsdag.', createdAt: '2026-11-29T18:02:00' },
-  { id: 'LOI-2043', type: 'paket', title: 'Reset', date: '2027-08-14', time: '', people: 1, total: 2400, name: 'Sara Holm', email: 'sara@exempel.se', phone: '073-555 12 12', message: 'Vegetarian.', createdAt: '2026-11-30T09:41:00' },
-  { id: 'LOI-2044', type: 'camping', title: 'Camping · 3 nätter', date: '2027-08-20', time: '', people: 2, total: 900, name: 'Jonas Berg', email: 'jonas@exempel.se', phone: '076-987 65 43', message: '', createdAt: '2026-12-01T20:30:00' },
-  { id: 'LOI-2045', type: 'paket', title: 'Romantisk getaway', date: '2027-08-13', time: '', people: 2, total: 4250, name: 'Maja Ek', email: 'maja@exempel.se', phone: '070-444 88 99', message: 'Överraskning till min sambo!', createdAt: '2026-12-02T12:05:00' },
-  { id: 'LOI-2046', type: 'forfragan', title: 'Hela Loimos · Bröllop', date: '2027-08-21', time: '', people: 80, total: null, name: 'Lina och Oskar', email: 'lina@exempel.se', phone: '070-123 45 67', message: 'Vigsel på stranden, middag i logen.', createdAt: '2026-12-03T16:20:00' },
+  { id: 'LOI-2041', type: 'bastu', title: 'Bastu · delad bastu', date: '2027-08-14', time: '17:00', people: 2, total: 390, paid: true, name: 'Anna Lindqvist', email: 'anna@exempel.se', phone: '070-111 22 33', message: '', createdAt: '2026-11-28T10:14:00' },
+  { id: 'LOI-2042', type: 'bastu', title: 'Bastu · hela bastun', date: '2027-08-14', time: '19:00', people: 6, total: 1400, paid: false, name: 'Erik Sandberg', email: 'erik@exempel.se', phone: '070-222 33 44', message: 'Vi firar 40-årsdag.', createdAt: '2026-11-29T18:02:00' },
+  { id: 'LOI-2043', type: 'paket', title: 'Reset', date: '2027-08-14', time: '10:00', people: 1, total: 2400, paid: true, name: 'Sara Holm', email: 'sara@exempel.se', phone: '073-555 12 12', message: 'Vegetarian.', createdAt: '2026-11-30T09:41:00' },
+  { id: 'LOI-2044', type: 'camping', title: 'Camping · tältplats, 2 nätter', date: '2027-08-13', endDate: '2027-08-15', time: '', people: 3, total: 900, paid: false, name: 'Johan Berg', email: 'johan@exempel.se', phone: '076-987 65 43', message: '', createdAt: '2026-12-01T20:30:00' },
+  { id: 'LOI-2045', type: 'paket', title: 'Romantisk getaway', date: '2027-08-13', time: '15:00', people: 2, total: 4250, paid: false, name: 'Maja Ek', email: 'maja@exempel.se', phone: '070-444 88 99', message: 'Överraskning till min sambo!', createdAt: '2026-12-02T12:05:00' },
+  { id: 'LOI-2046', type: 'forfragan', title: 'Hela Loimos · Bröllop', date: '2027-08-21', endDate: '2027-08-22', time: '', people: 80, total: null, paid: true, name: 'Lina och Oskar', email: 'lina@exempel.se', phone: '070-123 45 67', message: 'Vigsel på stranden, middag i logen.', createdAt: '2026-12-03T16:20:00' },
+  { id: 'LOI-2047', type: 'event', title: 'Pizza och bärs', date: '2027-08-15', time: '18:00', people: 4, total: 1160, paid: true, name: 'Ola Persson', email: 'ola@exempel.se', phone: '070-555 66 77', message: '', createdAt: '2026-12-04T11:10:00' },
 ]
 
 export const typeLabels = { bastu: 'Bastu', paket: 'Upplevelsepaket', camping: 'Camping', event: 'Event', forfragan: 'Hela Loimos' }
