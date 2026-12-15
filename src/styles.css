@@ -1899,3 +1899,17 @@ button.adm-name--read { font-weight: 400; }
 /* Kalender: samma avstånd som övriga adminsidor, menyerna i linje med underrubriken */
 .adm-main:has(.adm-cal) { padding-top: 48px; gap: 32px; }
 .adm-main:has(.adm-cal) .adm-top { align-items: flex-end; }
+/* Förfrågningar i full bredd: jämna avstånd som i bokningar */
+.adm-solo .adm-table--q { table-layout: fixed; }
+.adm-solo .adm-table--q :is(th, td) { padding-left: 0; padding-right: 0; }
+.adm-solo .adm-table--q :is(th, td):first-child { width: 17%; padding-left: 24px; }
+.adm-solo .adm-table--q :is(th, td):nth-child(2) { width: 25%; }
+.adm-solo .adm-table--q :is(th, td):nth-child(3) { width: 17%; }
+.adm-solo .adm-table--q :is(th, td):nth-child(4) { width: 15%; }
+.adm-solo .adm-table--q :is(th, td):nth-child(5) { width: 8%; }
+.adm-solo .adm-table--q :is(th, td):last-child { width: 18%; padding-left: 8%; padding-right: 24px; }
+.adm-solo .adm-table--q :is(th, td):first-child { width: 18.5%; }
+.adm-solo .adm-table--q :is(th, td):nth-child(2) { width: 24.5%; }
+.adm-solo .adm-table--q :is(th, td):nth-child(3) { width: 16%; }
+.adm-solo .adm-table--q :is(th, td):nth-child(4) { width: 14%; }
+.adm-solo .adm-table--q :is(th, td):last-child { width: 19%; padding-left: 9%; }

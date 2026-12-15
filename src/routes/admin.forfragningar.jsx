@@ -30,7 +30,12 @@ function AdminInquiries() {
   const bookings = useMemo(() => allBookings().filter((b) => b.date), [])
   const [tab, setTab] = useState('ny')
   const [q, setQ] = useState('')
-  const list = all.filter((x) => tab === 'alla' || x.status === tab).filter((x) => !q.trim() || (x.name + ' ' + x.occasion).toLowerCase().includes(q.trim().toLowerCase()))
+  const [month, setMonth] = useState('alla')
+  const [occ, setOcc] = useState('alla')
+  const months = [...new Set(all.filter((x) => x.date).map((x) => x.date.slice(0, 7)))].sort()
+  const occasions = [...new Set(all.map((x) => x.occasion))].sort((a, b) => a.localeCompare(b, 'sv'))
+  const monthLabel = (k) => monthNames[Number(k.slice(5)) - 1].charAt(0).toUpperCase() + monthNames[Number(k.slice(5)) - 1].slice(1) + ' ' + k.slice(0, 4)
+  const list = all.filter((x) => tab === 'alla' || x.status === tab).filter((x) => month === 'alla' || (x.date || '').slice(0, 7) === month).filter((x) => occ === 'alla' || x.occasion === occ).filter((x) => !q.trim() || (x.name + ' ' + x.occasion).toLowerCase().includes(q.trim().toLowerCase()))
   const [selId, setSelId] = useState(null)
   const sel = all.find((q) => q.id === selId)
 
@@ -53,6 +58,18 @@ function AdminInquiries() {
             <span className="sr-only">Sök</span>
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
             <input type="search" placeholder="Sök namn eller arrangemang" value={q} onChange={(e) => setQ(e.target.value)} />
+          </label>
+          <label className="adm-select"><span className="sr-only">Månad</span>
+            <select value={month} onChange={(e) => setMonth(e.target.value)}>
+              <option value="alla">Alla månader</option>
+              {months.map((k) => <option key={k} value={k}>{monthLabel(k)}</option>)}
+            </select>
+          </label>
+          <label className="adm-select"><span className="sr-only">Typ</span>
+            <select value={occ} onChange={(e) => setOcc(e.target.value)}>
+              <option value="alla">Alla typer</option>
+              {occasions.map((o) => <option key={o} value={o}>{o}</option>)}
+            </select>
           </label>
           <label className="adm-select"><span className="sr-only">Status</span>
             <select value={tab} onChange={(e) => setTab(e.target.value)}>
