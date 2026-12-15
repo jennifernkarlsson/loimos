@@ -1913,3 +1913,11 @@ button.adm-name--read { font-weight: 400; }
 .adm-solo .adm-table--q :is(th, td):nth-child(3) { width: 16%; }
 .adm-solo .adm-table--q :is(th, td):nth-child(4) { width: 14%; }
 .adm-solo .adm-table--q :is(th, td):last-child { width: 19%; padding-left: 9%; }
+
+/* Admin-footer: en tunn rad */
+.adm { display: flex; flex-direction: column; }
+.adm-main { flex: 1 0 auto; width: 100%; }
+.adm-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 20px max(var(--px), calc(50% - var(--max) / 2)); border-top: 1px solid #E6DED4; font: 400 13px/20px var(--sans); letter-spacing: .02em; color: #6B5444; }
+.adm-footer__links { display: flex; gap: 28px; }
+.adm-footer a { color: #2A1F17; text-decoration: none; }
+.adm-footer a:hover { color: #704032; text-decoration: underline; }

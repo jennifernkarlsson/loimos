@@ -29,10 +29,17 @@ function AdminLayout() {
           <Link to="/admin" activeOptions={{ exact: true, includeSearch: false }} className="adm-nav__link">Bokningar<Badge n={nyaBokningar} label="nya" /></Link>
           <Link to="/admin/kalender" activeOptions={{ includeSearch: false }} className="adm-nav__link">Kalender</Link>
           <Link to="/admin/forfragningar" className="adm-nav__link">Förfrågningar<Badge n={forfragningar} label="nya" /></Link>
-          <Link to="/" className="adm-nav__site">Till webbplatsen →</Link>
         </nav>
       </header>
       <main id="innehall" className="adm-main"><Outlet /></main>
+      <footer className="adm-footer">
+        <span>© {new Date().getFullYear() < 2027 ? 2027 : new Date().getFullYear()} Loimos · Admin</span>
+        <nav aria-label="Adminfot" className="adm-footer__links">
+          <a href="mailto:hej@loimos.se?subject=Hj%C3%A4lp%20med%20admin">Hjälp</a>
+          <Link to="/">Till webbplatsen →</Link>
+          <Link to="/">Logga ut</Link>
+        </nav>
+      </footer>
     </div>
   )
 }
