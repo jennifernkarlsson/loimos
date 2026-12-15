@@ -2191,3 +2191,8 @@ a.adm-name--read { font-weight: 400; }
   .adm-panel__danger { border-top: 0; padding-top: 0; margin-top: -12px; }
   .adm-panel { gap: 20px; }
 }
+/* Mobil: Avboka på samma rad som "Visa i kalendern", till höger */
+@media (max-width: 768px) {
+  .adm-panel__danger { display: flex; justify-content: flex-end; margin-top: -46px; pointer-events: none; }
+  .adm-panel__danger .adm-cancel { pointer-events: auto; }
+}
