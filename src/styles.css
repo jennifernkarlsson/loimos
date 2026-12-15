@@ -2196,3 +2196,4 @@ a.adm-name--read { font-weight: 400; }
   .adm-panel__danger { display: flex; justify-content: flex-end; margin-top: -46px; pointer-events: none; }
   .adm-panel__danger .adm-cancel { pointer-events: auto; }
 }
+@media (max-width: 768px) { .adm-table.adm-table--day tbody tr > td:not(.adm-mcell) { display: block !important; } }
