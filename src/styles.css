@@ -1960,3 +1960,8 @@ button.adm-btn:not(.adm-btn--primary):not(.adm-btn--dark) { background: #fff; } 
 .adm-main > .adm-top:has(.adm-info) .adm-info__part + .adm-info__part { padding-left: 20px; }
 .adm-main > .adm-top:has(.adm-info) .adm-info__value { justify-content: center; }
 .adm-main > .adm-top:has(.adm-info) .adm-info__part { min-width: 0; } .adm-main > .adm-top:has(.adm-info) .adm-info__value { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Avboka ligger för sig själv längst ner i panelen, skild från vardagslänkarna */
+.adm-panel__danger { margin-top: auto; padding-top: 20px; border-top: 1px solid #E6DED4; }
+.adm-cancel { background: none; border: 0; padding: 4px 0; font: 500 13px/18px var(--sans); letter-spacing: .02em; color: #8A4A14; cursor: pointer; }
+.adm-cancel:hover { text-decoration: underline; }
+.adm-panel__danger { margin-top: 8px; }

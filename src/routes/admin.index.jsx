@@ -224,8 +224,8 @@ function AdminOverview() {
             <p id="avboka-rubrik" className="adm-confirm__title">Avboka {first}s bokning?</p>
             <p>{label(sel)}, {rangeText(sel.date, sel.endDate, true).toLowerCase()}{sel.time ? ' kl. ' + sel.time : ''}. Kom ihåg att meddela gästen.</p>
             <div className="adm-confirm__actions">
-              <button type="button" className="adm-btn adm-btn--dark" onClick={cancel}>Ja, avboka</button>
-              <button type="button" className="adm-btn" onClick={() => setConfirm(false)}>Behåll bokningen</button>
+              <button type="button" className="adm-btn adm-btn--primary" onClick={() => setConfirm(false)}>Behåll bokningen</button>
+              <button type="button" className="adm-btn" onClick={cancel}>Ja, avboka</button>
             </div>
           </div>
         ) : (
@@ -240,9 +240,13 @@ function AdminOverview() {
           <div className="adm-panel__links">
             <Link className="adm-textlink" to="/admin/kalender" search={{ m: sel.date.slice(0, 7) }}>Visa i kalendern</Link>
             {sel.paid && <button type="button" className="adm-textlink" onClick={() => markPaid(sel, false)}>Ångra betald</button>}
-            <button type="button" className="adm-textlink" onClick={() => setConfirm(true)}>Avboka</button>
           </div>
         </div>
+        )}
+        {!sel.cancelled && !confirm && (
+          <div className="adm-panel__danger">
+            <button type="button" className="adm-cancel" onClick={() => setConfirm(true)}>Avboka bokningen</button>
+          </div>
         )}
       </aside>
     </div>
