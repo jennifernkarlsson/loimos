@@ -27,6 +27,7 @@ function when(b) {
 
 // "Bastu · delad bastu" → "Delad bastu"
 function label(b) {
+  if (b.type === 'camping') return 'Tältplats'
   const t = b.title.includes(' · ') ? b.title.split(' · ').slice(1).join(' · ') : b.title
   return t.charAt(0).toUpperCase() + t.slice(1)
 }
