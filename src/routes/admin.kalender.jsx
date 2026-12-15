@@ -3,6 +3,7 @@ import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { allBookings } from '../data/bookingStore'
 import { monthNames, toDate, iso, daysBetween } from '../data/adminDates'
 import { AdminTitle, todayText } from '../components/AdminParts'
+import { TODAY } from '../data/now'
 
 export const Route = createFileRoute('/admin/kalender')({
   component: AdminCalendar,
@@ -32,7 +33,7 @@ function AdminCalendar() {
   const tab = typ || 'alla'
   const navigate = useNavigate()
   const bookings = useMemo(() => allBookings().filter((b) => b.date), [])
-  const today = iso(new Date())
+  const today = TODAY
   const next = bookings.filter((b) => b.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0]
   // Förvald månad: den aktuella, men tidigast augusti 2027 när Loimos öppnar.
   const month = m || (today.slice(0, 7) >= '2027-08' ? today.slice(0, 7) : '2027-08')

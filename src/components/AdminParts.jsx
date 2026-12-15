@@ -1,10 +1,11 @@
 import { monthNames } from '../data/adminDates'
+import { NOW } from '../data/now'
 
 const days = ['Söndag', 'Måndag', 'Tisdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lördag']
 
 // "Tisdag 15 december"
 export function todayText() {
-  const d = new Date()
+  const d = NOW
   return `${days[d.getDay()]} ${d.getDate()} ${monthNames[d.getMonth()]}`
 }
 

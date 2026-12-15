@@ -3,6 +3,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { allBookings, allInquiries, setInquiryStatus } from '../data/bookingStore'
 import { rangeText, daysBetween, monthNames } from '../data/adminDates'
 import { AdminTitle, todayText } from '../components/AdminParts'
+import { NOW } from '../data/now'
 
 export const Route = createFileRoute('/admin/forfragningar')({
   component: AdminInquiries,
@@ -15,7 +16,7 @@ const statusText = { ny: 'Ny', besvarad: 'Väntar på kund', bokad: 'Bokad', avb
 function received(at) {
   const d = new Date(at)
   const t = d.toTimeString().slice(0, 5)
-  const day = new Date(); day.setHours(0, 0, 0, 0)
+  const day = new Date(NOW); day.setHours(0, 0, 0, 0)
   const diff = Math.round((day - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5)
   if (diff === 0) return 'I dag ' + t
   if (diff === 1) return 'I går ' + t

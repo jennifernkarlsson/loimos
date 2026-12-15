@@ -151,13 +151,18 @@ export const places = [
 
 // Exempelbokningar som admin visar.
 export const exampleBookings = [
-  { id: 'LOI-2041', type: 'bastu', title: 'Bastu · delad bastu', date: '2027-08-14', time: '17:00', people: 2, total: 390, paid: true, name: 'Anna Lindqvist', email: 'anna@exempel.se', phone: '070-111 22 33', message: '', createdAt: '2026-11-28T10:14:00' },
+  { id: 'LOI-2041', type: 'bastu', title: 'Bastu · delad bastu', date: '2027-08-14', time: '17:00', people: 2, total: 390, paid: false, name: 'Anna Lindqvist', email: 'anna@exempel.se', phone: '070-111 22 33', message: '', createdAt: '2026-11-28T10:14:00' },
   { id: 'LOI-2042', type: 'bastu', title: 'Bastu · hela bastun', date: '2027-08-14', time: '19:00', people: 6, total: 1400, paid: false, name: 'Erik Sandberg', email: 'erik@exempel.se', phone: '070-222 33 44', message: 'Vi firar 40-årsdag.', createdAt: '2026-11-29T18:02:00' },
-  { id: 'LOI-2043', type: 'paket', title: 'Reset', date: '2027-08-14', time: '10:00', people: 1, total: 2400, paid: true, name: 'Sara Holm', email: 'sara@exempel.se', phone: '073-555 12 12', message: 'Vegetarian.', createdAt: '2026-11-30T09:41:00' },
+  { id: 'LOI-2043', type: 'paket', title: 'Reset', date: '2027-08-14', time: '10:00', people: 1, total: 2400, paid: false, name: 'Sara Holm', email: 'sara@exempel.se', phone: '073-555 12 12', message: 'Vegetarian.', createdAt: '2026-11-30T09:41:00' },
   { id: 'LOI-2044', type: 'camping', title: 'Camping · tältplats, 2 nätter', date: '2027-08-13', endDate: '2027-08-15', time: '', people: 3, total: 900, paid: false, name: 'Johan Berg', email: 'johan@exempel.se', phone: '076-987 65 43', message: '', createdAt: '2026-12-01T20:30:00' },
   { id: 'LOI-2045', type: 'paket', title: 'Romantisk getaway', date: '2027-08-13', time: '15:00', people: 2, total: 4250, paid: false, name: 'Maja Ek', email: 'maja@exempel.se', phone: '070-444 88 99', message: 'Överraskning till min sambo!', createdAt: '2026-12-02T12:05:00' },
-  { id: 'LOI-2046', type: 'forfragan', title: 'Hela Loimos · Bröllop', date: '2027-08-21', endDate: '2027-08-22', time: '', people: 80, total: null, paid: true, name: 'Lina och Oskar', email: 'lina@exempel.se', phone: '070-123 45 67', message: 'Vigsel på stranden, middag i logen.', createdAt: '2026-12-03T16:20:00' },
-  { id: 'LOI-2047', type: 'event', title: 'Pizza och bärs', date: '2027-08-15', time: '18:00', people: 4, total: 1160, paid: true, name: 'Ola Persson', email: 'ola@exempel.se', phone: '070-555 66 77', message: '', createdAt: '2026-12-04T11:10:00' },
+  { id: 'LOI-2046', type: 'forfragan', title: 'Hela Loimos · Bröllop', date: '2027-08-21', endDate: '2027-08-22', time: '', people: 80, total: null, paid: false, name: 'Lina och Oskar', email: 'lina@exempel.se', phone: '070-123 45 67', message: 'Vigsel på stranden, middag i logen.', createdAt: '2026-12-03T16:20:00' },
+  { id: 'LOI-2047', type: 'event', title: 'Pizza och bärs', date: '2027-08-15', time: '18:00', people: 4, total: 1160, paid: false, name: 'Ola Persson', email: 'ola@exempel.se', phone: '070-555 66 77', message: '', createdAt: '2026-12-04T11:10:00' },
+  // Nya, ohanterade bokningar runt prototypens "idag" (1 augusti 2027)
+  { id: 'LOI-2052', type: 'paket', title: 'Reset', date: '2027-08-01', time: '10:00', people: 1, total: 2400, paid: false, name: 'Karin Sjö', email: 'karin@exempel.se', phone: '070-818 22 10', message: 'Första gången på Holmön!', createdAt: '2027-07-29T14:22:00' },
+  { id: 'LOI-2053', type: 'bastu', title: 'Bastu · delad bastu', date: '2027-08-01', time: '17:00', people: 2, total: 390, paid: false, name: 'Emma Lund', email: 'emma@exempel.se', phone: '073-404 55 21', message: '', createdAt: '2027-07-30T20:15:00' },
+  { id: 'LOI-2054', type: 'camping', title: 'Camping · tältplats, 2 nätter', date: '2027-08-02', endDate: '2027-08-04', time: '', people: 2, total: 600, paid: false, name: 'Viktor Nyström', email: 'viktor@exempel.se', phone: '076-212 90 33', message: 'Vi kommer med cykel.', createdAt: '2027-07-31T08:05:00' },
+  { id: 'LOI-2055', type: 'bastu', title: 'Bastu · hela bastun', date: '2027-08-03', time: '19:00', people: 8, total: 1400, paid: false, name: 'Hanna Ek', email: 'hanna@exempel.se', phone: '070-660 14 87', message: 'Svensexa, vi tar med egen mat.', createdAt: '2027-07-31T18:40:00' },
 ]
 
 export const typeLabels = { bastu: 'Bastu', paket: 'Upplevelsepaket', camping: 'Camping', event: 'Event', forfragan: 'Hela Loimos' }
@@ -208,4 +213,7 @@ export const exampleInquiries = [
   { id: 'LOI-2050', status: 'ny', occasion: 'Retreat', date: '2028-06-09', endDate: '2028-06-11', people: 12, name: 'Elin Ström', email: 'elin@exempel.se', phone: '076-444 55 66', message: 'Yogahelg med egen instruktör. Behöver plats för tält.', receivedAt: '2026-12-15T09:12:00' },
   { id: 'LOI-2051', status: 'besvarad', occasion: 'Bröllop', date: '2027-08-28', endDate: '2027-08-29', people: 60, name: 'Per Ek', email: 'per@exempel.se', phone: '070-777 88 99', message: 'Liten vigsel vid vattnet och fest i logen.', receivedAt: '2026-12-08T13:30:00' },
   { id: 'LOI-2046', status: 'bokad', occasion: 'Bröllop', date: '2027-08-21', endDate: '2027-08-22', people: 80, name: 'Lina och Oskar', email: 'lina@exempel.se', phone: '070-123 45 67', message: 'Vigsel på stranden, middag i logen och bastu på kvällen.', receivedAt: '2026-12-03T16:20:00' },
+  // Nya förfrågningar som kommit in strax före prototypens "idag"
+  { id: 'LOI-2056', status: 'ny', occasion: 'Bröllop', date: '2028-06-17', endDate: '2028-06-18', people: 90, name: 'Moa och Adam', email: 'moa@exempel.se', phone: '070-919 30 40', message: 'Midsommarbröllop med långbord ute och dans i logen.', receivedAt: '2027-08-01T08:15:00' },
+  { id: 'LOI-2057', status: 'ny', occasion: 'Företag', date: '2027-09-23', endDate: '2027-09-24', people: 18, name: 'Lisa Berg, Nordisk Design', email: 'lisa@nordiskdesign.se', phone: '073-515 61 72', message: 'Kick-off med workshop på dagen och bastu på kvällen.', receivedAt: '2027-07-31T15:48:00' },
 ]

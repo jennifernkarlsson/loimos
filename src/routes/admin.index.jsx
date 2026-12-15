@@ -4,6 +4,7 @@ import { allBookings, paidOverrides, setPaid } from '../data/bookingStore'
 import { rangeText, monthNames, dayShort, toDate } from '../data/adminDates'
 import { typeLabels } from '../data/loimos'
 import { AdminTitle, todayText } from '../components/AdminParts'
+import { TODAY } from '../data/now'
 
 export const Route = createFileRoute('/admin/')({
   component: AdminOverview,
@@ -61,7 +62,7 @@ function AdminOverview() {
     return () => clearTimeout(t)
   }, [toast])
 
-  const today = new Date().toISOString().slice(0, 10)
+  const today = TODAY
   const upcoming = bookings.filter((b) => b.date >= today).sort((a, b) => key(a).localeCompare(key(b)))
   const nextDay = upcoming[0]?.date
   const nextList = upcoming.filter((b) => b.date === nextDay)
