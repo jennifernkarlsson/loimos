@@ -1927,3 +1927,4 @@ button.adm-name--read { font-weight: 400; }
 .adm-status--bokad { background: rgba(79, 122, 74, .14); color: #2F5A2B; }
 .adm-tag { padding: 5px 12px; }
 .adm-cal__day .adm-tag { padding: 2px 7px; }
+.adm-main, .adm-solo__main { align-content: start; }
