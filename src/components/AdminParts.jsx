@@ -19,3 +19,26 @@ export function AdminTitle({ eyebrow, title, children }) {
     </div>
   )
 }
+
+const mon = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec']
+const wd = ['sön', 'mån', 'tis', 'ons', 'tor', 'fre', 'lör']
+
+// Mobilkort: datumkloss till vänster, namn och en rad text i mitten, pil till höger.
+export function MobileCard({ start, end, title, badge, sub }) {
+  const a = new Date(start + 'T12:00:00')
+  const e = end && end !== start ? new Date(end + 'T12:00:00') : null
+  return (
+    <div className="adm-mcard">
+      <span className="adm-mcard__date" aria-hidden="true">
+        <small>{wd[a.getDay()]}</small>
+        <b>{e ? `${a.getDate()}–${e.getDate()}` : a.getDate()}</b>
+        <small>{mon[(e || a).getMonth()]}</small>
+      </span>
+      <span className="adm-mcard__main">
+        <span className="adm-mcard__title"><span className="adm-mcard__name">{title}</span>{badge}</span>
+        <span className="adm-mcard__sub">{sub}</span>
+      </span>
+      <span className="adm-mcard__arrow" aria-hidden="true">›</span>
+    </div>
+  )
+}

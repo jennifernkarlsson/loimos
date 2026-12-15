@@ -2114,3 +2114,30 @@ a.adm-name--read { font-weight: 400; }
 }
 @media (max-width: 768px) { .adm-main:has(.adm-cal) { padding-top: 28px; gap: 20px; } }
 @media (max-width: 768px) { .adm-search input { font-size: 16px; } }
+
+/* Mobilkort (bara under 768 px) */
+.adm-table td.adm-mcell { display: none; }
+@media (max-width: 768px) {
+  .adm-table tbody tr { display: block; padding: 0; }
+  .adm-table tbody tr > td:not(.adm-mcell) { display: none !important; }
+  .adm-table td.adm-mcell { display: block; padding: 0 !important; }
+  .adm-table--day tbody tr { display: grid; padding: 14px 16px; }
+  .adm-table--day tbody tr > td { display: block !important; }
+  .adm-mcard { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px 16px; }
+  .adm-mcard__date { display: grid; justify-items: center; padding-right: 14px; border-right: 1px solid #E6DED4; line-height: 1; }
+  .adm-mcard__date small { font: 500 10px/14px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #6B5444; }
+  .adm-mcard__date b { font: 500 22px/28px var(--sans); color: #2A1F17; white-space: nowrap; }
+  .adm-mcard__main { display: grid; gap: 4px; min-width: 0; }
+  .adm-mcard__title { display: flex; align-items: center; gap: 8px; font: 500 15px/20px var(--sans); letter-spacing: .02em; color: #2A1F17; min-width: 0; }
+  .adm-mcard__title .adm-new { margin-left: 0; flex: none; }
+  .adm-mcard__sub { font: 400 13px/18px var(--sans); letter-spacing: .02em; color: #6B5444; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .adm-mcard__paid { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #4F7A4A; color: #fff; font-size: 10px; flex: none; }
+  .adm-mcard__arrow { font-size: 26px; line-height: 1; color: #6B5444; padding-left: 4px; }
+  .adm-table tr.is-cancelled .adm-mcard__title { text-decoration: line-through; color: #7A6A5C; font-weight: 400; }
+}
+@media (max-width: 768px) {
+  .adm-mcard { grid-template-columns: 56px minmax(0, 1fr) auto; }
+  .adm-mcard__date b { font-size: 20px; letter-spacing: -.01em; }
+  .adm-mcard__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .adm-mcard__title .adm-status { flex: none; font-size: 11px; padding: 2px 8px; }
+}

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { allBookings, allInquiries, setInquiryStatus } from '../data/bookingStore'
 import { rangeText, daysBetween, monthNames } from '../data/adminDates'
-import { AdminTitle, todayText } from '../components/AdminParts'
+import { AdminTitle, todayText, MobileCard } from '../components/AdminParts'
 import { NOW } from '../data/now'
 
 export const Route = createFileRoute('/admin/forfragningar')({
@@ -89,6 +89,11 @@ function AdminInquiries() {
             <tbody>
               {list.map((q) => (
                 <tr key={q.id} className={q.id === selId ? 'is-selected' : ''} onClick={() => setSelId(q.id)}>
+                  <td className="adm-mcell">
+                    <MobileCard start={q.date || q.receivedAt.slice(0, 10)} end={q.endDate} title={q.name}
+                      badge={<span className={'adm-status adm-status--' + q.status + ' adm-new'}>{statusText[q.status]}</span>}
+                      sub={[q.occasion, q.people + ' gäster'].join(' · ')} />
+                  </td>
                   <td>{received(q.receivedAt)}</td>
                   <td><button type="button" className={'adm-name' + (q.status === 'ny' ? '' : ' adm-name--read')} aria-pressed={q.id === selId} onClick={(e) => { e.stopPropagation(); setSelId(q.id) }}>{q.name}</button></td>
                   <td>{q.occasion}</td>
