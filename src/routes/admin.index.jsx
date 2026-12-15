@@ -73,7 +73,7 @@ function AdminOverview() {
   const [status, setStatus] = useState('alla')
   const tab = typ || 'alla'
 
-  const inMonth = bookings.filter((b) => monthKey(b.date) === month)
+  const inMonth = month === 'alla' ? bookings : bookings.filter((b) => monthKey(b.date) === month)
   const query = q.trim().toLowerCase()
   const list = (query ? bookings : inMonth)
     .filter((b) => tab === 'alla' || b.type === tab)
@@ -91,7 +91,7 @@ function AdminOverview() {
         <AdminTitle eyebrow={todayText()} title="Bokningar">Välj en bokning för att se detaljer, mejla gästen eller markera den som betald.</AdminTitle>
         <div className="adm-info">
           <div className="adm-info__part">
-            <span className="adm-info__label">Omsättning {monthName(month)}</span>
+            <span className="adm-info__label">Omsättning {month === 'alla' ? 'totalt' : monthName(month)}</span>
             <span className="adm-info__value adm-info__value--big">{num(revenue)}</span>
             <span className="adm-info__sub">{inMonth.length} {inMonth.length === 1 ? 'bokning' : 'bokningar'}</span>
           </div>
@@ -113,6 +113,7 @@ function AdminOverview() {
         </label>
         <label className="adm-select"><span className="sr-only">Månad</span>
           <select value={month} onChange={(e) => setMonth(e.target.value)}>
+            <option value="alla">Alla månader</option>
             {months.map((k) => <option key={k} value={k}>{cap(monthName(k))} {k.slice(0, 4)}</option>)}
           </select>
         </label>
