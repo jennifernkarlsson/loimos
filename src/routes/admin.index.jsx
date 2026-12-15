@@ -107,9 +107,9 @@ function AdminOverview() {
           </div>
           {nd && (
             <div className="adm-info__part">
-              <span className="adm-info__label">Nästa gäster · {dayShort[nd.getDay()].toLowerCase()} {nd.getDate()} {monthNames[nd.getMonth()].slice(0, 3)}</span>
+              <span className="adm-info__label">Nästa gäster<span className="adm-info__labeldate"> · {dayShort[nd.getDay()].toLowerCase()} {nd.getDate()} {monthNames[nd.getMonth()].slice(0, 3)}</span></span>
               <span className="adm-info__value" title={cap(names)}>{cap(names)}</span>
-              <span className="adm-info__sub">{nextList.reduce((s, b) => s + b.people, 0)} personer</span>
+              <span className="adm-info__sub"><span className="adm-info__subdate">{dayShort[nd.getDay()].toLowerCase()} {nd.getDate()} {monthNames[nd.getMonth()].slice(0, 3)} · </span>{nextList.reduce((s, b) => s + b.people, 0)} personer</span>
             </div>
           )}
         </div>

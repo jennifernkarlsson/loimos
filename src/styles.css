@@ -2010,3 +2010,99 @@ a.adm-name--read { font-weight: 400; }
 /* Kalender: dagens lista hamnar under den låsta toppmenyn */
 .adm-day { scroll-margin-top: 120px; }
 .adm-panel > .adm-panel__actions { border-top: 0; padding-top: 0; }
+
+/* ===== Admin mobil (≤ 768 px) ===== */
+.adm-toggle { display: none; }
+@media (max-width: 768px) {
+  :root { --px: 20px; }
+  /* Toppmeny med hamburgare */
+  .adm-header { position: sticky; top: 0; flex-wrap: nowrap; padding: 16px var(--px); }
+  .adm-header .header__logo { font-size: 20px; gap: 10px; }
+  .adm-header .header__logo img { width: 28px; height: 28px; }
+  .adm-toggle { display: block; position: relative; width: 44px; height: 44px; padding: 12px 10px; background: none; border: 0; cursor: pointer; }
+  .adm-toggle i { display: block; height: 2px; background: #2A1F17; margin: 5px 0; }
+  .adm-toggle__badge { position: absolute; top: 2px; right: -2px; width: 18px; height: 18px; font-size: 10px; }
+  .adm-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--px) 16px; background: #F6F3EE; border-bottom: 1px solid #E6DED4; box-shadow: 0 12px 24px rgba(42, 31, 23, .08); }
+  .adm-nav.is-open { display: flex; }
+  .adm-nav .adm-nav__link { padding: 16px 0; border-bottom: 1px solid #E6DED4; }
+  .adm-nav .adm-nav__link:last-child { border-bottom: 0; }
+  .adm-main { padding: 28px var(--px) 40px; gap: 20px; }
+  .adm-title h1 { font-size: 32px; line-height: 40px; }
+  /* Inforutan: två delar bredvid varandra med mindre text */
+  .adm-main > .adm-top:has(.adm-info), .adm-top { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  .adm-info, .adm-main > .adm-top:has(.adm-info) .adm-info { flex-direction: row; padding: 12px 0; }
+  .adm-info__part, .adm-main > .adm-top:has(.adm-info) .adm-info__part { flex: 1 1 0; padding: 0 12px; border-top: 0; margin: 0; }
+  .adm-info__part + .adm-info__part, .adm-main > .adm-top:has(.adm-info) .adm-info__part + .adm-info__part { border-left: 1px solid #E6DED4; border-top: 0; padding: 0 12px; margin: 0; }
+  .adm-info__label { font-size: 9px; letter-spacing: .1em; line-height: 14px; }
+  .adm-info__value, .adm-info__value--big { font-size: 16px; line-height: 24px; min-height: 0; }
+  .adm-info__sub { font-size: 12px; }
+  /* Sök överst, tre filter på en rad */
+  .adm-filters:has(.adm-search) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .adm-filters:has(.adm-search) .adm-search { grid-column: 1 / -1; }
+  .adm-select select, .adm-filters:has(.adm-search) .adm-select select { width: 100%; min-width: 0; padding: 10px 24px 10px 12px; font-size: 13px; background-position: right 10px center; }
+  .adm-filters:not(:has(.adm-search)) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  /* Tabellerna blir kort */
+  .adm-table-wrap { overflow: visible; }
+  .adm-table, .adm-table--q, .adm-table--day { min-width: 0 !important; table-layout: auto !important; }
+  .adm-table thead { display: none; }
+  .adm-table, .adm-table tbody { display: block; }
+  .adm-table tbody tr { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; row-gap: 6px; padding: 14px 16px; border-bottom: 1px solid #F0EBE4; }
+  .adm-table tbody tr:last-child { border-bottom: 0; }
+  .adm-table td, .adm-table :is(th, td):first-child, .adm-table :is(th, td):last-child, .adm-solo .adm-table--q :is(th, td) { display: block; width: auto !important; padding: 0 !important; border: 0; text-align: left; }
+  /* Bokningar: datum | status, namn | belopp, etikett | personer */
+  .adm-table:not(.adm-table--q):not(.adm-table--day) td:nth-child(1) { grid-area: 1 / 1; font-weight: 500; }
+  .adm-table:not(.adm-table--q):not(.adm-table--day) td:nth-child(6) { grid-area: 1 / 2; justify-self: end; }
+  .adm-table:not(.adm-table--q):not(.adm-table--day) td:nth-child(2) { grid-area: 2 / 1; }
+  .adm-table:not(.adm-table--q):not(.adm-table--day) td:nth-child(5) { grid-area: 2 / 2; text-align: right; }
+  .adm-table:not(.adm-table--q):not(.adm-table--day) td:nth-child(3) { grid-area: 3 / 1; }
+  .adm-table:not(.adm-table--q):not(.adm-table--day) td:nth-child(4) { grid-area: 3 / 2; text-align: right; color: #6B5444; }
+  .adm-table:not(.adm-table--q) td:nth-child(4)::after { content: ' pers.'; }
+  .adm-id { display: inline; margin: 0 0 0 8px; }
+  /* Förfrågningar: inkommen | status, namn, arrangemang · datum · gäster */
+  .adm-table--q td:nth-child(1) { grid-area: 1 / 1; color: #6B5444; font-size: 13px; }
+  .adm-table--q td:nth-child(6) { grid-area: 1 / 2; justify-self: end; }
+  .adm-table--q td:nth-child(2) { grid-area: 2 / 1 / 3 / 3; }
+  .adm-table--q td:nth-child(3) { grid-area: 3 / 1; }
+  .adm-table--q td:nth-child(4) { grid-area: 4 / 1; color: #6B5444; }
+  .adm-table--q td:nth-child(5) { grid-area: 3 / 2; text-align: right; }
+  .adm-table--q td:nth-child(5)::after { content: ' gäster'; }
+  /* Dagens bokningar i kalendern */
+  .adm-table--day td:nth-child(1) { grid-area: 1 / 1; font-weight: 500; }
+  .adm-table--day td:nth-child(5) { grid-area: 1 / 2; }
+  .adm-table--day td:nth-child(2) { grid-area: 2 / 1; }
+  .adm-table--day td:nth-child(4) { grid-area: 2 / 2; text-align: right; }
+  .adm-table--day td:nth-child(4)::after { content: ' pers.'; }
+  .adm-table--day td:nth-child(3) { grid-area: 3 / 1; }
+  /* Panelen tar hela skärmen */
+  .adm-main:has(.adm-split) { padding: 28px var(--px) 40px; }
+  .adm-split { display: block; min-height: 0; }
+  .adm-split__main { padding: 0; }
+  .adm-panel { position: fixed; inset: 0; z-index: 60; overflow-y: auto; padding: 0 var(--px) 32px; border: 0; margin: 0; }
+  .adm-panel__head { top: 0; margin: 0 calc(-1 * var(--px)); padding: 20px var(--px) 16px; }
+  .adm-panel__head::after { left: var(--px); right: var(--px); }
+  .adm-panel__head h2 { font-size: 26px; line-height: 32px; }
+  .adm-kv dl { grid-template-columns: 96px 1fr; }
+  /* Kalendern: kompakt månad med prickar, dagens lista under */
+  .adm-cal { min-width: 0; grid-template-columns: repeat(7, 1fr); }
+  .adm-cal__wd { padding: 8px 0; text-align: center; font-size: 10px; letter-spacing: .06em; }
+  .adm-cal__day { height: 48px; padding: 6px 0 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .adm-cal__num { font-size: 14px; }
+  .adm-cal__items { display: none; }
+  .adm-cal__day.has-bookings::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #704032; }
+  .adm-cal__day.is-free::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #4F7A4A; }
+  .adm-day h2 { font-size: 24px; line-height: 32px; }
+  .adm-day { scroll-margin-top: 90px; }
+  /* Footer */
+  .adm-footer { flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px var(--px); }
+  .adm-footer__links { gap: 20px; flex-wrap: wrap; }
+}
+.adm-info__subdate { display: none; }
+@media (max-width: 768px) {
+  .adm-info__labeldate { display: none; }
+  .adm-info__subdate { display: inline; }
+  .adm-filters:has(.adm-search) { grid-template-columns: 1.25fr 1fr 1fr; }
+  .adm-select select, .adm-filters:has(.adm-search) .adm-select select { font-size: 12px; padding: 10px 22px 10px 10px; background-position: right 9px center; }
+}
+.adm-main { grid-template-columns: minmax(0, 1fr); }
+.adm-split__main, .adm-solo__main { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 768px) { .adm-split .adm-filters:has(.adm-search) { grid-template-columns: 1.25fr 1fr 1fr; } }

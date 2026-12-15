@@ -100,7 +100,7 @@ function AdminCalendar() {
             const isFree = free && free.includes(d)
             return (
               <button type="button" key={d} aria-pressed={d === selDay} aria-label={`${toDate(d).getDate()} ${monthNames[toDate(d).getMonth()]}: ${hela ? hela.title : isFree ? 'ledig' : list.length ? list.length + (list.length === 1 ? ' bokning' : ' bokningar') : 'inga bokningar'}`} onClick={() => { setPicked(d); requestAnimationFrame(() => document.getElementById('dagens-bokningar')?.scrollIntoView({ behavior: 'smooth', block: 'start' })) }}
-                className={'adm-cal__day' + (hela ? ' is-hela' : '') + (isFree ? ' is-free' : '') + (d === today ? ' is-today' : '') + (d === selDay ? ' is-selected' : '')}>
+                className={'adm-cal__day' + (list.length && !hela ? ' has-bookings' : '') + (hela ? ' is-hela' : '') + (isFree ? ' is-free' : '') + (d === today ? ' is-today' : '') + (d === selDay ? ' is-selected' : '')}>
                 <span className="adm-cal__num">{toDate(d).getDate()}</span>
                 <span className="adm-cal__items">
                 {hela ? <span className="adm-cal__hela">{hela.title}</span>
