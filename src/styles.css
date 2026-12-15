@@ -1941,3 +1941,16 @@ button.adm-name--read { font-weight: 400; }
 .adm-btn--dark:hover { background: #3D261B; }
 .adm-note { margin: 0; font: 400 14px/22px var(--sans); color: #6B5444; }
 button.adm-btn:not(.adm-btn--primary):not(.adm-btn--dark) { background: #fff; } button.adm-btn:not(.adm-btn--primary):not(.adm-btn--dark):hover { background: #2A1F17; color: #FAF1E8; }
+/* Bokningar och förfrågningar: menyerna har fast bredd, och inforutan linjerar med månadsmenyn */
+.adm-filters:has(.adm-search) { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 180px); }
+.adm-filters:has(.adm-search) .adm-select select { width: 100%; min-width: 0; }
+.adm-main > .adm-top:has(.adm-info) { display: grid; grid-template-columns: minmax(0, 1fr) calc(3 * 180px + 2 * 12px); }
+.adm-main > .adm-top:has(.adm-info) .adm-info { justify-content: space-between; }
+.adm-main > .adm-top:has(.adm-info) .adm-info__part + .adm-info__part { margin-left: 0; padding-left: 28px; flex: 1; }
+.adm-main > .adm-top:has(.adm-info) .adm-info__part:first-child { padding-right: 28px; }
+.adm-split .adm-filters:has(.adm-search) { grid-template-columns: minmax(0, 1fr) repeat(3, minmax(120px, 150px)); }
+@media (max-width: 1000px) {
+  .adm-filters:has(.adm-search) { grid-template-columns: 1fr 1fr; }
+  .adm-filters:has(.adm-search) .adm-search { grid-column: 1 / -1; }
+  .adm-main > .adm-top:has(.adm-info) { grid-template-columns: 1fr; }
+}
