@@ -24,7 +24,7 @@ function Confirmation() {
   })
 
   return (
-    <BookingShell eyebrow={{ bastu: 'Bastuträdgård', paket: 'Upplevelsepaket', event: 'Event', camping: 'Camping' }[booking.type] || 'Boka'} title="Tack för din bokning" sub="Vi ses på Holmön." image={booking?.image || '/images/bastu-stuga.jpg'} imageAlt={booking?.imageAlt || ''}>
+    <BookingShell eyebrow={{ bastu: 'Bastuträdgård', paket: 'Upplevelsepaket', event: 'Event', camping: 'Camping' }[booking?.type] || 'Boka'} title="Tack för din bokning" sub="Vi ses på Holmön." image={booking?.image || '/images/bastu-stuga.jpg'} imageAlt={booking?.imageAlt || ''}>
       {booking ? (
         <>
           <div className="bk__head">
