@@ -2217,3 +2217,9 @@ a.adm-name--read { font-weight: 400; }
   .adm-table--q .adm-mcard { padding-top: 16px; padding-bottom: 16px; }
   .adm-table--q .adm-mcard__main { gap: 5px; }
 }
+/* Bredare datumkloss så två tvåsiffriga datum (t.ex. 28-29) får plats med luft */
+@media (max-width: 768px) {
+  .adm-mcard { grid-template-columns: 68px minmax(0, 1fr) auto; }
+  .adm-mcard__date { padding-right: 12px; }
+}
+@media (max-width: 768px) { .adm-mcard { grid-template-columns: 80px minmax(0, 1fr) auto; } }
