@@ -2238,3 +2238,11 @@ a.adm-name--read { font-weight: 400; }
   .adm-kv .adm-mob { display: block; }
 }
 @media (max-width: 768px) { .adm-mcard { grid-template-columns: 70px minmax(0, 1fr) auto; } }
+/* Mobil: detaljvyn som bottenark – lika högt som innehållet, max 90 % av skärmen */
+@media (max-width: 768px) {
+  .adm-panel { inset: auto 0 0 0; max-height: 90vh; max-height: 90dvh; border-radius: 20px 20px 0 0; padding-bottom: calc(28px + env(safe-area-inset-bottom)); box-shadow: 0 -12px 40px rgba(42, 31, 23, .2); animation: adm-sheet .25s ease-out; }
+  .adm-panel__head { border-radius: 20px 20px 0 0; padding-top: 26px; }
+  .adm-panel__head::before { content: ''; position: absolute; top: 9px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: #DDD3C8; }
+}
+@keyframes adm-sheet { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .adm-panel { animation: none; } }
