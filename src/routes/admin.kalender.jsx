@@ -91,16 +91,18 @@ function AdminCalendar() {
               <button type="button" key={d} role="gridcell" aria-selected={d === selDay} onClick={() => setPicked(d)}
                 className={'adm-cal__day' + (hela ? ' is-hela' : '') + (isFree ? ' is-free' : '') + (d === today ? ' is-today' : '') + (d === selDay ? ' is-selected' : '')}>
                 <span className="adm-cal__num">{toDate(d).getDate()}</span>
+                <span className="adm-cal__items">
                 {hela ? <span className="adm-cal__hela">{hela.title}</span>
                   : isFree ? <span className="adm-cal__free">Ledig</span>
                   : <>
-                    {list.slice(0, list.length > 2 ? 1 : 2).map((b) => (
+                    {list.slice(0, list.length > 3 ? 2 : 3).map((b) => (
                       <span key={b.id} className={'adm-tag adm-tag--' + b.type}>
                         {b.time && <span className="adm-cal__time">{b.time}</span>}{short(b)}
                       </span>
                     ))}
-                    {list.length > 2 && <span className="adm-cal__more">+{list.length - 1} till</span>}
+                    {list.length > 3 && <span className="adm-cal__more">+{list.length - 2} till</span>}
                   </>}
+                </span>
               </button>
             )
           })}
