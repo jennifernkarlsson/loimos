@@ -2237,3 +2237,4 @@ a.adm-name--read { font-weight: 400; }
   .adm-kv .adm-desk { display: none; }
   .adm-kv .adm-mob { display: block; }
 }
+@media (max-width: 768px) { .adm-mcard { grid-template-columns: 70px minmax(0, 1fr) auto; } }
