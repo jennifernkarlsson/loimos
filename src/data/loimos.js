@@ -163,6 +163,8 @@ export const exampleBookings = [
   { id: 'LOI-2053', type: 'bastu', title: 'Bastu · delad bastu', date: '2027-08-01', time: '17:00', people: 2, total: 390, paid: false, name: 'Emma Lund', email: 'emma@exempel.se', phone: '073-404 55 21', message: '', createdAt: '2027-07-30T20:15:00' },
   { id: 'LOI-2054', type: 'camping', title: 'Camping · tältplats, 2 nätter', date: '2027-08-02', endDate: '2027-08-04', time: '', people: 2, total: 600, paid: false, name: 'Viktor Nyström', email: 'viktor@exempel.se', phone: '076-212 90 33', message: 'Vi kommer med cykel.', createdAt: '2027-07-08T08:05:00' },
   { id: 'LOI-2055', type: 'bastu', title: 'Bastu · hela bastun', date: '2027-08-03', time: '19:00', people: 8, total: 1400, paid: false, name: 'Hanna Ek', email: 'hanna@exempel.se', phone: '070-660 14 87', message: 'Svensexa, vi tar med egen mat.', createdAt: '2027-07-31T18:40:00' },
+  // Företagsevent som redan är betalt (faktura i förskott), för att visa hur en betald bokning ser ut
+  { id: 'LOI-2058', type: 'paket', title: 'Så mycket bättre', date: '2027-08-01', time: '09:00', people: 20, total: 18000, paid: true, name: 'Johanna Wik, Holmviks Bygg', email: 'johanna@holmviksbygg.se', phone: '070-345 67 89', message: 'Faktura betald i förskott. Två deltagare äter vegetariskt.', createdAt: '2027-06-05T10:30:00' },
 ]
 
 export const typeLabels = { bastu: 'Bastu', paket: 'Upplevelsepaket', camping: 'Camping', event: 'Event', forfragan: 'Hela Loimos' }
@@ -216,4 +218,5 @@ export const exampleInquiries = [
   // Nya förfrågningar som kommit in strax före prototypens "idag"
   { id: 'LOI-2056', status: 'ny', occasion: 'Bröllop', date: '2028-06-17', endDate: '2028-06-18', people: 90, name: 'Moa och Adam', email: 'moa@exempel.se', phone: '070-919 30 40', message: 'Midsommarbröllop med långbord ute och dans i logen.', receivedAt: '2027-08-01T08:15:00' },
   { id: 'LOI-2057', status: 'besvarad', occasion: 'Företag', date: '2027-09-23', endDate: '2027-09-24', people: 18, name: 'Lisa Berg, Nordisk Design', email: 'lisa@nordiskdesign.se', phone: '073-515 61 72', message: 'Kick-off med workshop på dagen och bastu på kvällen.', receivedAt: '2027-07-31T15:48:00' },
+  { id: 'LOI-2058', status: 'bokad', occasion: 'Företag', date: '2027-08-01', people: 20, name: 'Johanna Wik, Holmviks Bygg', email: 'johanna@holmviksbygg.se', phone: '070-345 67 89', message: 'Kick-off för hela kontoret: vandring, lunch vid havet och bastu på eftermiddagen.', receivedAt: '2027-05-28T14:10:00' },
 ]
