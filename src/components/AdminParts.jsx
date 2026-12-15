@@ -24,7 +24,7 @@ const mon = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt
 const wd = ['sön', 'mån', 'tis', 'ons', 'tor', 'fre', 'lör']
 
 // Mobilkort: datumkloss till vänster, namn och en rad text i mitten, pil till höger.
-export function MobileCard({ start, end, title, badge, sub }) {
+export function MobileCard({ start, end, title, badge, sub, status }) {
   const a = new Date(start + 'T12:00:00')
   const e = end && end !== start ? new Date(end + 'T12:00:00') : null
   return (
@@ -37,6 +37,7 @@ export function MobileCard({ start, end, title, badge, sub }) {
       <span className="adm-mcard__main">
         <span className="adm-mcard__title"><span className="adm-mcard__name">{title}</span>{badge}</span>
         <span className="adm-mcard__sub">{sub}</span>
+        {status}
       </span>
       <span className="adm-mcard__arrow" aria-hidden="true">›</span>
     </div>

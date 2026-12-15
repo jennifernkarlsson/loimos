@@ -2210,3 +2210,10 @@ a.adm-name--read { font-weight: 400; }
   .adm-mstatus--bokad::before { background: #4F7A4A; }
   .adm-mstatus--avbojd::before { background: #B03A2E; }
 }
+/* Mobil: status på egen rad med liten prick (förslag 4) */
+@media (max-width: 768px) {
+  .adm-mstatus { margin-left: 0; margin-top: 1px; }
+  .adm-mstatus--ny::before { background: #E78F3C; }
+  .adm-table--q .adm-mcard { padding-top: 16px; padding-bottom: 16px; }
+  .adm-table--q .adm-mcard__main { gap: 5px; }
+}

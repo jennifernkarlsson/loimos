@@ -92,7 +92,8 @@ function AdminInquiries() {
                   <td className="adm-mcell">
                     <MobileCard start={q.date || q.receivedAt.slice(0, 10)} end={q.endDate} title={q.name}
                       badge={q.status === 'ny' ? <span className="adm-status adm-status--ny adm-new">Ny</span> : null}
-                      sub={<>{q.occasion} · {q.people} gäster{q.status !== 'ny' && <span className={'adm-mstatus adm-mstatus--' + q.status}>{statusText[q.status]}</span>}</>} />
+                      sub={q.occasion + ' · ' + q.people + ' gäster'}
+                      status={<span className={'adm-mstatus adm-mstatus--' + q.status}>{q.status === 'ny' ? 'Ny förfrågan' : statusText[q.status]}</span>} />
                   </td>
                   <td>{received(q.receivedAt)}</td>
                   <td><button type="button" className={'adm-name' + (q.status === 'ny' ? '' : ' adm-name--read')} aria-pressed={q.id === selId} onClick={(e) => { e.stopPropagation(); setSelId(q.id) }}>{q.name}</button></td>
