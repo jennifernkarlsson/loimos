@@ -1986,3 +1986,7 @@ a.adm-name--read { font-weight: 400; }
 .adm-table tr.is-cancelled:hover td { background: #ECE5DD; }
 .adm-cancelled { display: inline-flex; align-items: center; gap: 8px; font: 500 13px/18px var(--sans); letter-spacing: .02em; color: #6B5444; }
 .adm-cancelled .adm-check__ring { background: #6B5444; border-color: #6B5444; color: #fff; font-size: 12px; }
+/* Toppmenyn ligger alltid kvar överst; panelens rubrik fastnar precis under den */
+.adm-header { position: sticky; top: 0; z-index: 40; }
+.adm-panel__head { top: 96px; }
+@media (max-width: 760px) { .adm-header { position: static; } .adm-panel__head { top: 0; } }
