@@ -99,7 +99,7 @@ function AdminCalendar() {
             const hela = list.find((b) => b.type === 'forfragan')
             const isFree = free && free.includes(d)
             return (
-              <button type="button" key={d} aria-pressed={d === selDay} aria-label={`${toDate(d).getDate()} ${monthNames[toDate(d).getMonth()]}: ${hela ? hela.title : isFree ? 'ledig' : list.length ? list.length + (list.length === 1 ? ' bokning' : ' bokningar') : 'inga bokningar'}`} onClick={() => setPicked(d)}
+              <button type="button" key={d} aria-pressed={d === selDay} aria-label={`${toDate(d).getDate()} ${monthNames[toDate(d).getMonth()]}: ${hela ? hela.title : isFree ? 'ledig' : list.length ? list.length + (list.length === 1 ? ' bokning' : ' bokningar') : 'inga bokningar'}`} onClick={() => { setPicked(d); requestAnimationFrame(() => document.getElementById('dagens-bokningar')?.scrollIntoView({ behavior: 'smooth', block: 'start' })) }}
                 className={'adm-cal__day' + (hela ? ' is-hela' : '') + (isFree ? ' is-free' : '') + (d === today ? ' is-today' : '') + (d === selDay ? ' is-selected' : '')}>
                 <span className="adm-cal__num">{toDate(d).getDate()}</span>
                 <span className="adm-cal__items">
@@ -120,7 +120,7 @@ function AdminCalendar() {
         </div>
       </div>
 
-      <section className="adm-day" aria-live="polite">
+      <section className="adm-day" id="dagens-bokningar" aria-live="polite">
         <h2>{dayTitle}</h2>
         {dayList.length === 0 ? <p className="adm-empty">Inga bokningar den här dagen.</p> : (
           <div className="adm-table-wrap">

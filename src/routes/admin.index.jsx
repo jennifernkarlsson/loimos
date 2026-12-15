@@ -152,7 +152,7 @@ function AdminOverview() {
             {list.map((b) => (
               <tr key={b.id} className={(b.id === selId ? 'is-selected' : '') + (b.cancelled ? ' is-cancelled' : '')} onClick={() => go({ b: b.id })}>
                 <td>{when(b)}</td>
-                <td><Link to="/admin" search={(prev) => ({ ...prev, b: b.id })} className={'adm-name' + (b.isNew ? '' : ' adm-name--read')} onClick={(e) => e.stopPropagation()}>{b.name}</Link>{b.isNew && <span className="adm-status adm-status--ny adm-new">Ny</span>}</td>
+                <td><Link to="/admin" search={(prev) => ({ ...prev, b: b.id })} className={'adm-name' + (b.isNew ? '' : ' adm-name--read')} onClick={(e) => e.stopPropagation()}>{b.name}</Link>{b.isNew && <span className="adm-status adm-status--ny adm-new">Ny</span>}<span className="adm-id">{b.id}</span></td>
                 <td><span className={'adm-tag adm-tag--' + b.type}>{label(b)}</span></td>
                 <td className="r">{b.people}</td>
                 <td className="r">{b.total == null ? 'Offert' : num(b.total)}</td>
