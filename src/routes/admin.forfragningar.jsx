@@ -91,8 +91,8 @@ function AdminInquiries() {
                 <tr key={q.id} className={q.id === selId ? 'is-selected' : ''} onClick={() => setSelId(q.id)}>
                   <td className="adm-mcell">
                     <MobileCard start={q.date || q.receivedAt.slice(0, 10)} end={q.endDate} title={q.name}
-                      badge={<span className={'adm-status adm-status--' + q.status + ' adm-new'}>{statusText[q.status]}</span>}
-                      sub={[q.occasion, q.people + ' gäster'].join(' · ')} />
+                      badge={q.status === 'ny' ? <span className="adm-status adm-status--ny adm-new">Ny</span> : null}
+                      sub={<>{q.occasion} · {q.people} gäster{q.status !== 'ny' && <span className={'adm-mstatus adm-mstatus--' + q.status}>{statusText[q.status]}</span>}</>} />
                   </td>
                   <td>{received(q.receivedAt)}</td>
                   <td><button type="button" className={'adm-name' + (q.status === 'ny' ? '' : ' adm-name--read')} aria-pressed={q.id === selId} onClick={(e) => { e.stopPropagation(); setSelId(q.id) }}>{q.name}</button></td>
