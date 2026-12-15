@@ -1596,3 +1596,5 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .faq__item p a { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
 .faq__item p a:hover { color: #EFC395; }
 .faq { scroll-margin-top: 70px; }
+/* Hela Loimos på startsidan: mindre bild så att texten ryms på tre rader. */
+@media (min-width: 1101px) { .home-venue--hela { grid-template-columns: 38fr 62fr; } .home-venue--hela .garden-book__text { max-width: none; } }

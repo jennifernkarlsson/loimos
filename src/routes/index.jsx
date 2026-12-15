@@ -86,14 +86,14 @@ function Home() {
         </section>
 
         {/* Hela Loimos (Figma: Startsida – förslag B2): samma panel som "Boka bastu", före kartan. */}
-        <section className="garden-book pkg-panel home-venue" aria-labelledby="hela-loimos">
+        <section className="garden-book pkg-panel home-venue home-venue--hela" aria-labelledby="hela-loimos">
           <img className="garden-book__img" src="/images/kort-hela-loimos.jpg" alt="Långbordsmiddag under ljusslingor i en skog" />
           <div className="garden-book__panel">
             <div className="garden-book__blur" style={{ backgroundImage: "url('/images/kort-hela-loimos.jpg')" }} aria-hidden="true" />
             <div className="garden-book__text">
               <p className="garden-book__eyebrow">Hela Loimos</p>
               <h2 id="hela-loimos">Boka hela gården</h2>
-              <p className="pkg-panel__summary">Hela Loimos blir ert för en dag eller en helg, med loge, bastu, strand och boende. Fira bröllop under öppen himmel, eller samla arbetslaget kring möten, vildmat och havsluft.</p>
+              <p className="pkg-panel__summary">Hela Loimos blir ert för en dag eller helg, från logen och bastun till stranden och boendet. Fira bröllop under öppen himmel eller samla arbetslaget kring möten, vildmat och havsluft.</p>
               <div className="pkg-panel__book">
                 <p className="pkg-panel__price">Pris på förfrågan</p>
                 <p>Svar inom två dagar</p>
