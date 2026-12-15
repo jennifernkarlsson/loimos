@@ -111,10 +111,10 @@ function AdminInquiries() {
           </section>
 
           <div className="adm-panel__actions">
-            <a className="adm-btn adm-btn--primary" href={`mailto:${sel.email}?subject=${encodeURIComponent('Er förfrågan till Loimos')}`}>Svara {firstNames(sel.name)}</a>
+            {sel.status !== 'bokad' && <button type="button" className="adm-btn adm-btn--primary" onClick={() => mark('bokad')}>Markera som bokad</button>}
+            <a className="adm-btn" href={`mailto:${sel.email}?subject=${encodeURIComponent('Er förfrågan till Loimos')}`}>Svara {firstNames(sel.name)}</a>
             {sel.date && <Link className="adm-btn" to="/admin/kalender" search={{ m: sel.date.slice(0, 7) }}>Visa datumen i kalendern</Link>}
             {sel.status === 'ny' && <button type="button" className="adm-textlink" onClick={() => mark('besvarad')}>Markera som besvarad</button>}
-            {sel.status === 'besvarad' && <button type="button" className="adm-textlink" onClick={() => mark('bokad')}>Markera som bokad</button>}
           </div>
         </aside>
       )}

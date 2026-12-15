@@ -1731,3 +1731,4 @@ button.adm-name { background: none; border: 0; padding: 0; font: 500 14px/20px v
 a.adm-cal__hela { text-decoration: none; }
 a.adm-cal__hela:hover { text-decoration: underline; }
 .adm-cal__day.is-hela:has(a:hover) { background: #4A2F22; }
+button.adm-btn { width: 100%; cursor: pointer; }
