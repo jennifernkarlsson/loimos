@@ -2162,3 +2162,23 @@ a.adm-name--read { font-weight: 400; }
   .adm .adm-btn--dark:hover { background: #2A1F17; color: #FAF1E8; }
   .adm .adm-pay:hover, .adm .adm-round:hover { background: #fff; color: #2A1F17; }
 }
+/* Mobil: inga hover-effekter alls i admin */
+@media (max-width: 768px) {
+  .adm .adm-table tbody tr:hover { background: transparent; }
+  .adm .adm-table tbody tr.is-selected:hover { background: #FDF9F4; }
+  .adm .adm-table tbody tr.is-cancelled:hover { background: #FAF8F5; }
+  .adm a:hover, .adm button:hover { text-decoration: inherit; }
+  .adm .adm-name:hover, .adm .adm-textlink:hover, .adm .adm-cancel:hover, .adm a.adm-dot:hover, .adm .adm-footer a:hover, .adm .adm-kv a:hover, .adm a.adm-cal__hela:hover { text-decoration: none; }
+  .adm .adm-textlink:hover { text-decoration: underline; }
+  .adm .adm-nav__link:hover, .adm .adm-nav__site:hover, .adm .adm-footer a:hover { color: #2A1F17; }
+  .adm .adm-nav__link[data-status="active"]:hover { color: #704032; }
+  .adm .adm-cal__day:hover { background: #fff; }
+  .adm .adm-cal__day.is-free:hover { background: #EEF4EA; }
+  .adm .adm-cal__day.is-hela:hover { background: #3D261B; }
+  .adm .adm-tab:hover { color: #6B5444; }
+  .adm .adm-check:hover .adm-check__ring { border-color: #B9AA9C; }
+  .adm .adm-check:hover .adm-check__rest { display: inline; }
+  .adm .adm-check:hover .adm-check__hover { display: none; }
+  .adm .adm-check.is-paid:hover .adm-check__ring { border-color: #4F7A4A; }
+  .adm .adm-search:focus-within { border-color: #E6DED4; }
+}
