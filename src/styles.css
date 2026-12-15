@@ -1954,3 +1954,9 @@ button.adm-btn:not(.adm-btn--primary):not(.adm-btn--dark) { background: #fff; } 
   .adm-filters:has(.adm-search) .adm-search { grid-column: 1 / -1; }
   .adm-main > .adm-top:has(.adm-info) { grid-template-columns: 1fr; }
 }
+/* Inforutan: två lika breda delar med innehållet centrerat */
+.adm-main > .adm-top:has(.adm-info) .adm-info { padding: 16px 0; }
+.adm-main > .adm-top:has(.adm-info) .adm-info__part { flex: 1 1 0; justify-items: center; text-align: center; padding: 0 20px; }
+.adm-main > .adm-top:has(.adm-info) .adm-info__part + .adm-info__part { padding-left: 20px; }
+.adm-main > .adm-top:has(.adm-info) .adm-info__value { justify-content: center; }
+.adm-main > .adm-top:has(.adm-info) .adm-info__part { min-width: 0; } .adm-main > .adm-top:has(.adm-info) .adm-info__value { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
