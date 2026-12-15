@@ -88,7 +88,9 @@ function AdminOverview() {
   const revenue = activeMonth.reduce((s, b) => s + (b.total || 0), 0)
   const monthName = (k) => monthNames[Number(k.slice(5)) - 1]
   const nd = nextDay && toDate(nextDay)
-  const names = [...new Set(nextList.map(shortName))].join(', ')
+  // Får inte bryta raden: blir det för långt visas första + "och N till".
+  const uniq = [...new Set(nextList.map(shortName))]
+  const names = uniq.join(', ').length <= 24 ? uniq.join(', ') : uniq[0] + ' och ' + (uniq.length - 1) + ' till'
 
   const table = (
     <>
