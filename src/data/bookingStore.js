@@ -60,3 +60,15 @@ export function allInquiries() {
   }))
   return [...fromForm, ...exampleInquiries].map((q) => ({ ...q, status: status[q.id] || q.status })).sort((a, b) => b.receivedAt.localeCompare(a.receivedAt))
 }
+
+// Betald-status som Jennie markerar i admin sparas i localStorage.
+const PKEY = 'loimos-betald'
+export function setPaid(id, paid) {
+  let all = {}
+  try { all = JSON.parse(localStorage.getItem(PKEY)) || {} } catch { /* tomt */ }
+  all[id] = paid
+  try { localStorage.setItem(PKEY, JSON.stringify(all)) } catch { /* minnet räcker */ }
+}
+export function paidOverrides() {
+  try { return JSON.parse(localStorage.getItem(PKEY)) || {} } catch { return {} }
+}

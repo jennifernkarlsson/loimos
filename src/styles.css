@@ -1736,3 +1736,10 @@ button.adm-btn { width: 100%; cursor: pointer; }
 .adm-tabs { border-bottom: 0; box-shadow: inset 0 -1px 0 #D9BFAE; overflow-y: hidden; }
 .adm-tab { margin-bottom: 0; }
 .adm-table--q { min-width: 0; }
+.adm-split .adm-table { min-width: 0; }
+.adm-split .adm-table:not(.adm-table--q) :is(th, td):first-child { width: 160px; }
+.adm-split .adm-table:not(.adm-table--q) :is(th, td):nth-child(3) { width: auto; }
+.adm-split .adm-table:not(.adm-table--q) :is(th, td):nth-child(4) { width: 56px; }
+.adm-split .adm-table:not(.adm-table--q) :is(th, td):nth-child(5) { width: 96px; }
+.adm-split .adm-table:not(.adm-table--q) :is(th, td):last-child { width: 88px; }
+a.adm-panel__close { text-decoration: none; }

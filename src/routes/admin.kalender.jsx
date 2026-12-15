@@ -76,7 +76,7 @@ function AdminCalendar() {
             return (
               <div key={d} className={'adm-cal__day' + (hela ? ' is-hela' : '') + (isFree ? ' is-free' : '') + (d === today ? ' is-today' : '')} role="gridcell">
                 <span className="adm-cal__num">{toDate(d).getDate()}</span>
-                {hela ? <Link to="/admin/bokning/$bookingId" params={{ bookingId: hela.id }} className="adm-cal__hela">{hela.title} →</Link>
+                {hela ? <Link to="/admin" search={{ b: hela.id }} className="adm-cal__hela">{hela.title} →</Link>
                   : isFree ? <span className="adm-cal__free">Ledig</span>
                   : types.map(([k, l]) => {
                     const n = list.filter((b) => b.type === k).length
