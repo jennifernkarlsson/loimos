@@ -1887,3 +1887,6 @@ button.adm-name--read { font-weight: 400; }
 .adm-cal__day .adm-tag { font-size: 11px; line-height: 15px; padding: 2px 7px; }
 .adm-cal__more { font-size: 11px; line-height: 14px; }
 .adm-cal__day > * { flex-shrink: 0; } .adm-cal__day { padding-top: 7px; padding-bottom: 6px; }
+.adm-cal__nav { gap: 8px; }
+.adm-round { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #fff; border: 1px solid #E6DED4; color: #2A1F17; text-decoration: none; padding: 0 !important; }
+.adm-round:hover { border-color: #2A1F17; }

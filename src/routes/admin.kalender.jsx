@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { allBookings } from '../data/bookingStore'
 import { monthNames, toDate, iso, daysBetween } from '../data/adminDates'
 import { AdminTitle, todayText } from '../components/AdminParts'
@@ -29,6 +29,7 @@ const shift = (m, n) => { const d = toDate(m + '-01'); d.setMonth(d.getMonth() +
 
 function AdminCalendar() {
   const { m } = Route.useSearch()
+  const navigate = useNavigate()
   const bookings = useMemo(() => allBookings().filter((b) => b.date), [])
   const today = iso(new Date())
   const next = bookings.filter((b) => b.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0]
@@ -63,12 +64,18 @@ function AdminCalendar() {
   return (
     <>
       <div className="adm-top">
-        <AdminTitle eyebrow={todayText()} title={title}>Välj en dag för att se dagens bokningar.</AdminTitle>
-        <nav className="adm-cal__nav" aria-label="Byt månad">
-          <Link to="/admin/kalender" search={{ m: shift(month, -1) }} aria-label="Föregående månad">←</Link>
-          <span className="adm-cal__month">{title}</span>
-          <Link to="/admin/kalender" search={{ m: shift(month, 1) }} aria-label="Nästa månad">→</Link>
-        </nav>
+        <AdminTitle eyebrow={todayText()} title="Kalender">Välj en dag för att se dagens bokningar.</AdminTitle>
+        <div className="adm-cal__nav">
+          <Link to="/admin/kalender" search={{ m: shift(month, -1) }} className="adm-round" aria-label="Föregående månad">←</Link>
+          <label className="adm-select"><span className="sr-only">Månad</span>
+            <select value={month} onChange={(e) => navigate({ to: '/admin/kalender', search: { m: e.target.value } })}>
+              {Array.from({ length: 25 }, (_, i) => shift(today.slice(0, 7), i - 6)).concat(month).filter((k, i, a) => a.indexOf(k) === i).sort().map((k) => (
+                <option key={k} value={k}>{monthNames[Number(k.slice(5)) - 1].charAt(0).toUpperCase() + monthNames[Number(k.slice(5)) - 1].slice(1)} {k.slice(0, 4)}</option>
+              ))}
+            </select>
+          </label>
+          <Link to="/admin/kalender" search={{ m: shift(month, 1) }} className="adm-round" aria-label="Nästa månad">→</Link>
+        </div>
       </div>
 
 
