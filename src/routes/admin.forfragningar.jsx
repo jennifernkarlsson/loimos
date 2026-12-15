@@ -73,7 +73,7 @@ function AdminInquiries() {
                   <td>{q.occasion}</td>
                   <td>{q.date ? rangeText(q.date, q.endDate) : q.period || '–'}</td>
                   <td className="r">{q.people}</td>
-                  <td>{q.status === 'ny' ? <span className="adm-unpaid">Ny</span> : <span className="adm-paid">{statusText[q.status]}</span>}</td>
+                  <td><span className={'adm-status adm-status--' + q.status}>{statusText[q.status]}</span></td>
                 </tr>
               ))}
             </tbody>

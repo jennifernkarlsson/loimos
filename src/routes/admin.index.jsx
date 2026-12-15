@@ -144,9 +144,12 @@ function AdminOverview() {
                 <td className="r">{b.people}</td>
                 <td className="r">{b.total == null ? 'Offert' : num(b.total)}</td>
                 <td>
-                  {b.paid
-                    ? <span className="adm-paid">Betald</span>
-                    : <button type="button" className="adm-pay" onClick={(e) => { e.stopPropagation(); markPaid(b, true) }} aria-label={'Markera ' + b.name + ' som betald'}>Markera betald</button>}
+                  <button type="button" className={'adm-check' + (b.paid ? ' is-paid' : '')} aria-pressed={b.paid}
+                    aria-label={b.paid ? b.name + ' är betald. Klicka för att ångra.' : 'Markera ' + b.name + ' som betald'}
+                    onClick={(e) => { e.stopPropagation(); markPaid(b, !b.paid) }}>
+                    <span className="adm-check__ring" aria-hidden="true">{b.paid ? '✓' : ''}</span>
+                    {b.paid ? <span>Betald</span> : <><span className="adm-check__rest">Obetald</span><span className="adm-check__hover">Markera betald</span></>}
+                  </button>
                 </td>
               </tr>
             ))}
