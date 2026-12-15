@@ -31,7 +31,7 @@ export function MobileCard({ start, end, title, badge, sub }) {
     <div className="adm-mcard">
       <span className="adm-mcard__date" aria-hidden="true">
         <small>{wd[a.getDay()]}</small>
-        <b>{e ? `${a.getDate()}–${e.getDate()}` : a.getDate()}</b>
+        <b>{e ? <>{a.getDate()}<i className="adm-mcard__dash">–</i>{e.getDate()}</> : a.getDate()}</b>
         <small>{mon[(e || a).getMonth()]}</small>
       </span>
       <span className="adm-mcard__main">
