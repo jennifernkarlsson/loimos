@@ -1896,3 +1896,6 @@ button.adm-name--read { font-weight: 400; }
 .adm-cal__items > * { max-width: 100%; }
 .adm-cal__num { line-height: 19px; }
 .adm-cal__hela, .adm-cal__free { line-height: 19px; }
+/* Kalender: samma avstånd som övriga adminsidor, menyerna i linje med underrubriken */
+.adm-main:has(.adm-cal) { padding-top: 48px; gap: 32px; }
+.adm-main:has(.adm-cal) .adm-top { align-items: flex-end; }
