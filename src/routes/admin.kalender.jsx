@@ -51,7 +51,7 @@ function AdminCalendar() {
   return (
     <>
       <div className="adm-top">
-        <AdminTitle eyebrow={todayText()} title={title}>Klicka på en etikett för att se bokningarna. Gröna dagar är lediga för hela Loimos.</AdminTitle>
+        <AdminTitle eyebrow={todayText()} title={title}>Klicka på en etikett för att se bokningarna.</AdminTitle>
         <nav className="adm-cal__nav" aria-label="Byt månad">
           <Link to="/admin/kalender" search={{ m: shift(month, -1) }} aria-label="Föregående månad">←</Link>
           <span className="adm-cal__month">{title}</span>
