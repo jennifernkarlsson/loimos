@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { allBookings, allInquiries, setInquiryStatus } from '../data/bookingStore'
 import { rangeText, daysBetween, monthNames } from '../data/adminDates'
+import { AdminTitle, todayText } from '../components/AdminParts'
 
 export const Route = createFileRoute('/admin/forfragningar')({
   component: AdminInquiries,
@@ -28,7 +29,8 @@ function AdminInquiries() {
   const all = useMemo(() => allInquiries(), [version])
   const bookings = useMemo(() => allBookings().filter((b) => b.date), [])
   const [tab, setTab] = useState('ny')
-  const list = all.filter((q) => tab === 'alla' || q.status === tab)
+  const [q, setQ] = useState('')
+  const list = all.filter((x) => tab === 'alla' || x.status === tab).filter((x) => !q.trim() || (x.name + ' ' + x.occasion).toLowerCase().includes(q.trim().toLowerCase()))
   const [selId, setSelId] = useState(() => (all.find((q) => q.status === 'ny') || all[0])?.id)
   const sel = all.find((q) => q.id === selId)
   const nya = all.filter((q) => q.status === 'ny').length
@@ -45,13 +47,19 @@ function AdminInquiries() {
     <div className="adm-split">
       <div className="adm-split__main">
         <div className="adm-top">
-          <div className="adm-cal__head">
-            <h1>Förfrågningar</h1>
-            <p><b className="adm-unpaid">{nya} nya</b> · {all.length} totalt</p>
-          </div>
+          <AdminTitle eyebrow={todayText()} title="Förfrågningar">{nya} nya av {all.length}. Välj en förfrågan för att svara eller markera den som bokad.</AdminTitle>
         </div>
-        <div className="adm-tabs" role="group" aria-label="Filtrera på status">
-          {tabs.map(([k, l]) => <button key={k} type="button" className={'adm-tab' + (tab === k ? ' is-active' : '')} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}
+        <div className="adm-filters">
+          <label className="adm-search">
+            <span className="sr-only">Sök</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
+            <input type="search" placeholder="Sök namn eller arrangemang" value={q} onChange={(e) => setQ(e.target.value)} />
+          </label>
+          <label className="adm-select"><span className="sr-only">Status</span>
+            <select value={tab} onChange={(e) => setTab(e.target.value)}>
+              {tabs.map(([k, l]) => <option key={k} value={k}>{k === 'alla' ? 'Alla statusar' : l}</option>)}
+            </select>
+          </label>
         </div>
         <div className="adm-table-wrap">
           <table className="adm-table adm-table--q">

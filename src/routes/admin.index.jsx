@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { allBookings, paidOverrides, setPaid } from '../data/bookingStore'
-import { rangeText } from '../data/adminDates'
+import { rangeText, monthNames, dayShort, toDate } from '../data/adminDates'
 import { typeLabels } from '../data/loimos'
+import { AdminTitle, todayText } from '../components/AdminParts'
 
 export const Route = createFileRoute('/admin/')({
   component: AdminOverview,
@@ -10,21 +11,17 @@ export const Route = createFileRoute('/admin/')({
   head: () => ({ meta: [{ title: 'Bokningar · Loimos admin' }] }),
 })
 
-const tabs = [['alla', 'Alla'], ['bastu', 'Bastu'], ['paket', 'Paket'], ['event', 'Event'], ['camping', 'Camping'], ['forfragan', 'Hela Loimos']]
-const monthNames = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december']
-const dayNames = ['Sön', 'Mån', 'Tis', 'Ons', 'Tor', 'Fre', 'Lör']
-
-const d = (iso) => new Date(iso + 'T12:00:00')
+const types = [['bastu', 'Bastu'], ['paket', 'Paket'], ['event', 'Event'], ['camping', 'Camping'], ['forfragan', 'Hela Loimos']]
 const num = (n) => n.toLocaleString('sv-SE') + ' kr'
 
 function when(b) {
-  const a = d(b.date)
+  const a = toDate(b.date)
   const m = monthNames[a.getMonth()].slice(0, 3)
   if (b.endDate && b.endDate !== b.date) {
-    const e = d(b.endDate)
-    return `${dayNames[a.getDay()]} ${a.getDate()}–${dayNames[e.getDay()].toLowerCase()} ${e.getDate()} ${monthNames[e.getMonth()].slice(0, 3)}`
+    const e = toDate(b.endDate)
+    return `${dayShort[a.getDay()]} ${a.getDate()}–${dayShort[e.getDay()].toLowerCase()} ${e.getDate()} ${monthNames[e.getMonth()].slice(0, 3)}`
   }
-  return `${dayNames[a.getDay()]} ${a.getDate()} ${m}` + (b.time ? ', ' + b.time : '')
+  return `${dayShort[a.getDay()]} ${a.getDate()} ${m}` + (b.time ? ', ' + b.time : '')
 }
 
 // "Bastu · delad bastu" → "Delad bastu"
@@ -32,10 +29,13 @@ function label(b) {
   const t = b.title.includes(' · ') ? b.title.split(' · ').slice(1).join(' · ') : b.title
   return t.charAt(0).toUpperCase() + t.slice(1)
 }
+// Kort namn till "Nästa gäster": "tältplats" i stället för "Tältplats, 2 nätter".
+const shortName = (b) => (b.type === 'camping' ? 'tältplats' : label(b).split(',')[0].toLowerCase())
 
 // Utan klockslag (camping, förfrågan) sorteras de efter dagens bokningar med tid.
 const key = (b) => b.date + (b.time || '16:00')
 const monthKey = (iso) => iso.slice(0, 7)
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1)
 
 function AdminOverview() {
   const { typ, b: selId } = Route.useSearch()
@@ -47,52 +47,87 @@ function AdminOverview() {
   }, [version])
   const sel = bookings.find((b) => b.id === selId)
   const go = (search) => navigate({ to: '/admin', search: (prev) => ({ ...prev, ...search }) })
-  const markPaid = (v) => { setPaid(sel.id, v); setVersion((x) => x + 1) }
+
+  // Markera betald, med en ruta där man kan ångra i några sekunder.
+  const [toast, setToast] = useState(null)
+  const markPaid = (b, v) => {
+    setPaid(b.id, v)
+    setVersion((x) => x + 1)
+    setToast(v ? { id: b.id, name: b.name } : null)
+  }
+  useEffect(() => {
+    if (!toast) return
+    const t = setTimeout(() => setToast(null), 6000)
+    return () => clearTimeout(t)
+  }, [toast])
+
   const today = new Date().toISOString().slice(0, 10)
   const upcoming = bookings.filter((b) => b.date >= today).sort((a, b) => key(a).localeCompare(key(b)))
-  const next = upcoming[0]
+  const nextDay = upcoming[0]?.date
+  const nextList = upcoming.filter((b) => b.date === nextDay)
 
   const months = [...new Set(bookings.map((b) => monthKey(b.date)))].sort()
-  const [month, setMonth] = useState(sel ? monthKey(sel.date) : next ? monthKey(next.date) : months[0])
+  const [month, setMonth] = useState(sel ? monthKey(sel.date) : nextDay ? monthKey(nextDay) : months[0])
+  const [q, setQ] = useState('')
+  const [status, setStatus] = useState('alla')
   const tab = typ || 'alla'
 
   const inMonth = bookings.filter((b) => monthKey(b.date) === month)
-  const list = inMonth.filter((b) => tab === 'alla' || b.type === tab).sort((a, b) => key(a).localeCompare(key(b)))
+  const query = q.trim().toLowerCase()
+  const list = (query ? bookings : inMonth)
+    .filter((b) => tab === 'alla' || b.type === tab)
+    .filter((b) => status === 'alla' || (status === 'betald') === b.paid)
+    .filter((b) => !query || (b.name + ' ' + b.id).toLowerCase().includes(query))
+    .sort((a, b) => key(a).localeCompare(key(b)))
   const revenue = inMonth.reduce((s, b) => s + (b.total || 0), 0)
   const monthName = (k) => monthNames[Number(k.slice(5)) - 1]
+  const nd = nextDay && toDate(nextDay)
+  const names = [...new Set(nextList.map(shortName))].join(', ')
 
   const table = (
     <>
       <div className="adm-top">
-        <h1>Bokningar</h1>
-        <div className="adm-stats">
-          <div className="adm-stat">
-            <span className="adm-stat__label">Omsättning {monthName(month)}</span>
-            <span className="adm-stat__value">{num(revenue)}</span>
+        <AdminTitle eyebrow={todayText()} title="Bokningar">Välj en bokning för att se detaljer, mejla gästen eller markera den som betald.</AdminTitle>
+        <div className="adm-info">
+          <div className="adm-info__part">
+            <span className="adm-info__label">Omsättning {monthName(month)}</span>
+            <span className="adm-info__value adm-info__value--big">{num(revenue)}</span>
+            <span className="adm-info__sub">{inMonth.length} {inMonth.length === 1 ? 'bokning' : 'bokningar'}</span>
           </div>
-          {next && (
-            <>
-              <span className="adm-stats__line" aria-hidden="true" />
-              <div className="adm-stat">
-                <span className="adm-stat__label">Nästa gäst</span>
-                <span className="adm-stat__value">{when({ date: next.date }).replace(/,.*/, '')} · {next.name}</span>
-              </div>
-            </>
+          {nd && (
+            <div className="adm-info__part">
+              <span className="adm-info__label">Nästa gäster · {dayShort[nd.getDay()].toLowerCase()} {nd.getDate()} {monthNames[nd.getMonth()].slice(0, 3)}</span>
+              <span className="adm-info__value">{cap(names)}</span>
+              <span className="adm-info__sub">{nextList.reduce((s, b) => s + b.people, 0)} personer</span>
+            </div>
           )}
-          <label className="adm-month">
-            <span className="sr-only">Välj månad</span>
-            <select value={month} onChange={(e) => setMonth(e.target.value)}>
-              {months.map((k) => <option key={k} value={k}>{monthName(k).charAt(0).toUpperCase() + monthName(k).slice(1)} {k.slice(0, 4)}</option>)}
-            </select>
-          </label>
         </div>
       </div>
 
-      <div className="adm-tabs" role="group" aria-label="Filtrera på typ">
-        {tabs.map(([k, l]) => (
-          <button key={k} type="button" className={'adm-tab' + (tab === k ? ' is-active' : '')} aria-pressed={tab === k}
-            onClick={() => go({ typ: k === 'alla' ? undefined : k })}>{l}</button>
-        ))}
+      <div className="adm-filters">
+        <label className="adm-search">
+          <span className="sr-only">Sök</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
+          <input type="search" placeholder="Sök namn eller bokningsnummer" value={q} onChange={(e) => setQ(e.target.value)} />
+        </label>
+        <label className="adm-select"><span className="sr-only">Månad</span>
+          <select value={month} onChange={(e) => setMonth(e.target.value)}>
+            {months.map((k) => <option key={k} value={k}>{cap(monthName(k))} {k.slice(0, 4)}</option>)}
+          </select>
+        </label>
+        <label className="adm-select"><span className="sr-only">Typ</span>
+          <select value={tab} onChange={(e) => go({ typ: e.target.value === 'alla' ? undefined : e.target.value })}>
+            <option value="alla">Alla typer</option>
+            {types.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+          </select>
+        </label>
+        <label className="adm-select"><span className="sr-only">Status</span>
+          <select value={status} onChange={(e) => setStatus(e.target.value)}>
+            <option value="alla">Alla statusar</option>
+            <option value="obetald">Obetalda</option>
+            <option value="betald">Betalda</option>
+          </select>
+        </label>
       </div>
 
       <div className="adm-table-wrap">
@@ -108,13 +143,24 @@ function AdminOverview() {
                 <td><span className={'adm-tag adm-tag--' + b.type}>{label(b)}</span></td>
                 <td className="r">{b.people}</td>
                 <td className="r">{b.total == null ? 'Offert' : num(b.total)}</td>
-                <td>{b.paid ? <span className="adm-paid">Betald</span> : <span className="adm-unpaid">Obetald</span>}</td>
+                <td>
+                  {b.paid
+                    ? <span className="adm-paid">Betald</span>
+                    : <button type="button" className="adm-pay" onClick={(e) => { e.stopPropagation(); markPaid(b, true) }} aria-label={'Markera ' + b.name + ' som betald'}>Markera betald</button>}
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
-        {list.length === 0 && <p className="adm-empty">Inga bokningar den här månaden.</p>}
+        {list.length === 0 && <p className="adm-empty">Inga bokningar matchar.</p>}
       </div>
+
+      {toast && (
+        <div className="adm-toast" role="status">
+          <span>{toast.name} är markerad som betald</span>
+          <button type="button" onClick={() => { const b = bookings.find((x) => x.id === toast.id); if (b) markPaid(b, false) }}>Ångra</button>
+        </div>
+      )}
     </>
   )
 
@@ -126,13 +172,13 @@ function AdminOverview() {
       <aside className="adm-panel" aria-label={'Bokning ' + sel.id}>
         <div className="adm-panel__head">
           <div>
-            <span className="adm-stat__label">Bokning {sel.id} · {sel.paid ? 'Betald' : 'Obetald'}</span>
+            <span className="adm-info__label">Bokning {sel.id} · {sel.paid ? 'Betald' : 'Obetald'}</span>
             <h2>{sel.name}</h2>
           </div>
           <Link to="/admin" search={(prev) => ({ ...prev, b: undefined })} className="adm-panel__close" aria-label="Stäng">✕</Link>
         </div>
         <section className="adm-kv">
-          <h3 className="adm-stat__label">Bokning</h3>
+          <h3 className="adm-info__label">Bokning</h3>
           <dl>
             <dt>Typ</dt><dd><span className={'adm-tag adm-tag--' + sel.type}>{typeLabels[sel.type]}</span></dd>
             <dt>Vad</dt><dd>{label(sel)}</dd>
@@ -144,17 +190,17 @@ function AdminOverview() {
           </dl>
         </section>
         <section className="adm-kv">
-          <h3 className="adm-stat__label">Kontakt</h3>
+          <h3 className="adm-info__label">Kontakt</h3>
           <dl>
             <dt>E-post</dt><dd><a href={'mailto:' + sel.email}>{sel.email}</a></dd>
             {sel.phone && <><dt>Telefon</dt><dd><a href={'tel:' + sel.phone.replace(/[\s-]/g, '')}>{sel.phone}</a></dd></>}
           </dl>
         </section>
         <div className="adm-panel__actions">
-          {!sel.paid && <button type="button" className="adm-btn adm-btn--primary" onClick={() => markPaid(true)}>Markera som betald</button>}
+          {!sel.paid && <button type="button" className="adm-btn adm-btn--primary" onClick={() => markPaid(sel, true)}>Markera som betald</button>}
           <a className="adm-btn" href={`mailto:${sel.email}?subject=${encodeURIComponent('Din bokning på Loimos')}`}>Mejla {first}</a>
           <Link className="adm-btn" to="/admin/kalender" search={{ m: sel.date.slice(0, 7) }}>Visa i kalendern</Link>
-          {sel.paid && <button type="button" className="adm-textlink" onClick={() => markPaid(false)}>Ångra betald</button>}
+          {sel.paid && <button type="button" className="adm-textlink" onClick={() => markPaid(sel, false)}>Ångra betald</button>}
         </div>
       </aside>
     </div>

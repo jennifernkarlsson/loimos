@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { allBookings } from '../data/bookingStore'
 import { monthNames, toDate, iso, daysBetween } from '../data/adminDates'
+import { AdminTitle, todayText } from '../components/AdminParts'
 
 export const Route = createFileRoute('/admin/kalender')({
   component: AdminCalendar,
@@ -50,10 +51,7 @@ function AdminCalendar() {
   return (
     <>
       <div className="adm-top">
-        <div className="adm-cal__head">
-          <h1>{title}</h1>
-          <p>{free ? `Ledig helg för hela Loimos: ${toDate(free[0]).getDate()}–${toDate(free[1]).getDate()} ${monthNames[first.getMonth()]}` : 'Ingen helt ledig helg den här månaden'}</p>
-        </div>
+        <AdminTitle eyebrow={todayText()} title={title}>{free ? `Ledig helg för hela Loimos: ${toDate(free[0]).getDate()}–${toDate(free[1]).getDate()} ${monthNames[first.getMonth()]}.` : 'Ingen helt ledig helg den här månaden.'} Klicka på en etikett för att se bokningarna.</AdminTitle>
         <nav className="adm-cal__nav" aria-label="Byt månad">
           <Link to="/admin/kalender" search={{ m: shift(month, -1) }} aria-label="Föregående månad">←</Link>
           <span className="adm-cal__month">{title}</span>
