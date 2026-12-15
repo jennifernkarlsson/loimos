@@ -2009,3 +2009,4 @@ a.adm-name--read { font-weight: 400; }
 .adm-id { display: block; margin-top: 2px; font: 400 12px/16px var(--sans); letter-spacing: .04em; color: #7A6A5C; }
 /* Kalender: dagens lista hamnar under den låsta toppmenyn */
 .adm-day { scroll-margin-top: 120px; }
+.adm-panel > .adm-panel__actions { border-top: 0; padding-top: 0; }
