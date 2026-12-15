@@ -43,8 +43,18 @@ export function saveBooking(data) {
 }
 
 export function allBookings() {
-  return [...readSaved(), ...exampleBookings].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  const base = [...readSaved(), ...exampleBookings]
+  // Förfrågningar som markerats som bokade blir bokningar (om de har datum och inte redan finns).
+  const ids = new Set(base.map((b) => b.id))
+  const booked = allInquiries().filter((q) => q.status === 'bokad' && q.date && !ids.has(q.id)).map((q) => ({
+    id: q.id, type: 'forfragan', title: 'Hela Loimos · ' + q.occasion, date: q.date, endDate: q.endDate, time: '',
+    people: q.people, total: null, paid: false, name: q.name, email: q.email, phone: q.phone, message: q.message, createdAt: q.receivedAt,
+  }))
+  return [...base, ...booked].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 }
+
+// Säger till admin-menyn att räkna om sina siffror.
+const ping = () => { try { window.dispatchEvent(new Event('loimos-admin')) } catch { /* ingen webbläsare */ } }
 
 export function getBooking(id) {
   return allBookings().find((b) => b.id === id)
@@ -63,6 +73,7 @@ function readStatus() {
 export function setInquiryStatus(id, status) {
   const all = { ...readStatus(), [id]: status }
   try { localStorage.setItem(SKEY, JSON.stringify(all)) } catch { /* minnet räcker */ }
+  ping()
 }
 export function allInquiries() {
   const status = readStatus()
@@ -80,6 +91,7 @@ export function setPaid(id, paid) {
   try { all = JSON.parse(localStorage.getItem(PKEY)) || {} } catch { /* tomt */ }
   all[id] = paid
   try { localStorage.setItem(PKEY, JSON.stringify(all)) } catch { /* minnet räcker */ }
+  ping()
 }
 export function paidOverrides() {
   try { return JSON.parse(localStorage.getItem(PKEY)) || {} } catch { return {} }

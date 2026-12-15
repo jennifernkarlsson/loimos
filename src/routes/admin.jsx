@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { createFileRoute, Link, Outlet } from '@tanstack/react-router'
 import { allBookings, allInquiries } from '../data/bookingStore'
 
@@ -17,9 +17,15 @@ function Badge({ n, label }) {
 }
 
 function AdminLayout() {
-  const bookings = useMemo(() => allBookings(), [])
+  const [tick, setTick] = useState(0)
+  useEffect(() => {
+    const on = () => setTick((t) => t + 1)
+    window.addEventListener('loimos-admin', on)
+    return () => window.removeEventListener('loimos-admin', on)
+  }, [])
+  const bookings = useMemo(() => allBookings(), [tick])
   const nyaBokningar = bookings.filter((b) => b.type !== 'forfragan' && isNew(b)).length
-  const forfragningar = useMemo(() => allInquiries().filter((q) => q.status === 'ny').length, [])
+  const forfragningar = useMemo(() => allInquiries().filter((q) => q.status === 'ny').length, [tick])
 
   return (
     <div className="adm">

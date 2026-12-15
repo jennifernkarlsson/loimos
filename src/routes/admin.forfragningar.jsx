@@ -28,7 +28,7 @@ function AdminInquiries() {
   const [version, setVersion] = useState(0)
   const all = useMemo(() => allInquiries(), [version])
   const bookings = useMemo(() => allBookings().filter((b) => b.date), [])
-  const [tab, setTab] = useState('ny')
+  const [tab, setTab] = useState('alla')
   const [q, setQ] = useState('')
   const [month, setMonth] = useState('alla')
   const [occ, setOcc] = useState('alla')
