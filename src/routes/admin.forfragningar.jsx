@@ -47,7 +47,7 @@ function AdminInquiries() {
     <div className="adm-split">
       <div className="adm-split__main">
         <div className="adm-top">
-          <AdminTitle eyebrow={todayText()} title="Förfrågningar">{nya} nya av {all.length}. Välj en förfrågan för att svara eller markera den som bokad.</AdminTitle>
+          <AdminTitle eyebrow={todayText()} title="Förfrågningar">Välj en förfrågan för att svara eller markera den som bokad.</AdminTitle>
         </div>
         <div className="adm-filters">
           <label className="adm-search">
