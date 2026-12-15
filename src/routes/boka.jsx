@@ -254,7 +254,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
         <div className="page-hero">
           <SiteHeader variant="over" />
           <div className="page-hero__inner"><div className="page-hero__text">
-            <p className="eyebrow eyebrow--orange">Boka</p>
+            <p className="eyebrow eyebrow--orange">{{ bastu: 'Bastuträdgård', paket: 'Upplevelsepaket', event: 'Event', camping: 'Camping' }[typ] || 'Boka'}</p>
             <div><h1>{hero.title}</h1><p className="page-hero__sub">{hero.sub}</p></div>
           </div></div>
         </div>
@@ -314,7 +314,8 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
   )
 
   return (
-    <BookingShell title={hero.title} sub={hero.sub} image={hero.image} imageAlt={hero.alt} variant={variant} bar={bar}>
+    <BookingShell title={hero.title} sub={hero.sub} image={hero.image} imageAlt={hero.alt} variant={variant} bar={bar}
+      eyebrow={{ bastu: 'Bastuträdgård', paket: 'Upplevelsepaket', event: 'Event', camping: 'Camping' }[typ] || 'Boka'}>
       <div className="bk__head">
         <p className="bk__eyebrow" aria-live="polite">Steg {step} av 3</p>
         <h2>{heading}</h2>
