@@ -2197,3 +2197,9 @@ a.adm-name--read { font-weight: 400; }
   .adm-panel__danger .adm-cancel { pointer-events: auto; }
 }
 @media (max-width: 768px) { .adm-table.adm-table--day tbody tr > td:not(.adm-mcell) { display: block !important; } }
+/* Mobil: dagens bokningar i kalendern som samma kort som i bokningslistan */
+@media (max-width: 768px) {
+  .adm-table.adm-table--day tbody tr { display: block; padding: 0; }
+  .adm-table.adm-table--day tbody tr > td:not(.adm-mcell) { display: none !important; }
+  .adm-mcard__link { display: block; color: inherit; text-decoration: none; }
+}

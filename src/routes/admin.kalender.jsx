@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { allBookings, cancelledIds } from '../data/bookingStore'
 import { monthNames, toDate, iso, daysBetween } from '../data/adminDates'
-import { AdminTitle, todayText } from '../components/AdminParts'
+import { AdminTitle, todayText, MobileCard } from '../components/AdminParts'
 import { TODAY } from '../data/now'
 
 export const Route = createFileRoute('/admin/kalender')({
@@ -129,6 +129,11 @@ function AdminCalendar() {
               <tbody>
                 {dayList.map((b) => (
                   <tr key={b.id}>
+                    <td className="adm-mcell">
+                      <Link to="/admin" search={{ b: b.id }} className="adm-mcard__link">
+                        <MobileCard start={b.date} end={b.endDate} title={b.name} sub={[short(b), b.time || 'Hela dagen', b.people + ' pers.'].join(' · ')} />
+                      </Link>
+                    </td>
                     <td>{b.time || 'Hela dagen'}</td>
                     <td><Link to="/admin" search={{ b: b.id }} className="adm-name">{b.name}</Link></td>
                     <td><span className={'adm-tag adm-tag--' + b.type}>{short(b)}</span></td>
