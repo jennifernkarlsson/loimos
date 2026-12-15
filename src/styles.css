@@ -2182,3 +2182,7 @@ a.adm-name--read { font-weight: 400; }
   .adm .adm-check.is-paid:hover .adm-check__ring { border-color: #4F7A4A; }
   .adm .adm-search:focus-within { border-color: #E6DED4; }
 }
+/* Bindestrecket som ett kort streck (ca hälften så långt) */
+@media (max-width: 768px) {
+  .adm-mcard__dash { display: inline-block; width: 5px; height: 1.5px; margin: 0 2px; background: currentColor; font-size: 0; vertical-align: middle; }
+}
