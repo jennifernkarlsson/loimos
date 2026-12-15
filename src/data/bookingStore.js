@@ -5,6 +5,18 @@ import { exampleBookings, exampleInquiries } from './loimos'
 const KEY = 'loimos-bokningar'
 let memory = []
 
+// Engångsrensning: tar bort testbokningar, betald-markeringar och förfrågningsstatus
+// som sparats i webbläsaren före 15 dec 2026. Därefter visas bara exempelbokningarna.
+const RESET = 'loimos-rensad-2026-12-15'
+try {
+  if (typeof localStorage !== 'undefined' && !localStorage.getItem(RESET)) {
+    ['loimos-bokningar', 'loimos-betald', 'loimos-forfragan-status'].forEach((k) => localStorage.removeItem(k))
+    localStorage.setItem(RESET, '1')
+  }
+} catch {
+  // Lagring avstängd: inget att rensa.
+}
+
 function readSaved() {
   try {
     const raw = localStorage.getItem(KEY)
