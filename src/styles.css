@@ -1993,3 +1993,11 @@ a.adm-name--read { font-weight: 400; }
 /* Linjen under panelens rubrik går bara så långt som innehållet */
 .adm-panel__head { border-bottom: 0; }
 .adm-panel__head::after { content: ''; position: absolute; left: 36px; right: 36px; bottom: 0; height: 1px; background: #F0EBE4; }
+/* Avbokad ska tona bort: ljus rad, dämpad text, tunn ring – men fortfarande läsbart (kontrast ≥ 4,5:1) */
+.adm-table tr.is-cancelled td { background: #FAF8F5; color: #7A6A5C; }
+.adm-table tr.is-cancelled:hover td { background: #F6F2EE; }
+.adm-table tr.is-cancelled .adm-name { font-weight: 400; color: #7A6A5C; }
+.adm-table tr.is-cancelled .adm-tag { background: transparent; color: #7A6A5C; box-shadow: inset 0 0 0 1px #DDD3C8; }
+.adm-cancelled { font-weight: 400; color: #7A6A5C; }
+.adm-cancelled .adm-check__ring { background: transparent; border: 1.5px solid #B9AA9C; color: #7A6A5C; font-size: 11px; }
+.adm-table tr.is-cancelled .adm-tag { box-shadow: none; border: 1px dashed #CFC3B6; padding: 4px 11px; }
