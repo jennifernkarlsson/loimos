@@ -199,11 +199,19 @@ function AdminOverview() {
             {sel.phone && <><dt>Telefon</dt><dd><a href={'tel:' + sel.phone.replace(/[\s-]/g, '')}>{sel.phone}</a></dd></>}
           </dl>
         </section>
+        {/* Före besöket är mejl troligast; från besöksdagen är det att markera betald */}
         <div className="adm-panel__actions">
-          {!sel.paid && <button type="button" className="adm-btn adm-btn--primary" onClick={() => markPaid(sel, true)}>Markera som betald</button>}
-          <a className="adm-btn" href={`mailto:${sel.email}?subject=${encodeURIComponent('Din bokning på Loimos')}`}>Mejla {first}</a>
-          <Link className="adm-btn" to="/admin/kalender" search={{ m: sel.date.slice(0, 7) }}>Visa i kalendern</Link>
-          {sel.paid && <button type="button" className="adm-textlink" onClick={() => markPaid(sel, false)}>Ångra betald</button>}
+          {(() => {
+            const before = sel.date > today
+            const mail = (primary) => <a className={'adm-btn' + (primary ? ' adm-btn--primary' : '')} href={`mailto:${sel.email}?subject=${encodeURIComponent('Din bokning på Loimos')}`}>Mejla {first}</a>
+            const pay = (primary) => <button type="button" className={'adm-btn' + (primary ? ' adm-btn--primary' : '')} onClick={() => markPaid(sel, true)}>Markera som betald</button>
+            if (sel.paid) return mail(false)
+            return before ? <>{mail(true)}{pay(false)}</> : <>{pay(true)}{mail(false)}</>
+          })()}
+          <div className="adm-panel__links">
+            <Link className="adm-textlink" to="/admin/kalender" search={{ m: sel.date.slice(0, 7) }}>Visa i kalendern</Link>
+            {sel.paid && <button type="button" className="adm-textlink" onClick={() => markPaid(sel, false)}>Ångra betald</button>}
+          </div>
         </div>
       </aside>
     </div>

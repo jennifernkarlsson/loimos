@@ -1921,3 +1921,4 @@ button.adm-name--read { font-weight: 400; }
 .adm-footer__links { display: flex; gap: 28px; }
 .adm-footer a { color: #2A1F17; text-decoration: none; }
 .adm-footer a:hover { color: #704032; text-decoration: underline; }
+.adm-panel__links { display: flex; gap: 20px; flex-wrap: wrap; padding-top: 4px; } a.adm-textlink { color: #6B5444; }

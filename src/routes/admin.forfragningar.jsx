@@ -134,11 +134,15 @@ function AdminInquiries() {
             </dl>
           </section>
 
+          {/* Primärknappen följer steget: ny → svara, besvarad → markera som bokad */}
           <div className="adm-panel__actions">
-            {sel.status !== 'bokad' && <button type="button" className="adm-btn adm-btn--primary" onClick={() => mark('bokad')}>Markera som bokad</button>}
-            <a className="adm-btn" href={`mailto:${sel.email}?subject=${encodeURIComponent('Er förfrågan till Loimos')}`}>Svara {firstNames(sel.name)}</a>
-            {sel.date && <Link className="adm-btn" to="/admin/kalender" search={{ m: sel.date.slice(0, 7) }}>Visa datumen i kalendern</Link>}
-            {sel.status === 'ny' && <button type="button" className="adm-textlink" onClick={() => mark('besvarad')}>Markera som besvarad</button>}
+            {sel.status === 'ny' && <a className="adm-btn adm-btn--primary" href={`mailto:${sel.email}?subject=${encodeURIComponent('Er förfrågan till Loimos')}`} onClick={() => mark('besvarad')}>Svara {firstNames(sel.name)}</a>}
+            {sel.status === 'besvarad' && <button type="button" className="adm-btn adm-btn--primary" onClick={() => mark('bokad')}>Markera som bokad</button>}
+            {sel.status !== 'ny' && <a className="adm-btn" href={`mailto:${sel.email}?subject=${encodeURIComponent('Er förfrågan till Loimos')}`}>Mejla {firstNames(sel.name)}</a>}
+            <div className="adm-panel__links">
+              {sel.date && <Link className="adm-textlink" to="/admin/kalender" search={{ m: sel.date.slice(0, 7) }}>Visa datumen i kalendern</Link>}
+              {sel.status === 'ny' && <button type="button" className="adm-textlink" onClick={() => mark('besvarad')}>Markera som besvarad</button>}
+            </div>
           </div>
         </aside>
       )}
