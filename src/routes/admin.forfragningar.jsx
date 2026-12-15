@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { allBookings, allInquiries, setInquiryStatus } from '../data/bookingStore'
 import { rangeText, daysBetween, monthNames } from '../data/adminDates'
 import { AdminTitle, todayText } from '../components/AdminParts'
@@ -45,12 +45,10 @@ function AdminInquiries() {
     const days = daysBetween(q.date, q.endDate)
     return bookings.filter((b) => b.id !== q.id && days.some((d) => d >= b.date && d <= (b.endDate || b.date)))
   }
-  const navigate = useNavigate()
+  // En bokad förfrågan läggs automatiskt till under Bokningar (se allBookings), men man stannar kvar här.
   const mark = (status) => {
     setInquiryStatus(sel.id, status)
     setVersion((v) => v + 1)
-    // En bokad förfrågan har blivit en bokning: visa den direkt i bokningslistan.
-    if (status === 'bokad' && sel.date) navigate({ to: '/admin', search: { b: sel.id } })
   }
 
   return (
