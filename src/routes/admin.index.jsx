@@ -134,7 +134,7 @@ function AdminOverview() {
       <div className="adm-table-wrap">
         <table className="adm-table">
           <thead>
-            <tr><th scope="col">Datum</th><th scope="col">Gäst</th><th scope="col">Bokning</th><th scope="col" className="r">Pers.</th><th scope="col" className="r">Belopp</th><th scope="col">Status</th></tr>
+            <tr><th scope="col">Datum</th><th scope="col">Gäst</th><th scope="col">Bokning</th><th scope="col" className="r">Personer</th><th scope="col" className="r">Belopp</th><th scope="col">Status</th></tr>
           </thead>
           <tbody>
             {list.map((b) => (

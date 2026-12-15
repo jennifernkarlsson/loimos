@@ -125,7 +125,7 @@ function AdminCalendar() {
         {dayList.length === 0 ? <p className="adm-empty">Inga bokningar den här dagen.</p> : (
           <div className="adm-table-wrap">
             <table className="adm-table adm-table--day">
-              <thead><tr><th scope="col">Tid</th><th scope="col">Gäst</th><th scope="col">Bokning</th><th scope="col" className="r">Pers.</th><th scope="col"><span className="sr-only">Öppna</span></th></tr></thead>
+              <thead><tr><th scope="col">Tid</th><th scope="col">Gäst</th><th scope="col">Bokning</th><th scope="col" className="r">Personer</th><th scope="col"><span className="sr-only">Öppna</span></th></tr></thead>
               <tbody>
                 {dayList.map((b) => (
                   <tr key={b.id}>
