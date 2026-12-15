@@ -2112,3 +2112,4 @@ a.adm-name--read { font-weight: 400; }
   .adm-table tbody tr:hover, .adm-table tbody tr.is-selected { background: #FDF9F4; }
   .adm-table tbody tr.is-cancelled { background: #FAF8F5; }
 }
+@media (max-width: 768px) { .adm-main:has(.adm-cal) { padding-top: 28px; gap: 20px; } }
