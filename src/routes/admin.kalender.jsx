@@ -10,7 +10,12 @@ export const Route = createFileRoute('/admin/kalender')({
   head: () => ({ meta: [{ title: 'Kalender · Loimos admin' }] }),
 })
 
-const types = [['bastu', 'Bastu'], ['paket', 'Paket'], ['event', 'Event'], ['camping', 'Camping'], ['forfragan', 'Hela Loimos']]
+// Kort namn i kalendern: "Bastu · delad bastu" blir "Delad bastu", camping blir "Tältplats".
+const short = (b) => {
+  if (b.type === 'camping') return 'Tältplats'
+  const t = b.title.includes(' · ') ? b.title.split(' · ').slice(1).join(' · ') : b.title
+  return t.charAt(0).toUpperCase() + t.slice(1)
+}
 const weekdays = ['Mån', 'Tis', 'Ons', 'Tor', 'Fre', 'Lör', 'Sön']
 
 // Vilka dagar en bokning tar upp. Camping räknas per natt, alltså inte utcheckningsdagen.
@@ -51,7 +56,7 @@ function AdminCalendar() {
   return (
     <>
       <div className="adm-top">
-        <AdminTitle eyebrow={todayText()} title={title}>Klicka på en etikett för att se bokningarna.</AdminTitle>
+        <AdminTitle eyebrow={todayText()} title={title}>Välj en bokning i kalendern för att se detaljer.</AdminTitle>
         <nav className="adm-cal__nav" aria-label="Byt månad">
           <Link to="/admin/kalender" search={{ m: shift(month, -1) }} aria-label="Föregående månad">←</Link>
           <span className="adm-cal__month">{title}</span>
@@ -59,16 +64,13 @@ function AdminCalendar() {
         </nav>
       </div>
 
-      <ul className="adm-legend" aria-label="Färgförklaring">
-        {types.map(([k, l]) => <li key={k} className={'adm-tag adm-tag--' + k}>{l}</li>)}
-      </ul>
 
       <div className="adm-cal-wrap">
         <div className="adm-cal" role="grid" aria-label={title}>
           {weekdays.map((w) => <div key={w} className="adm-cal__wd" role="columnheader">{w}</div>)}
           {cells.map((d, i) => {
             if (!d) return <div key={'x' + i} className="adm-cal__day is-empty" />
-            const list = byDay[d] || []
+            const list = (byDay[d] || []).slice().sort((a, b) => (a.time || '99').localeCompare(b.time || '99'))
             const hela = list.find((b) => b.type === 'forfragan')
             const isFree = free && free.includes(d)
             return (
@@ -76,10 +78,14 @@ function AdminCalendar() {
                 <span className="adm-cal__num">{toDate(d).getDate()}</span>
                 {hela ? <Link to="/admin" search={{ b: hela.id }} className="adm-cal__hela">{hela.title} →</Link>
                   : isFree ? <span className="adm-cal__free">Ledig</span>
-                  : types.map(([k, l]) => {
-                    const n = list.filter((b) => b.type === k).length
-                    return n ? <Link key={k} to="/admin" search={{ typ: k }} className={'adm-tag adm-tag--' + k}>{l} {n}</Link> : null
-                  })}
+                  : <>
+                    {list.slice(0, 4).map((b) => (
+                      <Link key={b.id} to="/admin" search={{ b: b.id }} className={'adm-tag adm-tag--' + b.type} title={b.name}>
+                        {b.time && <span className="adm-cal__time">{b.time}</span>}{short(b)}
+                      </Link>
+                    ))}
+                    {list.length > 4 && <Link to="/admin" className="adm-cal__more">+{list.length - 4} till</Link>}
+                  </>}
               </div>
             )
           })}

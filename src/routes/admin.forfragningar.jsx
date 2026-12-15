@@ -31,7 +31,7 @@ function AdminInquiries() {
   const [tab, setTab] = useState('ny')
   const [q, setQ] = useState('')
   const list = all.filter((x) => tab === 'alla' || x.status === tab).filter((x) => !q.trim() || (x.name + ' ' + x.occasion).toLowerCase().includes(q.trim().toLowerCase()))
-  const [selId, setSelId] = useState(() => (all.find((q) => q.status === 'ny') || all[0])?.id)
+  const [selId, setSelId] = useState(null)
   const sel = all.find((q) => q.id === selId)
 
   // Krockar: bokningar (utom förfrågan själv) som ligger på samma dagar.
@@ -43,8 +43,8 @@ function AdminInquiries() {
   const mark = (status) => { setInquiryStatus(sel.id, status); setVersion((v) => v + 1) }
 
   return (
-    <div className="adm-split">
-      <div className="adm-split__main">
+    <div className={sel ? 'adm-split' : 'adm-solo'}>
+      <div className={sel ? 'adm-split__main' : 'adm-solo__main'}>
         <div className="adm-top">
           <AdminTitle eyebrow={todayText()} title="Förfrågningar">Välj en förfrågan för att svara eller markera den som bokad.</AdminTitle>
         </div>

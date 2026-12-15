@@ -1809,3 +1809,19 @@ a.adm-panel__close { text-decoration: none; }
 .adm-check.is-paid { color: #2F5A2B; font-weight: 500; }
 .adm-check.is-paid .adm-check__ring { background: #4F7A4A; border-color: #4F7A4A; }
 button.adm-name--read { font-weight: 400; }
+/* Kolumner enligt skiss: kortare gästkolumn, mer luft till status */
+.adm-table:not(.adm-table--q) { table-layout: fixed; }
+.adm-table:not(.adm-table--q) :is(th, td):first-child { width: 180px; }
+.adm-table:not(.adm-table--q) :is(th, td):nth-child(2) { width: 240px; }
+.adm-table:not(.adm-table--q) :is(th, td):nth-child(3) { width: 220px; }
+.adm-table:not(.adm-table--q) :is(th, td):nth-child(4) { width: 60px; }
+.adm-table:not(.adm-table--q) :is(th, td):nth-child(5) { width: 130px; }
+.adm-table:not(.adm-table--q) :is(th, td):last-child { width: auto; padding-left: 56px; }
+.adm-split .adm-table:not(.adm-table--q) { table-layout: auto; }
+.adm-split .adm-table:not(.adm-table--q) :is(th, td):nth-child(2) { width: auto; }
+.adm-split .adm-table:not(.adm-table--q) :is(th, td):last-child { padding-left: 16px; }
+.adm-solo__main { display: grid; gap: 32px; }
+.adm-cal__day .adm-tag { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adm-cal__time { margin-right: 6px; font-weight: 400; opacity: .8; }
+.adm-cal__more { font: 500 12px/16px var(--sans); color: #6B5444; text-decoration: none; padding-left: 4px; }
+.adm-cal__more:hover { text-decoration: underline; }
