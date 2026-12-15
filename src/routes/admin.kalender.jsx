@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { allBookings } from '../data/bookingStore'
 import { monthNames, toDate, iso, daysBetween } from '../data/adminDates'
@@ -51,12 +51,19 @@ function AdminCalendar() {
     const sun = iso(new Date(toDate(d).getTime() + 864e5))
     if (sun.slice(0, 7) === month && !byDay[d] && !byDay[sun]) { free = [d, sun]; break }
   }
+  // Vald dag: första dagen med bokningar i månaden, annars den första.
+  const firstBooked = cells.find((d) => d && byDay[d])
+  const [picked, setPicked] = useState(null)
+  const selDay = picked && picked.slice(0, 7) === month ? picked : firstBooked || month + '-01'
+  const dayList = (byDay[selDay] || []).slice().sort((a, b) => (a.time || '99').localeCompare(b.time || '99'))
+  const sd = toDate(selDay)
+  const dayTitle = ['Söndag', 'Måndag', 'Tisdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lördag'][sd.getDay()] + ' ' + sd.getDate() + ' ' + monthNames[sd.getMonth()]
   const title = monthNames[first.getMonth()].charAt(0).toUpperCase() + monthNames[first.getMonth()].slice(1) + ' ' + first.getFullYear()
 
   return (
     <>
       <div className="adm-top">
-        <AdminTitle eyebrow={todayText()} title={title}>Välj en bokning i kalendern för att se detaljer.</AdminTitle>
+        <AdminTitle eyebrow={todayText()} title={title}>Välj en dag för att se dagens bokningar.</AdminTitle>
         <nav className="adm-cal__nav" aria-label="Byt månad">
           <Link to="/admin/kalender" search={{ m: shift(month, -1) }} aria-label="Föregående månad">←</Link>
           <span className="adm-cal__month">{title}</span>
@@ -74,23 +81,46 @@ function AdminCalendar() {
             const hela = list.find((b) => b.type === 'forfragan')
             const isFree = free && free.includes(d)
             return (
-              <div key={d} className={'adm-cal__day' + (hela ? ' is-hela' : '') + (isFree ? ' is-free' : '') + (d === today ? ' is-today' : '')} role="gridcell">
+              <button type="button" key={d} role="gridcell" aria-selected={d === selDay} onClick={() => setPicked(d)}
+                className={'adm-cal__day' + (hela ? ' is-hela' : '') + (isFree ? ' is-free' : '') + (d === today ? ' is-today' : '') + (d === selDay ? ' is-selected' : '')}>
                 <span className="adm-cal__num">{toDate(d).getDate()}</span>
-                {hela ? <Link to="/admin" search={{ b: hela.id }} className="adm-cal__hela">{hela.title} →</Link>
+                {hela ? <span className="adm-cal__hela">{hela.title}</span>
                   : isFree ? <span className="adm-cal__free">Ledig</span>
                   : <>
-                    {list.slice(0, 4).map((b) => (
-                      <Link key={b.id} to="/admin" search={{ b: b.id }} className={'adm-tag adm-tag--' + b.type} title={b.name}>
+                    {list.slice(0, list.length > 2 ? 1 : 2).map((b) => (
+                      <span key={b.id} className={'adm-tag adm-tag--' + b.type}>
                         {b.time && <span className="adm-cal__time">{b.time}</span>}{short(b)}
-                      </Link>
+                      </span>
                     ))}
-                    {list.length > 4 && <Link to="/admin" className="adm-cal__more">+{list.length - 4} till</Link>}
+                    {list.length > 2 && <span className="adm-cal__more">+{list.length - 1} till</span>}
                   </>}
-              </div>
+              </button>
             )
           })}
         </div>
       </div>
+
+      <section className="adm-day" aria-live="polite">
+        <h2>{dayTitle}</h2>
+        {dayList.length === 0 ? <p className="adm-empty">Inga bokningar den här dagen.</p> : (
+          <div className="adm-table-wrap">
+            <table className="adm-table adm-table--day">
+              <thead><tr><th scope="col">Tid</th><th scope="col">Gäst</th><th scope="col">Bokning</th><th scope="col" className="r">Pers.</th><th scope="col"><span className="sr-only">Öppna</span></th></tr></thead>
+              <tbody>
+                {dayList.map((b) => (
+                  <tr key={b.id}>
+                    <td>{b.time || 'Hela dagen'}</td>
+                    <td><Link to="/admin" search={{ b: b.id }} className="adm-name">{b.name}</Link></td>
+                    <td><span className={'adm-tag adm-tag--' + b.type}>{short(b)}</span></td>
+                    <td className="r">{b.people}</td>
+                    <td className="r"><Link to="/admin" search={{ b: b.id }} className="adm-textlink">Visa bokning →</Link></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
     </>
   )
 }

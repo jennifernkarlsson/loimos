@@ -1864,3 +1864,26 @@ button.adm-name--read { font-weight: 400; }
 .adm-split .adm-table:not(.adm-table--q) :is(th, td):first-child { padding-left: 24px; }
 .adm-split .adm-table:not(.adm-table--q) :is(th, td):last-child { padding-left: 16px; padding-right: 24px; }
 .adm-avail { background: #EEF4EA; color: #2F5A2B; }
+
+/* Kalender: kompakt så hela månaden syns, klickbara dagar, dagens bokningar under */
+.adm-cal__wd { padding: 10px 12px; }
+.adm-cal__day { min-height: 0; height: 92px; padding: 10px 12px; background: #fff; border-top: 0; border-left: 0; text-align: left; font: inherit; cursor: pointer; overflow: hidden; }
+.adm-cal__day:hover { background: #FDF9F4; }
+.adm-cal__day.is-empty { cursor: default; background: #fff; }
+.adm-cal__day.is-selected { box-shadow: inset 0 0 0 2px #2A1F17; }
+.adm-cal__day.is-hela.is-selected { box-shadow: inset 0 0 0 2px #E78F3C; }
+.adm-cal__day.is-free { background: #EEF4EA; }
+.adm-cal__day.is-free .adm-cal__num, .adm-cal__free { color: #2F5A2B; font-style: normal; font-weight: 500; }
+.adm-cal__day.is-hela:hover { background: #4A2F22; }
+.adm-cal__num { margin-bottom: 0; }
+.adm-day { display: grid; gap: 16px; }
+.adm-day h2 { font: 400 28px/36px var(--serif); color: #2A1F17; margin: 0; }
+.adm-day .adm-empty { background: #fff; border: 1px solid #E6DED4; border-radius: 12px; margin: 0; }
+.adm-table--day { table-layout: auto; }
+.adm-table--day :is(th, td) { padding: 14px 24px !important; width: auto !important; }
+.adm-table--day tbody tr { cursor: default; }
+.adm-main:has(.adm-cal) { padding-top: 32px; gap: 24px; }
+.adm-cal__day { height: 80px; padding: 8px 10px; gap: 3px; }
+.adm-cal__day .adm-tag { font-size: 11px; line-height: 15px; padding: 2px 7px; }
+.adm-cal__more { font-size: 11px; line-height: 14px; }
+.adm-cal__day > * { flex-shrink: 0; } .adm-cal__day { padding-top: 7px; padding-bottom: 6px; }
