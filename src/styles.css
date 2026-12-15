@@ -2224,3 +2224,4 @@ a.adm-name--read { font-weight: 400; }
 }
 @media (max-width: 768px) { .adm-mcard { grid-template-columns: 80px minmax(0, 1fr) auto; } }
 @media (max-width: 768px) { .adm-mcard { grid-template-columns: 74px minmax(0, 1fr) auto; } }
+@media (max-width: 768px) { .adm-mcard { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; } .adm-mcard__date { padding-right: 10px; } .adm-mcard__date b { font-size: 19px; } .adm-mcard__dash { margin: 0 1px; } }
