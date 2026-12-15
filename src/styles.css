@@ -2056,7 +2056,7 @@ a.adm-name--read { font-weight: 400; }
   .adm-table:not(.adm-table--q):not(.adm-table--day) td:nth-child(5) { grid-area: 2 / 2; text-align: right; }
   .adm-table:not(.adm-table--q):not(.adm-table--day) td:nth-child(3) { grid-area: 3 / 1; }
   .adm-table:not(.adm-table--q):not(.adm-table--day) td:nth-child(4) { grid-area: 3 / 2; text-align: right; color: #6B5444; }
-  .adm-table:not(.adm-table--q) td:nth-child(4)::after { content: ' pers.'; }
+  .adm-table:not(.adm-table--q) td:nth-child(4)::after { content: ' pers'; }
   .adm-id { display: inline; margin: 0 0 0 8px; }
   /* Förfrågningar: inkommen | status, namn, arrangemang · datum · gäster */
   .adm-table--q td:nth-child(1) { grid-area: 1 / 1; color: #6B5444; font-size: 13px; }
@@ -2071,7 +2071,7 @@ a.adm-name--read { font-weight: 400; }
   .adm-table--day td:nth-child(5) { grid-area: 1 / 2; }
   .adm-table--day td:nth-child(2) { grid-area: 2 / 1; }
   .adm-table--day td:nth-child(4) { grid-area: 2 / 2; text-align: right; }
-  .adm-table--day td:nth-child(4)::after { content: ' pers.'; }
+  .adm-table--day td:nth-child(4)::after { content: ' pers'; }
   .adm-table--day td:nth-child(3) { grid-area: 3 / 1; }
   /* Panelen tar hela skärmen */
   .adm-main:has(.adm-split) { padding: 28px var(--px) 40px; }
@@ -2224,3 +2224,16 @@ a.adm-name--read { font-weight: 400; }
 }
 @media (max-width: 768px) { .adm-mcard { grid-template-columns: 80px minmax(0, 1fr) auto; } }
 @media (max-width: 768px) { .adm-mcard { grid-template-columns: 74px minmax(0, 1fr) auto; } }
+/* Detaljvyn: på mobil en rad "Bokning ● Hela bastun" i stället för etikett + Vad */
+.adm-kv .adm-mob { display: none; }
+.adm-typedot { display: inline-flex; align-items: center; gap: 7px; }
+.adm-typedot::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #B9AA9C; flex: none; }
+.adm-typedot--bastu::before { background: #A0566A; }
+.adm-typedot--paket::before { background: #4A6B8A; }
+.adm-typedot--event::before { background: #6E5FA0; }
+.adm-typedot--camping::before { background: #7A6A5C; }
+.adm-typedot--forfragan::before { background: #3D261B; }
+@media (max-width: 768px) {
+  .adm-kv .adm-desk { display: none; }
+  .adm-kv .adm-mob { display: block; }
+}

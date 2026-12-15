@@ -155,7 +155,7 @@ function AdminOverview() {
                 <td className="adm-mcell">
                   <MobileCard start={b.date} end={b.endDate} title={b.name}
                     badge={<>{b.isNew && <span className="adm-status adm-status--ny adm-new">Ny</span>}{b.paid && !b.cancelled && <span className="adm-mcard__paid" aria-label="Betald">✓</span>}</>}
-                    sub={[b.cancelled && 'Avbokad', label(b), b.time, b.people + ' pers.'].filter(Boolean).join(' · ')} />
+                    sub={[b.cancelled && 'Avbokad', label(b), b.time, b.people + ' pers'].filter(Boolean).join(' · ')} />
                 </td>
                 <td>{when(b)}</td>
                 <td><Link to="/admin" search={(prev) => ({ ...prev, b: b.id })} className={'adm-name' + (b.isNew ? '' : ' adm-name--read')} onClick={(e) => e.stopPropagation()}>{b.name}</Link>{b.isNew && <span className="adm-status adm-status--ny adm-new">Ny</span>}<span className="adm-id">{b.id}</span></td>
@@ -205,8 +205,9 @@ function AdminOverview() {
         <section className="adm-kv">
           <h3 className="adm-info__label">Bokning</h3>
           <dl>
-            <dt>Typ</dt><dd><span className={'adm-tag adm-tag--' + sel.type}>{typeLabels[sel.type]}</span></dd>
-            <dt>Vad</dt><dd>{label(sel)}</dd>
+            <dt className="adm-desk">Typ</dt><dd className="adm-desk"><span className={'adm-tag adm-tag--' + sel.type}>{typeLabels[sel.type]}</span></dd>
+            <dt className="adm-desk">Vad</dt><dd className="adm-desk">{label(sel)}</dd>
+            <dt className="adm-mob">Vad</dt><dd className="adm-mob"><span className={'adm-typedot adm-typedot--' + sel.type}>{label(sel)}</span></dd>
             <dt>Datum</dt><dd>{rangeText(sel.date, sel.endDate, true)}</dd>
             {sel.time && <><dt>Tid</dt><dd>{sel.time}</dd></>}
             <dt>Personer</dt><dd>{sel.people}</dd>
