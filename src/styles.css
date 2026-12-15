@@ -1606,7 +1606,7 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .adm-nav { display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
 .adm-nav__link { display: inline-flex; align-items: center; gap: 8px; font: 500 12px/17px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #FAF1E8; text-decoration: none; }
 .adm-nav__link:hover, .adm-nav__site:hover { color: #E78F3C; }
-.adm-nav__link[data-status="active"]:not(.adm-nav__link--plain) { color: #F2C9A0; }
+.adm-nav__link[data-status="active"] { color: #E78F3C; }
 .adm-nav__link--off { opacity: .55; cursor: default; }
 .adm-nav__link--off:hover { color: #FAF1E8; }
 .adm-badge { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #E78F3C; color: #20170F; font: 500 11px/16px var(--sans); letter-spacing: 0; }
