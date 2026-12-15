@@ -1972,3 +1972,8 @@ a.adm-name--read { font-weight: 400; }
 .adm-status--ny { background: #E78F3C; color: #20170F; font-weight: 600; }
 .adm-new { text-transform: uppercase; letter-spacing: .08em; font-size: 11px; padding: 3px 9px; }
 .adm-new { text-transform: none; letter-spacing: .02em; font-size: 12px; padding: 3px 10px; }
+/* WCAG: avbokad text med tillräcklig kontrast (minst 4,5:1) och tydligt fokus för tangentbord */
+.adm-table tr.is-cancelled td, .adm-table tr.is-cancelled .adm-name, .adm-cancelled { color: #7A6A5C; }
+.adm :is(a, button, select, input):focus-visible { outline: 2px solid #704032; outline-offset: 2px; }
+.adm-cal__day:focus-visible { outline-offset: -3px; }
+.adm-table tr.is-cancelled .adm-tag { opacity: 1; background: #EFEAE4; color: #6B5444; box-shadow: none; }

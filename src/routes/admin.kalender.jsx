@@ -91,15 +91,15 @@ function AdminCalendar() {
 
 
       <div className="adm-cal-wrap">
-        <div className="adm-cal" role="grid" aria-label={title}>
-          {weekdays.map((w) => <div key={w} className="adm-cal__wd" role="columnheader">{w}</div>)}
+        <div className="adm-cal" aria-label={title}>
+          {weekdays.map((w) => <div key={w} className="adm-cal__wd" aria-hidden="true">{w}</div>)}
           {cells.map((d, i) => {
             if (!d) return <div key={'x' + i} className="adm-cal__day is-empty" />
             const list = (byDay[d] || []).slice().sort((a, b) => (a.time || '99').localeCompare(b.time || '99'))
             const hela = list.find((b) => b.type === 'forfragan')
             const isFree = free && free.includes(d)
             return (
-              <button type="button" key={d} role="gridcell" aria-selected={d === selDay} onClick={() => setPicked(d)}
+              <button type="button" key={d} aria-pressed={d === selDay} aria-label={`${toDate(d).getDate()} ${monthNames[toDate(d).getMonth()]}: ${hela ? hela.title : isFree ? 'ledig' : list.length ? list.length + (list.length === 1 ? ' bokning' : ' bokningar') : 'inga bokningar'}`} onClick={() => setPicked(d)}
                 className={'adm-cal__day' + (hela ? ' is-hela' : '') + (isFree ? ' is-free' : '') + (d === today ? ' is-today' : '') + (d === selDay ? ' is-selected' : '')}>
                 <span className="adm-cal__num">{toDate(d).getDate()}</span>
                 <span className="adm-cal__items">
