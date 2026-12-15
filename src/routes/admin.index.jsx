@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
-import { allBookings, paidOverrides, setPaid, cancelledIds, setCancelled } from '../data/bookingStore'
+import { allBookings, paidOverrides, setPaid, cancelledIds, setCancelled, isNewBooking, markSeen } from '../data/bookingStore'
 import { rangeText, monthNames, dayShort, toDate } from '../data/adminDates'
 import { typeLabels } from '../data/loimos'
 import { AdminTitle, todayText } from '../components/AdminParts'
@@ -45,7 +45,7 @@ function AdminOverview() {
   const bookings = useMemo(() => {
     const paid = paidOverrides()
     const cancelled = cancelledIds()
-    return allBookings().filter((b) => b.date).map((b) => ({ ...b, endDate: b.endDate || b.leave, paid: paid[b.id] ?? !!b.paid, cancelled: !!cancelled[b.id] }))
+    return allBookings().filter((b) => b.date).map((b) => ({ ...b, endDate: b.endDate || b.leave, paid: paid[b.id] ?? !!b.paid, cancelled: !!cancelled[b.id], isNew: isNewBooking(b) }))
   }, [version])
   const sel = bookings.find((b) => b.id === selId)
   const go = (search) => navigate({ to: '/admin', search: (prev) => ({ ...prev, ...search }) })
@@ -54,6 +54,8 @@ function AdminOverview() {
   const [toast, setToast] = useState(null)
   const [confirm, setConfirm] = useState(false)
   useEffect(() => setConfirm(false), [selId])
+  // Öppnar man en ny bokning räknas den som sedd.
+  useEffect(() => { if (selId) { markSeen(selId); setVersion((x) => x + 1) } }, [selId])
   const markPaid = (b, v) => {
     setPaid(b.id, v)
     setVersion((x) => x + 1)
@@ -81,7 +83,7 @@ function AdminOverview() {
   const query = q.trim().toLowerCase()
   const list = (query ? bookings : inMonth)
     .filter((b) => tab === 'alla' || b.type === tab)
-    .filter((b) => (status === 'avbokad' ? b.cancelled : status === 'alla' || (!b.cancelled && (status === 'betald') === b.paid)))
+    .filter((b) => (status === 'avbokad' ? b.cancelled : status === 'ny' ? b.isNew : status === 'alla' || (!b.cancelled && (status === 'betald') === b.paid)))
     .filter((b) => !query || (b.name + ' ' + b.id).toLowerCase().includes(query))
     .sort((a, b) => key(a).localeCompare(key(b)))
   const activeMonth = inMonth.filter((b) => !b.cancelled)
@@ -133,6 +135,7 @@ function AdminOverview() {
         <label className="adm-select"><span className="sr-only">Status</span>
           <select value={status} onChange={(e) => setStatus(e.target.value)}>
             <option value="alla">Alla statusar</option>
+            <option value="ny">Nya</option>
             <option value="obetald">Obetalda</option>
             <option value="betald">Betalda</option>
             <option value="avbokad">Avbokade</option>
@@ -149,7 +152,7 @@ function AdminOverview() {
             {list.map((b) => (
               <tr key={b.id} className={(b.id === selId ? 'is-selected' : '') + (b.cancelled ? ' is-cancelled' : '')} onClick={() => go({ b: b.id })}>
                 <td>{when(b)}</td>
-                <td><Link to="/admin" search={(prev) => ({ ...prev, b: b.id })} className="adm-name" onClick={(e) => e.stopPropagation()}>{b.name}</Link></td>
+                <td><Link to="/admin" search={(prev) => ({ ...prev, b: b.id })} className={'adm-name' + (b.isNew ? '' : ' adm-name--read')} onClick={(e) => e.stopPropagation()}>{b.name}</Link>{b.isNew && <span className="adm-status adm-status--ny adm-new">Ny</span>}</td>
                 <td><span className={'adm-tag adm-tag--' + b.type}>{label(b)}</span></td>
                 <td className="r">{b.people}</td>
                 <td className="r">{b.total == null ? 'Offert' : num(b.total)}</td>

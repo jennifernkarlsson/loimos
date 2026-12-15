@@ -87,3 +87,14 @@ export function setCancelled(id, cancelled) {
 export function cancelledIds() {
   return cancelMem
 }
+
+// Nya bokningar: bokade de senaste 7 dagarna och inte öppnade än. Öppnad = sedd (bara i minnet).
+let seenMem = {}
+export function isNewBooking(b) {
+  return b.type !== 'forfragan' && !seenMem[b.id] && NOW.getTime() - new Date(b.createdAt).getTime() < 7 * 864e5
+}
+export function markSeen(id) {
+  if (seenMem[id]) return
+  seenMem = { ...seenMem, [id]: true }
+  ping()
+}

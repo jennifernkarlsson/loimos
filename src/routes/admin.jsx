@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { createFileRoute, Link, Outlet } from '@tanstack/react-router'
-import { allBookings, allInquiries } from '../data/bookingStore'
+import { allBookings, allInquiries, isNewBooking } from '../data/bookingStore'
 import { NOW } from '../data/now'
 
 // Gemensam ram för /admin och /admin/bokning/<id>
@@ -9,8 +9,6 @@ export const Route = createFileRoute('/admin')({
   head: () => ({ meta: [{ title: 'Admin · Loimos' }] }),
 })
 
-// Nya bokningar = bokade de senaste sju dagarna.
-const isNew = (b) => NOW.getTime() - new Date(b.createdAt).getTime() < 7 * 864e5
 
 function Badge({ n, label }) {
   if (!n) return null
@@ -25,7 +23,7 @@ function AdminLayout() {
     return () => window.removeEventListener('loimos-admin', on)
   }, [])
   const bookings = useMemo(() => allBookings(), [tick])
-  const nyaBokningar = bookings.filter((b) => b.type !== 'forfragan' && isNew(b)).length
+  const nyaBokningar = bookings.filter(isNewBooking).length
   const forfragningar = useMemo(() => allInquiries().filter((q) => q.status === 'ny').length, [tick])
 
   return (

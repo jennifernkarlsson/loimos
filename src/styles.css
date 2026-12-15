@@ -1966,3 +1966,5 @@ button.adm-btn:not(.adm-btn--primary):not(.adm-btn--dark) { background: #fff; } 
 .adm-cancel:hover { text-decoration: underline; }
 .adm-panel__danger { margin-top: 8px; }
 .adm-status--avbojd { display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 500; background: rgba(176, 58, 46, .12); color: #8E2A20; }
+.adm-new { margin-left: 10px; font-size: 12px; padding: 2px 10px; vertical-align: 1px; }
+a.adm-name--read { font-weight: 400; }
