@@ -56,13 +56,13 @@ function AdminCalendar() {
         </div>
         <nav className="adm-cal__nav" aria-label="Byt månad">
           <Link to="/admin/kalender" search={{ m: shift(month, -1) }} aria-label="Föregående månad">←</Link>
-          <Link to="/admin/kalender" search={{ m: today.slice(0, 7) }}>Idag</Link>
+          <span className="adm-cal__month">{title}</span>
           <Link to="/admin/kalender" search={{ m: shift(month, 1) }} aria-label="Nästa månad">→</Link>
         </nav>
       </div>
 
       <ul className="adm-legend" aria-label="Färgförklaring">
-        {types.map(([k, l]) => <li key={k} className={'adm-dot adm-dot--' + k}>{l}</li>)}
+        {types.map(([k, l]) => <li key={k} className={'adm-tag adm-tag--' + k}>{l}</li>)}
       </ul>
 
       <div className="adm-cal-wrap">
@@ -76,11 +76,11 @@ function AdminCalendar() {
             return (
               <div key={d} className={'adm-cal__day' + (hela ? ' is-hela' : '') + (isFree ? ' is-free' : '') + (d === today ? ' is-today' : '')} role="gridcell">
                 <span className="adm-cal__num">{toDate(d).getDate()}</span>
-                {hela ? <span className="adm-cal__hela">{hela.title}</span>
+                {hela ? <Link to="/admin/bokning/$bookingId" params={{ bookingId: hela.id }} className="adm-cal__hela">{hela.title} →</Link>
                   : isFree ? <span className="adm-cal__free">Ledig</span>
                   : types.map(([k, l]) => {
                     const n = list.filter((b) => b.type === k).length
-                    return n ? <Link key={k} to="/admin" search={{ typ: k }} className={'adm-dot adm-dot--' + k}>{l} {n}</Link> : null
+                    return n ? <Link key={k} to="/admin" search={{ typ: k }} className={'adm-tag adm-tag--' + k}>{l} {n}</Link> : null
                   })}
               </div>
             )
