@@ -1839,3 +1839,28 @@ button.adm-name--read { font-weight: 400; }
 .adm-tag--bastu { background: rgba(160, 86, 106, .14); color: #5A2A35; }
 .adm-tag--event { background: rgba(110, 95, 160, .14); color: #3A3260; }
 .adm-tag--forfragan { background: #3D261B; color: #FAF1E8; }
+/* Jämn fördelning av kolumnerna */
+.adm-table:not(.adm-table--q) :is(th, td):first-child { width: 17%; }
+.adm-table:not(.adm-table--q) :is(th, td):nth-child(2) { width: 19%; }
+.adm-table:not(.adm-table--q) :is(th, td):nth-child(3) { width: 22%; }
+.adm-table:not(.adm-table--q) :is(th, td):nth-child(4) { width: 9%; }
+.adm-table:not(.adm-table--q) :is(th, td):nth-child(5) { width: 14%; }
+.adm-table:not(.adm-table--q) :is(th, td):last-child { width: 19%; padding-left: 48px; }
+/* Betald i grön, Hela Loimos som lätt konturetikett */
+.adm-check.is-paid { color: #2F5A2B; }
+.adm-check.is-paid .adm-check__ring { background: #4F7A4A; border-color: #4F7A4A; }
+.adm-check:hover .adm-check__ring { border-color: #4F7A4A; }
+.adm-tag--forfragan { background: transparent; color: #3D261B; box-shadow: inset 0 0 0 1px #B9AA9C; }
+/* Lika stora mellanrum (ca 10 %) mellan innehållet i varje kolumn */
+.adm-table:not(.adm-table--q) :is(th, td) { padding-left: 0; padding-right: 0; }
+.adm-table:not(.adm-table--q) :is(th, td):first-child { width: 22%; padding-left: 24px; }
+.adm-table:not(.adm-table--q) :is(th, td):nth-child(2) { width: 18%; }
+.adm-table:not(.adm-table--q) :is(th, td):nth-child(3) { width: 12.5%; }
+.adm-table:not(.adm-table--q) :is(th, td):nth-child(4) { width: 11.5%; }
+.adm-table:not(.adm-table--q) :is(th, td):nth-child(5) { width: 15%; }
+.adm-table:not(.adm-table--q) :is(th, td):last-child { width: 21%; padding-left: 10%; padding-right: 24px; }
+.adm-table:not(.adm-table--q) td:nth-child(3) { white-space: nowrap; }
+.adm-split .adm-table:not(.adm-table--q) :is(th, td) { padding-left: 8px; padding-right: 8px; }
+.adm-split .adm-table:not(.adm-table--q) :is(th, td):first-child { padding-left: 24px; }
+.adm-split .adm-table:not(.adm-table--q) :is(th, td):last-child { padding-left: 16px; padding-right: 24px; }
+.adm-avail { background: #EEF4EA; color: #2F5A2B; }
