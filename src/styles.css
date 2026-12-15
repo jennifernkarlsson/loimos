@@ -1977,3 +1977,7 @@ a.adm-name--read { font-weight: 400; }
 .adm :is(a, button, select, input):focus-visible { outline: 2px solid #704032; outline-offset: 2px; }
 .adm-cal__day:focus-visible { outline-offset: -3px; }
 .adm-table tr.is-cancelled .adm-tag { opacity: 1; background: #EFEAE4; color: #6B5444; box-shadow: none; }
+/* Panelens rubrik stannar kvar när man scrollar, och tunna linjer skiljer segmenten åt */
+.adm-panel { gap: 24px; padding-top: 0; }
+.adm-panel__head { position: sticky; top: 0; z-index: 5; background: #fff; margin: 0 -36px; padding: 40px 36px 20px; border-bottom: 1px solid #E6DED4; }
+.adm-panel > .adm-kv + .adm-kv, .adm-panel > .adm-panel__actions, .adm-panel > .adm-avail + .adm-kv { border-top: 1px solid #F0EBE4; padding-top: 24px; }
