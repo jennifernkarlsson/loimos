@@ -33,7 +33,6 @@ function AdminInquiries() {
   const list = all.filter((x) => tab === 'alla' || x.status === tab).filter((x) => !q.trim() || (x.name + ' ' + x.occasion).toLowerCase().includes(q.trim().toLowerCase()))
   const [selId, setSelId] = useState(() => (all.find((q) => q.status === 'ny') || all[0])?.id)
   const sel = all.find((q) => q.id === selId)
-  const nya = all.filter((q) => q.status === 'ny').length
 
   // Krockar: bokningar (utom förfrågan själv) som ligger på samma dagar.
   const clashes = (q) => {
