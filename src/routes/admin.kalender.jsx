@@ -6,7 +6,7 @@ import { AdminTitle, todayText } from '../components/AdminParts'
 
 export const Route = createFileRoute('/admin/kalender')({
   component: AdminCalendar,
-  validateSearch: (s) => ({ m: typeof s.m === 'string' && /^\d{4}-\d{2}$/.test(s.m) ? s.m : undefined }),
+  validateSearch: (s) => ({ m: typeof s.m === 'string' && /^\d{4}-\d{2}$/.test(s.m) ? s.m : undefined, typ: typeof s.typ === 'string' ? s.typ : undefined }),
   head: () => ({ meta: [{ title: 'Kalender · Loimos admin' }] }),
 })
 
@@ -28,16 +28,22 @@ function daysOf(b) {
 const shift = (m, n) => { const d = toDate(m + '-01'); d.setMonth(d.getMonth() + n); return iso(d).slice(0, 7) }
 
 function AdminCalendar() {
-  const { m } = Route.useSearch()
+  const { m, typ } = Route.useSearch()
+  const tab = typ || 'alla'
   const navigate = useNavigate()
   const bookings = useMemo(() => allBookings().filter((b) => b.date), [])
   const today = iso(new Date())
   const next = bookings.filter((b) => b.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0]
-  const month = m || (next ? next.date.slice(0, 7) : today.slice(0, 7))
+  // Förvald månad: den aktuella, men tidigast augusti 2027 när Loimos öppnar.
+  const month = m || (today.slice(0, 7) >= '2027-08' ? today.slice(0, 7) : '2027-08')
 
   // Dag → bokningar
   const byDay = {}
-  bookings.forEach((b) => daysOf(b).forEach((d) => { (byDay[d] ||= []).push(b) }))
+  const allDay = {}
+  bookings.forEach((b) => daysOf(b).forEach((d) => {
+    (allDay[d] ||= []).push(b)
+    if (tab === 'alla' || b.type === tab) (byDay[d] ||= []).push(b)
+  }))
 
   const first = toDate(month + '-01')
   const lead = (first.getDay() + 6) % 7
@@ -50,7 +56,7 @@ function AdminCalendar() {
   for (const d of cells) {
     if (!d || toDate(d).getDay() !== 6 || d < today) continue
     const sun = iso(new Date(toDate(d).getTime() + 864e5))
-    if (sun.slice(0, 7) === month && !byDay[d] && !byDay[sun]) { free = [d, sun]; break }
+    if (sun.slice(0, 7) === month && !allDay[d] && !allDay[sun]) { free = [d, sun]; break }
   }
   // Vald dag: första dagen med bokningar i månaden, annars den första.
   const firstBooked = cells.find((d) => d && byDay[d])
@@ -65,16 +71,20 @@ function AdminCalendar() {
     <>
       <div className="adm-top">
         <AdminTitle eyebrow={todayText()} title="Kalender">Välj en dag för att se dagens bokningar.</AdminTitle>
-        <div className="adm-cal__nav">
-          <Link to="/admin/kalender" search={{ m: shift(month, -1) }} className="adm-round" aria-label="Föregående månad">←</Link>
+        <div className="adm-filters">
           <label className="adm-select"><span className="sr-only">Månad</span>
-            <select value={month} onChange={(e) => navigate({ to: '/admin/kalender', search: { m: e.target.value } })}>
-              {Array.from({ length: 25 }, (_, i) => shift(today.slice(0, 7), i - 6)).concat(month).filter((k, i, a) => a.indexOf(k) === i).sort().map((k) => (
+            <select value={month} onChange={(e) => navigate({ to: '/admin/kalender', search: (prev) => ({ ...prev, m: e.target.value }) })}>
+              {Array.from({ length: 24 }, (_, i) => shift('2027-08', i)).concat(month).filter((k, i, a) => a.indexOf(k) === i).sort().map((k) => (
                 <option key={k} value={k}>{monthNames[Number(k.slice(5)) - 1].charAt(0).toUpperCase() + monthNames[Number(k.slice(5)) - 1].slice(1)} {k.slice(0, 4)}</option>
               ))}
             </select>
           </label>
-          <Link to="/admin/kalender" search={{ m: shift(month, 1) }} className="adm-round" aria-label="Nästa månad">→</Link>
+          <label className="adm-select"><span className="sr-only">Typ</span>
+            <select value={tab} onChange={(e) => navigate({ to: '/admin/kalender', search: (prev) => ({ ...prev, typ: e.target.value === 'alla' ? undefined : e.target.value }) })}>
+              <option value="alla">Alla typer</option>
+              {[['bastu', 'Bastu'], ['paket', 'Paket'], ['event', 'Event'], ['camping', 'Camping'], ['forfragan', 'Hela Loimos']].map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+            </select>
+          </label>
         </div>
       </div>
 
