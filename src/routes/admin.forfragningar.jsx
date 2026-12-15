@@ -15,11 +15,10 @@ const statusText = { ny: 'Ny', besvarad: 'Väntar på kund', bokad: 'Bokad', avb
 
 function received(at) {
   const d = new Date(at)
-  const t = d.toTimeString().slice(0, 5)
   const day = new Date(NOW); day.setHours(0, 0, 0, 0)
   const diff = Math.round((day - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5)
-  if (diff === 0) return 'I dag ' + t
-  if (diff === 1) return 'I går ' + t
+  if (diff === 0) return 'I dag'
+  if (diff === 1) return 'I går'
   return `${d.getDate()} ${monthNames[d.getMonth()].slice(0, 3)}`
 }
 
