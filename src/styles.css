@@ -2439,3 +2439,6 @@ a.adm-name--read { font-weight: 400; }
 .inquiry.bk.bk--ljus { padding-top: 32px; }
 .highlights + .inquiry.bk.bk--ljus { padding-top: 48px; }
 @media (max-width: 767px) { .inquiry.bk.bk--ljus { padding-top: 16px; } .highlights + .inquiry.bk.bk--ljus { padding-top: 24px; } }
+/* Kontaktformulär: rubrik i Cormorant som sidornas övriga sektionsrubriker. */
+.inquiry.bk--ljus .bk__head h2 { font: 400 40px/48px var(--serif); letter-spacing: normal; color: var(--ink); }
+@media (max-width: 767px) { .inquiry.bk--ljus .bk__head h2 { font-size: 32px; line-height: 40px; } }
