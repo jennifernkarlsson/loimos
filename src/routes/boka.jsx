@@ -463,7 +463,6 @@ function SaunaStep({ choice, set, setChoice, errors }) {
 
 function PackageStep({ pkg, choice, set, errors }) {
   const options = pkg.options.filter((o) => !o.request)
-  const request = pkg.options.find((o) => o.request)
   return (
     <>
       {options.length > 1 && (
@@ -479,11 +478,6 @@ function PackageStep({ pkg, choice, set, errors }) {
             ))}
           </div>
         </fieldset>
-      )}
-      {request && (
-        <p className="bk-hint">
-          {request.name}? {request.unit}. <Link to="/kontakt" search={{ amne: 'Boende', galler: pkg.name + ', ' + request.name.toLowerCase() }} className="bk-link">Fråga om boende</Link>
-        </p>
       )}
       <fieldset className="bk-group">
         <legend className={options.length > 1 ? 'bk-label' : 'sr-only'}>Välj datum</legend>
