@@ -2411,3 +2411,7 @@ a.adm-name--read { font-weight: 400; }
 /* För få platser för gruppen: rutan ser bokningsbar ut (sandruta), men tiden är struken. Fullbokat har ingen fyllning. */
 .bk--ljus .bk-time.is-few:disabled { background: #EFE4D9; border-color: #D1C4B6; color: var(--ink); }
 .bk--ljus .bk-time.is-few:disabled .bk-choice__sub { color: var(--bk-accent); }
+/* Tidsval utan accentfärg: bokningsbar status i mörk text, för få platser och fullbokat i mjukbrun (6:1). Endast valt läge sticker ut. */
+.bk--ljus .bk-time:not(.is-selected) .bk-choice__sub { color: var(--ink); }
+.bk--ljus .bk-time:disabled .bk-choice__sub, .bk--ljus .bk-time.is-few:disabled .bk-choice__sub { color: var(--text-on-light-soft); }
+.bk--ljus .bk-time:disabled:not(.is-few) { color: var(--text-on-light-soft); }
