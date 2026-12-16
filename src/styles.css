@@ -2266,3 +2266,4 @@ a.adm-name--read { font-weight: 400; }
   .home-venue--hela .garden-book__panel { grid-column: 1; grid-row: 1; }
 }
 @media (min-width: 1101px) { .home-venue--hela { grid-template-columns: 62fr 38fr; } }
+@media (min-width: 1101px) { .home-venue--hela { grid-template-columns: 620px 1fr; } }
