@@ -75,7 +75,7 @@ export const packages = [
   },
   {
     id: 'sot-tand',
-    cardLabel: 'Mat och kultur · dagstur eller övernattning',
+    cardLabel: 'Mat och kultur · dagstur',
     cardIncludes: 'Smakstopp, picknick, middag och cykel ingår',
     name: 'Söt tand',
     label: 'Mat och kultur · dagstur',
@@ -83,8 +83,6 @@ export const packages = [
     summary: 'En heldag av smaker. Hemrökt sik vid Båtmuseet, och middag vid sprakande eld när kvällen kommer.',
     options: [
       { id: 'dagstur', name: 'Dagstur', price: 580, unit: 'per person' },
-      // Boendet har olika pris beroende på standard, så det går som förfrågan.
-      { id: 'boende', name: 'Med bastu och övernattning', price: null, unit: 'Pris efter val av boende', request: true },
     ],
     audience: 'För dig själv',
     lead: 'Fyra smakstopp runt ön och middag över öppen eld på Loimos.',
