@@ -2451,3 +2451,11 @@ a.adm-name--read { font-weight: 400; }
 .num__btns button { display: grid; place-items: center; border: 0; padding: 0; background: none; color: var(--text-on-light-accent); cursor: pointer; }
 .num__btns button:hover { color: var(--ink); }
 @media (hover: none) { .num__btns { opacity: 1; } }
+
+/* Formulärsegment (Kontakta oss, Hela Loimos): sandband över hela bredden, ljusa fält. */
+.inquiry.bk.bk--ljus, .highlights + .inquiry.bk.bk--ljus { width: 100%; max-width: none; margin: 0; padding: 96px 0; background: #EFE4D9; }
+.inquiry.bk--ljus > form { width: min(100% - 2 * var(--px), 640px); margin: 0 auto; }
+.inquiry.bk--ljus :is(input, textarea, .bk-choice:not(.is-selected)) { background: #FAF1E8; border-color: #D1C4B6; }
+.inquiry.bk--ljus :is(input, textarea):is(:-webkit-autofill, :autofill) { -webkit-box-shadow: 0 0 0 1000px #FAF1E8 inset; box-shadow: 0 0 0 1000px #FAF1E8 inset; }
+.inquiry.bk--ljus .bk__head h2 { font-size: 32px; line-height: 40px; }
+@media (max-width: 767px) { .inquiry.bk.bk--ljus, .highlights + .inquiry.bk.bk--ljus { padding: 64px 0; } .inquiry.bk--ljus > form { width: calc(100% - 48px); } .inquiry.bk--ljus .bk__head h2 { font-size: 28px; line-height: 36px; } }

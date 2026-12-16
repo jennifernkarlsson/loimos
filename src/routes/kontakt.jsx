@@ -72,7 +72,7 @@ function Contact() {
             <section className="bk bk--ljus inquiry" id="meddelande" aria-labelledby="meddelande-rubrik">
               <form className="bk__panel" onSubmit={submit} noValidate>
                 <div className="bk__head">
-                  <p className="bk__eyebrow">Kontakta oss</p>
+                  <p className="bk__eyebrow">Kontaktformulär</p>
                   <h2 id="meddelande-rubrik">Skicka ett meddelande</h2>
                 </div>
                 <fieldset className="bk-group">
