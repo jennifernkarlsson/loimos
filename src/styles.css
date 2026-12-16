@@ -2289,3 +2289,9 @@ a.adm-name--read { font-weight: 400; }
 .adm button.adm-btn.adm-btn--danger:not(.adm-btn--primary), .adm button.adm-btn.adm-btn--danger:not(.adm-btn--primary):hover { background: #973317; border-color: #973317; color: #FAF1E8; }
 @media (hover: hover) and (min-width: 769px) { .adm button.adm-btn.adm-btn--danger:not(.adm-btn--primary):hover { background: #A8452A; border-color: #A8452A; } }
 .adm-panel__links .adm-cancel { margin-left: auto; }
+/* Mobil: lite mer luft i menyerna, kolumnerna anpassar sig efter texten */
+@media (max-width: 768px) {
+  .adm-filters:has(.adm-search), .adm-split .adm-filters:has(.adm-search) { grid-template-columns: auto auto auto; }
+  .adm .adm-select select, .adm .adm-filters:has(.adm-search) .adm-select select { padding: 12px 26px 12px 12px; background-position: right 11px center; }
+}
+@media (max-width: 380px) { .adm .adm-select select, .adm .adm-filters:has(.adm-search) .adm-select select { padding: 11px 20px 11px 9px; background-position: right 8px center; font-size: 11.5px; } }
