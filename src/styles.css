@@ -2432,3 +2432,6 @@ a.adm-name--read { font-weight: 400; }
 .bk__actions { gap: 16px; }
 @media (max-width: 767px) { .inquiry.bk.bk--ljus { padding-top: 48px; margin-bottom: 64px; } }
 .inquiry.bk.bk--ljus { border-top: 0; }
+/* Autofyll: behåll sandfärgen i stället för webbläsarens ljusblå. */
+.bk--ljus :is(input, textarea, select):is(:-webkit-autofill, :autofill),
+.bk--ljus :is(input, textarea, select):is(:-webkit-autofill, :autofill):is(:hover, :focus) { -webkit-box-shadow: 0 0 0 1000px #EFE4D9 inset; box-shadow: 0 0 0 1000px #EFE4D9 inset; -webkit-text-fill-color: var(--ink); caret-color: var(--ink); transition: background-color 9999s ease-out 0s; }
