@@ -493,10 +493,11 @@ function PackageStep({ pkg, choice, set, errors }) {
       ) : (
         <div className="bk-box"><Counter label="Antal personer" value={choice.people} max={12} onChange={(v) => set('people', v)} /></div>
       )}
-      <div>
-        <p className="bk-label">Det här ingår</p>
+      {/* Det här ingår: hopfälld ruta i samma stil som fälten, smal pil nedåt. */}
+      <details className="bk-box bk-acc">
+        <summary>Det här ingår<svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.25" /></svg></summary>
         <ul className="bk-includes">{pkg.includes.map((item) => <li key={item}>{item}</li>)}</ul>
-      </div>
+      </details>
     </>
   )
 }

@@ -2459,3 +2459,11 @@ a.adm-name--read { font-weight: 400; }
 .inquiry.bk--ljus :is(input, textarea):is(:-webkit-autofill, :autofill) { -webkit-box-shadow: 0 0 0 1000px #FAF1E8 inset; box-shadow: 0 0 0 1000px #FAF1E8 inset; }
 .inquiry.bk--ljus .bk__head h2 { font-size: 32px; line-height: 40px; }
 @media (max-width: 767px) { .inquiry.bk.bk--ljus, .highlights + .inquiry.bk.bk--ljus { padding: 64px 0; } .inquiry.bk--ljus > form { width: calc(100% - 48px); } .inquiry.bk--ljus .bk__head h2 { font-size: 28px; line-height: 36px; } }
+/* Accordion "Det här ingår" i fältstil. */
+.bk-acc { padding: 0; }
+.bk-acc summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; padding: 0 16px; list-style: none; cursor: pointer; font: 500 12px/16px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.bk-acc summary::-webkit-details-marker { display: none; }
+.bk-acc summary svg { flex: 0 0 auto; transition: transform .2s; }
+.bk-acc[open] summary svg { transform: rotate(180deg); }
+.bk-acc summary:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.bk-acc .bk-includes { list-style: none; padding: 0 16px 20px; margin: -4px 0 0; font-size: 14px; line-height: 20px; color: var(--ink); }
