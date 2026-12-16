@@ -2475,3 +2475,4 @@ a.adm-name--read { font-weight: 400; }
 .bk-inc__toggle { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .bk-inc__toggle:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .bk--ljus .bk-bar__btns { margin-top: 4px; }
+.bk-inc__label { margin-bottom: 10px; }
