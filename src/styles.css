@@ -2386,3 +2386,10 @@ a.adm-name--read { font-weight: 400; }
 .page-hero.page-hero--kort { display: flex; flex-direction: column; min-height: clamp(228px, calc(100svh - 572px), 520px); }
 .page-hero--kort .page-hero__inner { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 @media (max-width: 767px) { .page-hero.page-hero--kort { min-height: clamp(190px, calc(100svh - 667px), 420px); } }
+
+/* Figma Alt D: rubrik i Jost Medium 24, mörk linje ovanför sammanfattningen och "Totalt" ovanför priset. */
+.bk--ljus .bk__head h2 { font: 500 24px/32px var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.bk--ljus .bk-bar { border-top: 1px solid #2A1F17; padding-top: 24px; }
+.bk-bar__label { display: none; }
+.bk--ljus .bk-bar__price { text-align: right; }
+.bk--ljus .bk-bar__label { display: block; margin: 0 0 2px; font: 500 12px/16px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--text-on-light-soft); }

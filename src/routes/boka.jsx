@@ -28,7 +28,7 @@ export const Route = createFileRoute('/boka')({
 const stepTitles = {
   bastu: 'Fyll i dina önskemål',
   paket: 'Välj datum',
-  camping: 'Ange antal och välj datum',
+  camping: 'Välj datum och ange antal',
   event: 'Hur många kommer?',
 }
 const origin = {
@@ -297,6 +297,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
         </div>
         <div className="bk-bar__right">
           <div className="bk-bar__price">
+            <p className="bk-bar__label" aria-hidden="true">Totalt</p>
             <p className="bk-bar__total"><span className="sr-only">Totalt </span>{total ? kr(total) : '–'}</p>
             <p className="bk-bar__unit">{breakdown}</p>
           </div>
