@@ -2485,3 +2485,4 @@ a.adm-name--read { font-weight: 400; }
 .bk-counter__fixed { display: grid; place-items: center; width: 44px; height: 44px; margin-right: 44px; font-size: 22px; }
 .bk-counter__fixed { margin-right: 0; }
 .bk--ljus .bk-counter .bk-label + .bk-hint { margin-top: 4px; }
+.bk-counter__fixed { margin-right: 24px; }
