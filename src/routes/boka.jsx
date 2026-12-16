@@ -26,9 +26,9 @@ export const Route = createFileRoute('/boka')({
 })
 
 const stepTitles = {
-  bastu: 'Välj bastu, antal, datum och tid',
-  paket: 'Välj datum och ange antal',
-  camping: 'Välj datum och ange antal',
+  bastu: 'Välj när och hur många',
+  paket: 'Välj när och hur många',
+  camping: 'Välj när och hur många',
   event: 'Ange antal personer',
 }
 const origin = {
@@ -242,7 +242,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
     : step === 2
       ? { label: 'Granska bokning', onClick: () => go(3) }
       : { label: 'Bekräfta bokning', onClick: confirm }
-  const heading = step === 1 ? (g && typ === 'bastu' ? 'Hur vill du basta?' : typ === 'paket' && pkg.options.filter((o) => !o.request).length > 1 ? 'Välj alternativ, datum och antal' : typ === 'event' && ev?.unit === 'per lag' ? 'Ange antal lag' : stepTitles[typ]) : step === 2 ? 'Fyll i dina uppgifter' : 'Granska din bokning'
+  const heading = step === 1 ? (g && typ === 'bastu' ? 'Hur vill du basta?' : typ === 'paket' && pkg.options.filter((o) => !o.request).length > 1 ? 'Välj när och hur många' : typ === 'event' && ev?.unit === 'per lag' ? 'Ange antal lag' : stepTitles[typ]) : step === 2 ? 'Fyll i dina uppgifter' : 'Granska din bokning'
   const factLine = facts.filter(([k, v]) => k !== 'Plats' && v).map(([, v]) => v).join(' · ')
 
   // Tydlig (Figma: Boka bastu - Tydlig 3): numrerade frågor i en spalt och en bokningsrad som följer med.
@@ -435,7 +435,7 @@ function SaunaStep({ choice, set, setChoice, errors }) {
               const left = spotsLeft(choice.date, t)
               const tooFew = !full && choice.kind !== 'hela' && left < choice.people
               return (
-                <button type="button" key={t} disabled={full || tooFew} className={'bk-choice bk-time' + (choice.time === t ? ' is-selected' : '')}
+                <button type="button" key={t} disabled={full || tooFew} className={'bk-choice bk-time' + (choice.time === t ? ' is-selected' : '') + (tooFew ? ' is-few' : '')}
                   aria-pressed={choice.time === t} onClick={() => set('time', t)}>
                   <span className="bk-choice__title">{t}</span>
                   <span className="bk-choice__sub">{full ? 'Fullbokat' : choice.kind === 'hela' ? 'Ledig' : tooFew ? `Bara ${left} ${left === 1 ? 'plats' : 'platser'} kvar` : `${left} ${left === 1 ? 'plats' : 'platser'} kvar`}</span>

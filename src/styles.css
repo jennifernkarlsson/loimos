@@ -2408,3 +2408,6 @@ a.adm-name--read { font-weight: 400; }
 .bk--ljus .bk-row input[type=radio]:checked { border-color: var(--orange-dark); background: var(--orange-dark); }
 .bk--ljus .bk-row input[type=radio]:disabled { border-color: #D1C4B6; cursor: not-allowed; }
 .bk--ljus .bk-row input[type=radio]:focus-visible { outline: 2px solid var(--orange-dark); outline-offset: 3px; }
+/* För få platser för gruppen: rutan ser bokningsbar ut (sandruta), men tiden är struken. Fullbokat har ingen fyllning. */
+.bk--ljus .bk-time.is-few:disabled { background: #EFE4D9; border-color: #D1C4B6; color: var(--ink); }
+.bk--ljus .bk-time.is-few:disabled .bk-choice__sub { color: var(--bk-accent); }
