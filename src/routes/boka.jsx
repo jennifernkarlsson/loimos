@@ -300,6 +300,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
             <p className="bk-bar__total"><span className="sr-only">Totalt </span>{total ? kr(total) : '–'}</p>
             <p className="bk-bar__unit">{breakdown}</p>
           </div>
+          <p className="bk-bar__note">Du betalar på plats. Avboka kostnadsfritt fram till 24 timmar innan.</p>
           <div className="bk-bar__btns">
             {step === 1 ? (
               <Link to={origin[typ].to} className="bk-bar__back" aria-label={'Tillbaka till ' + origin[typ].label}>Tillbaka</Link>
@@ -356,7 +357,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
         )}
         <button type="button" className="btn bk__next" onClick={next.onClick}>{next.label}</button>
       </div>}
-      <p className="bk__note">Du betalar på plats. Avboka kostnadsfritt fram till 24 timmar innan.</p>
+      {!useBar && <p className="bk__note">Du betalar på plats. Avboka kostnadsfritt fram till 24 timmar innan.</p>}
     </BookingShell>
   )
 }

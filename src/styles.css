@@ -2364,3 +2364,6 @@ a.adm-name--read { font-weight: 400; }
 .bk--ljus .bk-cal__grid button.is-selected, .bk--ljus .bk-cal__grid button.is-selected:hover { background: var(--brand); color: var(--cream); }
 .bk--ljus .bk-choice.is-selected, .bk--ljus .bk-time.is-selected { background: var(--brand); border-color: var(--brand); color: var(--cream); }
 .bk--ljus .bk-choice.is-selected .bk-choice__sub { color: var(--text-on-dark-soft); }
+.bk-bar__note { display: none; }
+.bk--ljus .bk-bar__note { display: block; grid-column: 1 / -1; margin: 0; font: 400 14px/20px var(--sans); color: var(--text-on-light-soft); }
+.bk--ljus .bk-bar__note + .bk-bar__btns { margin-top: 0; }
