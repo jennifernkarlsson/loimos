@@ -2442,3 +2442,12 @@ a.adm-name--read { font-weight: 400; }
 /* Kontaktformulär: rubrik i Cormorant som sidornas övriga sektionsrubriker. */
 .inquiry.bk--ljus .bk__head h2 { font: 400 40px/48px var(--serif); letter-spacing: normal; color: var(--ink); }
 @media (max-width: 767px) { .inquiry.bk--ljus .bk__head h2 { font-size: 32px; line-height: 40px; } }
+/* Sifferfält: dölj webbläsarens pilar, visa enkla bruna pilar vid hover/fokus. */
+.num { position: relative; }
+.num input { width: 100%; -moz-appearance: textfield; appearance: textfield; padding-right: 48px; }
+.num input::-webkit-inner-spin-button, .num input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.num__btns { position: absolute; top: 1px; right: 1px; bottom: 1px; display: grid; grid-template-rows: 1fr 1fr; width: 40px; opacity: 0; transition: opacity .15s; }
+.num:hover .num__btns, .num:focus-within .num__btns { opacity: 1; }
+.num__btns button { display: grid; place-items: center; border: 0; padding: 0; background: none; color: var(--text-on-light-accent); cursor: pointer; }
+.num__btns button:hover { color: var(--ink); }
+@media (hover: none) { .num__btns { opacity: 1; } }

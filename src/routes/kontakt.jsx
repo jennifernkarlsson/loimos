@@ -118,7 +118,22 @@ function Field({ id, label, error, onChange, ...rest }) {
   return (
     <div className="bk-field">
       <label htmlFor={id}>{label}</label>
-      <input id={id} {...rest} aria-invalid={!!error} aria-describedby={error ? id + '-fel' : undefined} onChange={(e) => onChange(e.target.value)} />
+      {rest.type === 'number' ? (
+        <div className="num">
+          <input id={id} {...rest} aria-invalid={!!error} aria-describedby={error ? id + '-fel' : undefined} onChange={(e) => onChange(e.target.value)} />
+          {/* Egna bruna pilar istället för webbläsarens. Tangentbordet använder piltangenterna i fältet. */}
+          <div className="num__btns">
+            <button type="button" tabIndex={-1} aria-label="Öka" onClick={() => onChange(String((Number(rest.value) || 0) + 1))}>
+              <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 5l4-4 4 4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+            </button>
+            <button type="button" tabIndex={-1} aria-label="Minska" onClick={() => onChange(String(Math.max(Number(rest.min) || 0, (Number(rest.value) || 0) - 1)))}>
+              <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+            </button>
+          </div>
+        </div>
+      ) : (
+        <input id={id} {...rest} aria-invalid={!!error} aria-describedby={error ? id + '-fel' : undefined} onChange={(e) => onChange(e.target.value)} />
+      )}
       {error && <p className="bk-error" id={id + '-fel'} role="alert">{error}</p>}
     </div>
   )
