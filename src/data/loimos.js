@@ -24,7 +24,7 @@ export const packages = [
     text: 'Du vistas en dag i naturen, balanserar nervsystemet med focusing somatics och svettas ut all stress i den vedeldade bastun.',
     includes: ['Övernattning på Prästgården', 'Gruppklass i focusing somatics', 'Vedeldad bastu och kallbad', 'Välkomstbubbel', 'Picknickväska till lunchvandringen', 'Vegetarisk middag', 'Cykel och karta över vandringslederna'],
     price: 2400, unit: 'per person', perPerson: true, bookable: true,
-    image: '/images/paket-reset.jpg', heroPos: '50% 58%',
+    image: '/images/paket-reset.jpg', heroPos: '50% 62%',
     dates: [
       { id: '2027-08-14', label: 'Lör 14 – sön 15 augusti', left: 4 },
       { id: '2027-09-11', label: 'Lör 11 – sön 12 september', left: 8 },
@@ -67,7 +67,7 @@ export const packages = [
     text: 'Ni kommer ut med morgonfärjan, får en guidad tur på ön och sedan väntar varm bastu, vedugnspizza och lunchdisco. Färjan hem går 16:45.',
     includes: ['Kaffe och smörgås vid ankomst', 'Guidad tur om öns natur och historia', 'Bastubad', 'Vedugnspizza', 'DJ, disco och karaoke'],
     price: 420, unit: 'per person', perPerson: true, minPeople: 6, bookable: true,
-    image: '/images/paket-kalaset-skal.jpg', heroPos: '50% 43%',
+    image: '/images/paket-kalaset-skal.jpg', heroPos: '50% 45%',
     dates: [
       { id: '2027-08-21', label: 'Lör 21 augusti', left: 20 },
       { id: '2027-10-02', label: 'Lör 2 oktober', left: 30 },
