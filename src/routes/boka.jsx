@@ -134,7 +134,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
       ['Antal', persons(choice.people)],
       ['Pris', hela ? kr(sauna.private.price) : `${choice.people} × ${kr(sauna.shared.price)}`],
     ]
-    hero = { title: 'Boka bastu', sub: 'Bastuvärme och kallbad under bar himmel.', image: '/images/hero-bastu-skopa.jpg', pos: '100% 73%', alt: 'En bastuskopa i mässing häller vatten över heta stenar så att ångan stiger' }
+    hero = { title: 'Boka bastu', sub: 'Bastuvärme och kallbad under bar himmel.', image: '/images/hero-bastu-skopa.jpg', pos: '100% 70%', alt: 'En bastuskopa i mässing häller vatten över heta stenar så att ångan stiger' }
   } else if (typ === 'paket') {
     total = pkg.perPerson ? price * choice.people : price
     title = pkg.name + (optName ? ' · ' + optName : '')
@@ -192,7 +192,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
       ['Antal', persons(choice.people)],
       ['Pris', `${kr(camping.price)} × ${choice.people} × ${nights}`],
     ]
-    hero = { title: 'Boka tältplats', sub: 'Tälta under trädkronorna, nära bastun och havet.', image: '/images/camping-talt-ljus.jpg', alt: 'Tält mellan träden på gården', pos: '50% 41%' }
+    hero = { title: 'Boka tältplats', sub: 'Tälta under trädkronorna, nära bastun och havet.', image: '/images/camping-talt-ljus.jpg', alt: 'Tält mellan träden på gården', pos: '32% 52%' }
   }
 
   function validateStep1() {
