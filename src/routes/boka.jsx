@@ -326,7 +326,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
   )
 
   return (
-    <BookingShell title={hero.title} sub={hero.sub} image={hero.image} imageAlt={hero.alt} variant={variant} bar={bar} compact
+    <BookingShell title={hero.title} sub={hero.sub} image={hero.image} imageAlt={hero.alt} variant={variant} bar={bar} compact heroPos={hero.pos}
       eyebrow={{ bastu: 'Bastuträdgård', paket: 'Upplevelsepaket', event: 'Event', camping: 'Camping' }[typ] || 'Boka'}>
       <div className="bk__head">
         <p className="bk__eyebrow" aria-live="polite">Steg {step} av 3</p>

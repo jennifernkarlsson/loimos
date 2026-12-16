@@ -67,7 +67,7 @@ export const packages = [
     text: 'Ni kommer ut med morgonfärjan, får en guidad tur på ön och sedan väntar varm bastu, vedugnspizza och lunchdisco. Färjan hem går 16:45.',
     includes: ['Kaffe och smörgås vid ankomst', 'Guidad tur om öns natur och historia', 'Bastubad', 'Vedugnspizza', 'DJ, disco och karaoke'],
     price: 420, unit: 'per person', perPerson: true, minPeople: 6, bookable: true,
-    image: '/images/paket-kalaset-skal.jpg', heroPos: '50% 40%',
+    image: '/images/paket-kalaset-skal.jpg', heroPos: '50% 47%',
     dates: [
       { id: '2027-08-21', label: 'Lör 21 augusti', left: 20 },
       { id: '2027-10-02', label: 'Lör 2 oktober', left: 30 },
