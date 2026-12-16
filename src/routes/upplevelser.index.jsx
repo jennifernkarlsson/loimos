@@ -29,7 +29,6 @@ function Packages() {
               <h1>Upplevelser på Loimos</h1>
               <p className="page-hero__sub">Här väntar allt från naturnära retreats till middagar över öppen eld.</p>
             </div>
-            <a href="#paket" className="btn page-hero__btn">Utforska paket</a>
           </div>
         </div>
       </div>

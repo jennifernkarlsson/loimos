@@ -97,7 +97,6 @@ function WholeVenue() {
                     <h1>Boka hela Loimos</h1>
                     <p className="page-hero__sub">För arbetslaget, bröllopet eller festen.</p>
                   </div>
-                  <a href="#skraddarsy" className="btn page-hero__btn">Skräddarsy paket</a>
                 </div>
               </div>
             </div>
