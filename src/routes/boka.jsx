@@ -87,7 +87,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
   const [step, setStep] = useState(1)
   const [showIncludes, setShowIncludes] = useState(false)
   const [choice, setChoice] = useState({
-    date: datum || '', time: '', kind: sort || 'gemensam', people: pkg?.fixedPeople || 2, arrive: '', leave: '',
+    date: datum || '', time: '', kind: sort || 'gemensam', people: pkg?.fixedPeople || Math.max(2, pkg?.minPeople || 0), arrive: '', leave: '',
     // Förvalt: alternativet i länken, annars det första som går att boka.
     opt: val || pkg?.options?.find((o) => !o.request)?.id || '',
   })
@@ -152,7 +152,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
       ['Antal', persons(choice.people)],
       ['Pris', breakdown],
     ]
-    hero = { title: 'Boka ' + pkg.name, sub: pkg.label, image: pkg.image, alt: '' }
+    hero = { title: 'Boka ' + pkg.name, sub: pkg.label, image: pkg.image, alt: '', pos: pkg.heroPos }
   } else if (typ === 'event') {
     const team = ev.unit === 'per lag'
     const n = choice.people
@@ -509,7 +509,7 @@ function PackageStep({ pkg, choice, set, errors }) {
           </div>
         </div>
       ) : (
-        <div className="bk-box"><Counter label="Antal personer" value={choice.people} max={12} onChange={(v) => set('people', v)} /></div>
+        <div className="bk-box"><Counter label="Antal personer" hint={pkg.minPeople ? `Minst ${pkg.minPeople} personer` : undefined} value={choice.people} min={pkg.minPeople || 1} max={12} onChange={(v) => set('people', v)} /></div>
       )}
     </>
   )

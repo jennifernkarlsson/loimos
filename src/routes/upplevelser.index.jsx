@@ -51,7 +51,7 @@ function PackagePanel({ pkg, flip }) {
   const headingId = 'paket-' + pkg.id
   return (
     <section className={'garden-book pkg-panel' + (flip ? ' pkg-panel--flip' : '')} id={pkg.id} aria-labelledby={headingId}>
-      <img className="garden-book__img" src={pkg.image} alt="" loading="lazy" />
+      <img className="garden-book__img" src={pkg.image} alt="" loading="lazy" style={pkg.cardPos ? { objectPosition: pkg.cardPos } : undefined} />
       <div className="garden-book__panel">
         <div className="garden-book__blur" style={{ backgroundImage: `url('${pkg.image}')` }} aria-hidden="true" />
         <div className="garden-book__text">
