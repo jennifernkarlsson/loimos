@@ -2431,3 +2431,4 @@ a.adm-name--read { font-weight: 400; }
 .inquiry__choices { gap: 16px; }
 .bk__actions { gap: 16px; }
 @media (max-width: 767px) { .inquiry.bk.bk--ljus { padding-top: 48px; margin-bottom: 64px; } }
+.inquiry.bk.bk--ljus { border-top: 0; }
