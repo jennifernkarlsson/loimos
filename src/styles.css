@@ -2282,3 +2282,6 @@ a.adm-name--read { font-weight: 400; }
 @media (hover: hover) and (min-width: 769px) { .adm .adm-btn--danger:hover { background: #E37B62; border-color: #E37B62; } }
 .adm button.adm-btn.adm-btn--danger:not(.adm-btn--primary), .adm button.adm-btn.adm-btn--danger:not(.adm-btn--primary):hover { background: #D9573B; border-color: #D9573B; color: #20170F; }
 @media (hover: hover) and (min-width: 769px) { .adm button.adm-btn.adm-btn--danger:not(.adm-btn--primary):hover { background: #E37B62; border-color: #E37B62; } }
+/* Avboka i vinröd */
+.adm button.adm-btn.adm-btn--danger:not(.adm-btn--primary), .adm button.adm-btn.adm-btn--danger:not(.adm-btn--primary):hover { background: #7A2531; border-color: #7A2531; color: #FAF1E8; }
+@media (hover: hover) and (min-width: 769px) { .adm button.adm-btn.adm-btn--danger:not(.adm-btn--primary):hover { background: #8E3240; border-color: #8E3240; } }
