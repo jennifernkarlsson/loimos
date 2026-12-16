@@ -2486,3 +2486,9 @@ a.adm-name--read { font-weight: 400; }
 .bk-counter__fixed { margin-right: 0; }
 .bk--ljus .bk-counter .bk-label + .bk-hint { margin-top: 4px; }
 .bk-counter__fixed { margin-right: 24px; }
+/* Justeringsläge för headerbilder (&justera i adressen). */
+.hero-tune { position: fixed; z-index: 100; right: 16px; bottom: 16px; display: grid; gap: 8px; width: 280px; padding: 16px; background: #FFFBF7; border: 1px solid #D1C4B6; box-shadow: 0 8px 24px rgba(42, 31, 23, .2); font: 400 14px/20px var(--sans); color: var(--ink); }
+.hero-tune p { margin: 0; }
+.hero-tune label { display: grid; gap: 4px; }
+.hero-tune input { width: 100%; accent-color: var(--brand); }
+.hero-tune button { padding: 8px; border: 1px solid var(--ink); background: none; font: 500 12px/16px var(--sans); text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }

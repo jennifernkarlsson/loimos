@@ -206,9 +206,16 @@ export function PageIntro({ eyebrow, title, children }) {
 // Hero överst och en panel med bild till vänster och mörk textyta till höger, som bokningspanelerna
 // på Bastuträdgård och Upplevelser. Används av /boka och /bekraftelse.
 export function BookingShell({ title, sub, image, imageAlt, variant, bar, eyebrow = 'Boka', compact, heroPos, children }) {
+  // Justeringsläge: lägg till &justera i adressen för att flytta bilden med reglage och läsa av värdet.
+  const [tune, setTune] = useState(false)
+  const [pos, setPos] = useState(null)
+  useEffect(() => { setTune(window.location.search.includes('justera')) }, [])
+  const start = (heroPos || '50% 64%').split(' ').map((v) => parseFloat(v))
+  const [x, y] = pos || start
+  const posText = `${Math.round(x)}% ${Math.round(y)}%`
   return (
     <>
-      <div className={'page-hero page-hero--bk' + (compact ? ' page-hero--kort' : '')} style={image ? { '--bk-hero': `url('${image}')`, ...(heroPos ? { '--bk-pos': heroPos } : {}) } : undefined}>
+      <div className={'page-hero page-hero--bk' + (compact ? ' page-hero--kort' : '')} style={image ? { '--bk-hero': `url('${image}')`, '--bk-pos': posText } : undefined}>
         <SiteHeader variant="over" />
         <div className="page-hero__inner">
           <div className="page-hero__text">
@@ -225,6 +232,14 @@ export function BookingShell({ title, sub, image, imageAlt, variant, bar, eyebro
         <div className="bk__panel">{children}{bar}</div>
       </main>
       <SiteFooter />
+      {tune && (
+        <div className="hero-tune">
+          <p>Bildens läge: <strong>{posText}</strong></p>
+          <label>Upp/ner <input type="range" min="0" max="100" value={Math.round(y)} onChange={(e) => setPos([x, +e.target.value])} /></label>
+          <label>Vänster/höger <input type="range" min="0" max="100" value={Math.round(x)} onChange={(e) => setPos([+e.target.value, y])} /></label>
+          <button type="button" onClick={() => navigator.clipboard?.writeText(posText)}>Kopiera värdet</button>
+        </div>
+      )}
     </>
   )
 }
