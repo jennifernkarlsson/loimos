@@ -32,7 +32,7 @@ function Home() {
         <section className="split split--intro">
           <div className="split__text">
             <h2>Nu tänds elden på Holmön</h2>
-            <p>Den 1 augusti 2027 öppnar Loimos på Holmön.<br />Här väntar en bastuträdgård vid havet, naturnära upplevelsepaket och event som samlar ön hela året. Varmt välkomna!</p>
+            <p>Den 1 augusti 2027 öppnar Loimos på Holmön. Här väntar en bastuträdgård vid havet, naturnära upplevelsepaket och event som samlar ön hela året. Ni är varmt välkomna!</p>
           </div>
           <img className="split__img" src="/images/intro-bastu.jpg" alt="En bastuskopa i mässing häller vatten över heta bastustenar så att ångan stiger" />
         </section>
