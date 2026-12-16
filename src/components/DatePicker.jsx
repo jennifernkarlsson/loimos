@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { formatDate, shortDate } from '../data/loimos'
+import { TODAY } from '../data/now'
 
 // Egen kalender i Loimos färger. Webbläsarens inbyggda kalender går inte att färgsätta.
 // Datum är text i formen "2027-08-14", precis som i resten av bokningen.
@@ -104,7 +105,8 @@ export function DatePicker({ id, label, value, min, rangeStart, rangeEnd, invali
               return (
                 <button type="button" key={d} data-day={d} disabled={d < min} tabIndex={d === focusDay ? 0 : -1}
                   style={i === 0 ? { gridColumnStart: offset + 1 } : undefined}
-                  className={(selected || edge ? 'is-selected' : '') + (between ? ' is-between' : '')}
+                  className={(selected || edge ? 'is-selected' : '') + (between ? ' is-between' : '') + (d === TODAY ? ' is-today' : '')}
+                  aria-current={d === TODAY ? 'date' : undefined}
                   aria-label={formatDate(d)} aria-pressed={selected} onClick={() => pick(d)}>
                   {toDate(d).getDate()}
                 </button>

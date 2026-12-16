@@ -26,10 +26,10 @@ export const Route = createFileRoute('/boka')({
 })
 
 const stepTitles = {
-  bastu: 'Fyll i dina önskemål',
-  paket: 'Välj datum',
+  bastu: 'Välj bastu, antal, datum och tid',
+  paket: 'Välj datum och ange antal',
   camping: 'Välj datum och ange antal',
-  event: 'Hur många kommer?',
+  event: 'Ange antal personer',
 }
 const origin = {
   bastu: { to: '/bastutradgard', label: 'Bastuträdgård' },
@@ -242,7 +242,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
     : step === 2
       ? { label: 'Granska bokning', onClick: () => go(3) }
       : { label: 'Bekräfta bokning', onClick: confirm }
-  const heading = step === 1 ? (g && typ === 'bastu' ? 'Hur vill du basta?' : typ === 'paket' && pkg.options.filter((o) => !o.request).length > 1 ? 'Välj alternativ och datum' : stepTitles[typ]) : step === 2 ? 'Fyll i dina uppgifter' : 'Granska din bokning'
+  const heading = step === 1 ? (g && typ === 'bastu' ? 'Hur vill du basta?' : typ === 'paket' && pkg.options.filter((o) => !o.request).length > 1 ? 'Välj alternativ, datum och antal' : typ === 'event' && ev?.unit === 'per lag' ? 'Ange antal lag' : stepTitles[typ]) : step === 2 ? 'Fyll i dina uppgifter' : 'Granska din bokning'
   const factLine = facts.filter(([k, v]) => k !== 'Plats' && v).map(([, v]) => v).join(' · ')
 
   // Tydlig (Figma: Boka bastu - Tydlig 3): numrerade frågor i en spalt och en bokningsrad som följer med.

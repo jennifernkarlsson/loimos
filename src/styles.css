@@ -2395,3 +2395,16 @@ a.adm-name--read { font-weight: 400; }
 .bk--ljus .bk-bar__label { display: block; margin: 0 0 2px; font: 500 12px/16px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--text-on-light-soft); }
 .page-hero.page-hero--kort { background-position: center, var(--bk-pos, 50% 64%), center; }
 .bk--ljus .bk-cal { scroll-margin-bottom: 24px; }
+/* Dagens datum: kort streck under siffran. */
+.bk-cal__grid button.is-today { position: relative; }
+.bk-cal__grid button.is-today::after { content: ''; position: absolute; left: 50%; bottom: 6px; width: 16px; height: 2px; transform: translateX(-50%); background: var(--today, #CD7F35); }
+.bk-cal__grid button.is-today.is-selected::after { background: var(--cream); }
+/* Fullbokade och för få platser: ser inte klickbar ut. Ingen fyllning, ljus kant, genomstruken tid, all text i samma mjukbruna (6:1). */
+.bk--ljus .bk-time:disabled { background: transparent; border-color: #E3D6C4; color: var(--text-on-light-soft); opacity: 1; }
+.bk--ljus .bk-time:disabled .bk-choice__title { text-decoration: line-through; }
+.bk--ljus .bk-time:disabled .bk-choice__sub { color: var(--text-on-light-soft); }
+/* Radioknappar i datumlistan: egen ring utan inre vit ring. Vald = fylld orange punkt. */
+.bk--ljus .bk-row input[type=radio] { appearance: none; -webkit-appearance: none; flex: 0 0 auto; width: 20px; height: 20px; margin: 0; border-radius: 50%; border: 1.5px solid #6B5444; background: transparent; cursor: pointer; }
+.bk--ljus .bk-row input[type=radio]:checked { border-color: var(--orange-dark); background: var(--orange-dark); }
+.bk--ljus .bk-row input[type=radio]:disabled { border-color: #D1C4B6; cursor: not-allowed; }
+.bk--ljus .bk-row input[type=radio]:focus-visible { outline: 2px solid var(--orange-dark); outline-offset: 3px; }
