@@ -2345,3 +2345,14 @@ a.adm-name--read { font-weight: 400; }
 .bk--ljus .bk-bar__back:hover { background: rgba(42, 31, 23, .06); }
 @media (max-width: 600px) { .page-hero--bk { min-height: 300px; } .bk.bk--ljus { margin-top: 40px; } }
 .bk--ljus .bk-bar__price { align-items: flex-end; text-align: right; }
+
+/* Bokningsflödet enligt Figma "Test version 5 - GO GO": fyllda sandfält med ljus kant, ljus skiljelinje.
+   Accentfärgen är en ljusare brun (#95583A) så den inte blandas ihop med den mörkbruna texten. */
+.bk--ljus { --bk-accent: #95583A; }
+.bk--ljus :is(.bk-box, .bk-date__field, .bk-field input, .bk-field textarea, .bk-choice:not(.is-selected), .bk-arrow, .bk-counter__controls button) { background: #EFE4D9; border-color: #D1C4B6; }
+.bk--ljus .bk-bar { border-top-color: #EADDD0; }
+.bk--ljus .bk__eyebrow, .bk--ljus .bk-sum__eyebrow, .bk--ljus .bk-choice__sub, .bk--ljus .bk-row__sub, .bk--ljus .bk-sum__foot p, .bk--ljus .bk-link { color: var(--bk-accent); }
+.bk--ljus .bk-choice.is-selected { background: var(--bk-accent); border-color: var(--bk-accent); color: #FFF8F1; }
+.bk--ljus .bk-choice.is-selected .bk-choice__sub { color: #F6E7D8; }
+.bk--ljus .bk-choice:hover:not(:disabled), .bk--ljus .bk-arrow:hover:not(:disabled) { border-color: var(--bk-accent); }
+.bk--ljus { --bk-accent: #8C5234; } .bk--ljus .bk-bar__unit { color: #9A5318; }
