@@ -61,7 +61,7 @@ function spotsLeft(date, time) {
 
 function Booking() {
   const { typ, paket, datum, sort, val, event, v: rawV } = Route.useSearch()
-  const v = rawV === 'std' ? undefined : rawV
+  const v = rawV === 'std' ? undefined : rawV || 'ljus'
   // key gör att flödet börjar om när man byter typ eller paket via menyn.
   return <BookingFlow key={typ + (paket || '') + (sort || '') + (val || '') + (event || '') + (v || '')} typ={typ} paket={paket} datum={datum} sort={sort} val={val} event={event} variant={v} />
 }

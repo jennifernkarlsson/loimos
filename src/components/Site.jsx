@@ -208,7 +208,7 @@ export function PageIntro({ eyebrow, title, children }) {
 export function BookingShell({ title, sub, image, imageAlt, variant, bar, eyebrow = 'Boka', children }) {
   return (
     <>
-      <div className="page-hero">
+      <div className="page-hero page-hero--bk" style={image ? { '--bk-hero': `url('${image}')` } : undefined}>
         <SiteHeader variant="over" />
         <div className="page-hero__inner">
           <div className="page-hero__text">
@@ -222,11 +222,9 @@ export function BookingShell({ title, sub, image, imageAlt, variant, bar, eyebro
       </div>
       <main id="innehall" className={'bk' + (variant ? ' bk--' + variant : '')}>
         <img className="bk__img" src={image} alt={imageAlt} />
-        <div className="bk__panel">{children}</div>
+        <div className="bk__panel">{children}{bar}</div>
       </main>
-      {bar}
-      {/* I bokningsflödet med bar ersätter baren footern, så att fokus ligger på bokningen. */}
-      {!bar && <SiteFooter />}
+      <SiteFooter />
     </>
   )
 }

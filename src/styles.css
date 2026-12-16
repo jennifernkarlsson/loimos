@@ -2321,3 +2321,27 @@ a.adm-name--read { font-weight: 400; }
   .adm-main:has(.adm-cal) .adm-top .adm-filters { margin-bottom: 0; }
   .adm-main:has(.adm-cal) > .adm-top { margin-bottom: -8px; }
 }
+
+/* ===== Bokningsflödet: ljust, en kolumn, sammanfattning ovanför knapparna (Figma "Bokning test v4") ===== */
+.page-hero--bk { min-height: 380px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(rgba(20, 14, 10, .5), rgba(20, 14, 10, .62)), var(--bk-hero, none) center / cover no-repeat, #3D261B; }
+.page-hero--bk .page-hero__inner { padding-bottom: 56px; }
+.bk.bk--ljus { grid-template-columns: 1fr; width: min(100% - 2 * var(--px), 640px); margin: 56px auto 96px; }
+.bk--ljus .bk__img { display: none; }
+.bk--ljus .bk__panel { background: none; padding: 0; gap: 32px; }
+.bk--ljus :is(.bk-box, .bk-date__field, .bk-field input, .bk-field textarea) { border-color: #2A1F17; background: transparent; color: var(--ink); }
+.bk--ljus .bk-box * { color: var(--ink); }
+/* Sammanfattningen och knapparna ligger i flödet, inte som en list längst ner */
+.bk--ljus .bk-bar { position: static; padding: 24px 0 0; background: none; border-top: 1px solid #2A1F17; color: var(--ink); }
+.bk--ljus .bk-bar__in { display: grid; grid-template-columns: 1fr auto; gap: 20px 24px; align-items: start; }
+.bk--ljus .bk-bar__right { display: contents; }
+.bk--ljus .bk-bar__price { grid-column: 2; grid-row: 1; }
+.bk--ljus .bk-bar__btns { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; gap: 16px; margin-top: 16px; }
+.bk--ljus .bk-bar__eyebrow { display: none; }
+.bk--ljus .bk-bar__title { color: var(--ink); font: 500 16px/24px var(--sans); letter-spacing: .02em; }
+.bk--ljus .bk-bar__facts { color: #6B5444; display: block; }
+.bk--ljus .bk-bar__total { color: var(--ink); }
+.bk--ljus .bk-bar__unit { color: #B5651D; }
+.bk--ljus .bk-bar__back { border-color: #2A1F17; color: var(--ink); }
+.bk--ljus .bk-bar__back:hover { background: rgba(42, 31, 23, .06); }
+@media (max-width: 600px) { .page-hero--bk { min-height: 300px; } .bk.bk--ljus { margin-top: 40px; } }
+.bk--ljus .bk-bar__price { align-items: flex-end; text-align: right; }
