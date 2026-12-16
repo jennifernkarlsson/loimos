@@ -2356,3 +2356,11 @@ a.adm-name--read { font-weight: 400; }
 .bk--ljus .bk-choice.is-selected .bk-choice__sub { color: #F6E7D8; }
 .bk--ljus .bk-choice:hover:not(:disabled), .bk--ljus .bk-arrow:hover:not(:disabled) { border-color: var(--bk-accent); }
 .bk--ljus { --bk-accent: #8C5234; } .bk--ljus .bk-bar__unit { color: #9A5318; }
+
+/* Kalender och val: återanvänd gränssnittets färger. Kalendern ljusare än sidan så den lyfter som popup.
+   Valt = footerns mörkbruna (--brand), spann/hover = boxarnas sandfärg. */
+.bk--ljus .bk-cal { background: #FFFBF7; border: 1px solid #D1C4B6; box-shadow: 0 16px 40px rgba(42, 31, 23, .18); }
+.bk--ljus .bk-cal__grid button:hover:not(:disabled), .bk--ljus .bk-cal__grid button.is-between, .bk--ljus .bk-cal__head button:hover:not(:disabled) { background: #EFE4D9; }
+.bk--ljus .bk-cal__grid button.is-selected, .bk--ljus .bk-cal__grid button.is-selected:hover { background: var(--brand); color: var(--cream); }
+.bk--ljus .bk-choice.is-selected, .bk--ljus .bk-time.is-selected { background: var(--brand); border-color: var(--brand); color: var(--cream); }
+.bk--ljus .bk-choice.is-selected .bk-choice__sub { color: var(--text-on-dark-soft); }
