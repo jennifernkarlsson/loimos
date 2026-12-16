@@ -133,7 +133,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
       ['Antal', persons(choice.people)],
       ['Pris', hela ? kr(sauna.private.price) : `${choice.people} × ${kr(sauna.shared.price)}`],
     ]
-    hero = { title: 'Boka bastu', sub: 'Bastuvärme och kallbad under bar himmel.', image: '/images/boka-bastu.jpg', alt: 'En bastuskopa i mässing häller vatten över heta stenar så att ångan stiger' }
+    hero = { title: 'Boka bastu', sub: 'Bastuvärme och kallbad under bar himmel.', image: '/images/hero-bastu-skopa.jpg', pos: '100% 73%', alt: 'En bastuskopa i mässing häller vatten över heta stenar så att ångan stiger' }
   } else if (typ === 'paket') {
     total = pkg.perPerson ? price * choice.people : price
     title = pkg.name + (optName ? ' · ' + optName : '')
