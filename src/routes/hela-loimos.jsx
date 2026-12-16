@@ -122,7 +122,7 @@ function WholeVenue() {
               </div>
             </section>
 
-            <section className="bk inquiry" id="forfragan" aria-labelledby="forfragan-rubrik">
+            <section className="bk bk--ljus inquiry" id="forfragan" aria-labelledby="forfragan-rubrik">
               <form className="bk__panel" onSubmit={submit} noValidate>
                 <div className="bk__head">
                   <p className="bk__eyebrow">Skicka förfrågan</p>

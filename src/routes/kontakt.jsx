@@ -69,7 +69,7 @@ function Contact() {
 
             <Highlights items={[['tel', 'Ring oss', '070-000 00 00'], ['mejl', 'Mejla', 'hej@loimos.se'], ['bat', 'Hitta hit', 'Färja från Norrfjärden, ca 45 min']]} />
 
-            <section className="bk inquiry" id="meddelande" aria-labelledby="meddelande-rubrik">
+            <section className="bk bk--ljus inquiry" id="meddelande" aria-labelledby="meddelande-rubrik">
               <form className="bk__panel" onSubmit={submit} noValidate>
                 <div className="bk__head">
                   <p className="bk__eyebrow">Kontakta oss</p>

@@ -2423,3 +2423,11 @@ a.adm-name--read { font-weight: 400; }
 .bk--ljus .bk-row input[type=radio]:checked { border: 1.5px solid var(--brand); background: radial-gradient(circle, var(--brand) 0 4.5px, transparent 5px); }
 .bk--ljus .bk-row input[type=radio]:focus-visible { outline-color: var(--brand); }
 .bk--ljus .bk-row__sub { color: var(--text-on-light-soft); }
+
+/* Kontakt- och förfrågningsformulär i samma ljusa stil som bokningen, med tunn skiljelinje ovanför. */
+.inquiry.bk.bk--ljus { width: min(100% - 2 * var(--px), 640px); margin: 0 auto 96px; padding-top: 64px; border-top: 1px solid #D1C4B6; }
+.inquiry.bk--ljus .bk__panel { padding: 0; }
+.inquiry.bk--ljus .bk__actions .btn { width: 100%; }
+.inquiry__choices { gap: 16px; }
+.bk__actions { gap: 16px; }
+@media (max-width: 767px) { .inquiry.bk.bk--ljus { padding-top: 48px; margin-bottom: 64px; } }
