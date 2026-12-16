@@ -499,7 +499,15 @@ function PackageStep({ pkg, choice, set, errors }) {
         <FieldError id="f-date" msg={errors.date} />
       </fieldset>
       {pkg.fixedPeople ? (
-        <p className="bk-hint">Paketet gäller för {pkg.fixedPeople} personer.</p>
+        <div className="bk-box">
+          <div className="bk-counter">
+            <div>
+              <p className="bk-label">Antal personer</p>
+              <p className="bk-hint">Paketet gäller för {pkg.fixedPeople === 2 ? 'två' : pkg.fixedPeople} personer</p>
+            </div>
+            <div className="bk-counter__controls"><output className="bk-counter__fixed">{pkg.fixedPeople}</output></div>
+          </div>
+        </div>
       ) : (
         <div className="bk-box"><Counter label="Antal personer" value={choice.people} max={12} onChange={(v) => set('people', v)} /></div>
       )}

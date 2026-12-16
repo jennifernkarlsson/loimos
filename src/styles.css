@@ -2482,3 +2482,4 @@ a.adm-name--read { font-weight: 400; }
 .bk-inc__label { margin-bottom: 12px; }
 .bk-inc__list { margin-bottom: 12px; }
 .bk-inc__toggle { gap: 8px; }
+.bk-counter__fixed { display: grid; place-items: center; width: 44px; height: 44px; margin-right: 44px; font-size: 22px; }
