@@ -2367,3 +2367,4 @@ a.adm-name--read { font-weight: 400; }
 .bk-bar__note { display: none; }
 .bk--ljus .bk-bar__note { display: block; grid-column: 1 / -1; margin: 0; font: 400 14px/20px var(--sans); color: var(--text-on-light-soft); }
 .bk--ljus .bk-bar__note + .bk-bar__btns { margin-top: 0; }
+.bk--ljus .bk-bar__back { padding-left: 40px; padding-right: 40px; }
