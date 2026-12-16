@@ -2476,3 +2476,9 @@ a.adm-name--read { font-weight: 400; }
 .bk-inc__toggle:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .bk--ljus .bk-bar__btns { margin-top: 4px; }
 .bk-inc__label { margin-bottom: 10px; }
+/* Spacing i 4/8-steg. */
+.bk--ljus .bk-bar__label { margin-bottom: 4px; }
+.bk-cal__grid button.is-today::after { bottom: 4px; }
+.bk-inc__label { margin-bottom: 12px; }
+.bk-inc__list { margin-bottom: 12px; }
+.bk-inc__toggle { gap: 8px; }
