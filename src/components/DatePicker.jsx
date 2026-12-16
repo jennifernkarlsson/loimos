@@ -26,16 +26,13 @@ export function DatePicker({ id, label, value, min, rangeStart, rangeEnd, invali
   const month = monthStart(focusDay)
 
   // Rulla så att hela kalendern syns, även ovanför bokningsbaren i nederkant.
-  // När den stängs rullar sidan tillbaka dit den var, så hela flödet (med eyebrow) syns igen.
+  // När den stängs ligger sidan kvar där den är, så att Fortsätt-knappen syns.
   const savedY = useRef(null)
   useEffect(() => {
     const smooth = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
     if (open) {
       savedY.current = window.scrollY
       ref.current?.querySelector('.bk-cal')?.scrollIntoView({ block: 'nearest', behavior: smooth })
-    } else if (savedY.current != null) {
-      window.scrollTo({ top: savedY.current, behavior: smooth })
-      savedY.current = null
     }
   }, [open])
 
