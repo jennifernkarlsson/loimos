@@ -2382,3 +2382,7 @@ a.adm-name--read { font-weight: 400; }
 .bk--ljus .bk-counter__controls button, .bk--ljus .bk-counter__controls button:hover:not(:disabled) { background: transparent; border: 0; }
 .page-hero.page-hero--kort { background-position: center, 50% 64%, center; }
 .page-hero.page-hero--kort { background-image: linear-gradient(rgba(20,14,10,.38), rgba(20,14,10,.5)), var(--bk-hero, none); }
+/* Camping: headern fyller ut skärmen så att villkorsraden under knapparna hamnar precis i nederkant av första vyn. */
+.page-hero.page-hero--kort { display: flex; flex-direction: column; min-height: clamp(228px, calc(100svh - 572px), 520px); }
+.page-hero--kort .page-hero__inner { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+@media (max-width: 767px) { .page-hero.page-hero--kort { min-height: clamp(190px, calc(100svh - 667px), 420px); } }
