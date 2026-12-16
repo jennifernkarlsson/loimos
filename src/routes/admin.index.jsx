@@ -252,13 +252,9 @@ function AdminOverview() {
           <div className="adm-panel__links">
             <Link className="adm-textlink" to="/admin/kalender" search={{ m: sel.date.slice(0, 7) }}>Visa i kalendern</Link>
             {sel.paid && <button type="button" className="adm-textlink" onClick={() => markPaid(sel, false)}>Ångra betald</button>}
-          </div>
-        </div>
-        )}
-        {!sel.cancelled && !confirm && (
-          <div className="adm-panel__danger">
             <button type="button" className="adm-cancel" onClick={() => setConfirm(true)}>Avboka bokningen</button>
           </div>
+        </div>
         )}
       </aside>
     </div>
