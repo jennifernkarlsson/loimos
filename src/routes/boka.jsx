@@ -192,7 +192,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
       ['Antal', persons(choice.people)],
       ['Pris', `${kr(camping.price)} × ${choice.people} × ${nights}`],
     ]
-    hero = { title: 'Boka tältplats', sub: 'Tälta under trädkronorna, nära bastun och havet.', image: '/images/camping-talt-natt.jpg', alt: 'Tält mellan träden på gården' }
+    hero = { title: 'Boka tältplats', sub: 'Tälta under trädkronorna, nära bastun och havet.', image: '/images/camping-talt-ljus.jpg', alt: 'Tält mellan träden på gården', pos: '50% 41%' }
   }
 
   function validateStep1() {

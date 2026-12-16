@@ -24,7 +24,7 @@ export const packages = [
     text: 'Du vistas en dag i naturen, balanserar nervsystemet med focusing somatics och svettas ut all stress i den vedeldade bastun.',
     includes: ['Övernattning på Prästgården', 'Gruppklass i focusing somatics', 'Vedeldad bastu och kallbad', 'Välkomstbubbel', 'Picknickväska till lunchvandringen', 'Vegetarisk middag', 'Cykel och karta över vandringslederna'],
     price: 2400, unit: 'per person', perPerson: true, bookable: true,
-    image: '/images/paket-reset.jpg', heroPos: '50% 54%',
+    image: '/images/paket-reset.jpg', heroPos: '50% 58%',
     dates: [
       { id: '2027-08-14', label: 'Lör 14 – sön 15 augusti', left: 4 },
       { id: '2027-09-11', label: 'Lör 11 – sön 12 september', left: 8 },
@@ -44,7 +44,7 @@ export const packages = [
     text: 'Äventyret börjar redan i Norrfjärden. Ni lämnar mobilerna och får en digitalkamera, en klocka, ett spel och en bok att skriva ner era minnen i. På Holmön väntar en uppvärmd bastu, kallbad och ett mysigt boende.',
     includes: ['Enskild bastu och kallbad', 'Morgonrockar och tofflor', 'Övernattning', 'Picknickkorg till dagsvandringen', 'Cyklar', 'En flaska bubbel', 'Middag på Novas Hamnkrog'],
     price: 4250, unit: 'för två', perPerson: false, fixedPeople: 2, bookable: true,
-    image: '/images/paket-romantik-natt.jpg', heroPos: '50% 49%', cardPos: '50% 38%',
+    image: '/images/paket-romantik-natt.jpg', heroPos: '50% 44%', cardPos: '50% 38%',
     dates: [
       { id: '2027-08-13', label: 'Fre 13 – lör 14 augusti', left: 2 },
       { id: '2027-09-10', label: 'Fre 10 – lör 11 september', left: 3 },
@@ -67,7 +67,7 @@ export const packages = [
     text: 'Ni kommer ut med morgonfärjan, får en guidad tur på ön och sedan väntar varm bastu, vedugnspizza och lunchdisco. Färjan hem går 16:45.',
     includes: ['Kaffe och smörgås vid ankomst', 'Guidad tur om öns natur och historia', 'Bastubad', 'Vedugnspizza', 'DJ, disco och karaoke'],
     price: 420, unit: 'per person', perPerson: true, minPeople: 6, bookable: true,
-    image: '/images/paket-kalaset-skal.jpg', heroPos: '50% 44%',
+    image: '/images/paket-kalaset-skal.jpg', heroPos: '50% 40%',
     dates: [
       { id: '2027-08-21', label: 'Lör 21 augusti', left: 20 },
       { id: '2027-10-02', label: 'Lör 2 oktober', left: 30 },
@@ -91,7 +91,7 @@ export const packages = [
     text: 'Börja på Båtmuseet med Kvarkens hemrökta sik, cykla vidare mellan smakstoppen och avsluta med middag över öppen eld innan färjan går hem 18:45.',
     includes: ['Hemrökt sik och rundvandring på Båtmuseet', 'Fyra smakstopp runt ön', 'Picknickkorg med kaffe och kaka', 'Cykel och vandringskarta', 'Middag över öppen eld'],
     price: 580, unit: 'per person', perPerson: true, bookable: true,
-    image: '/images/paket-sot-tand.jpg', heroPos: '50% 70%',
+    image: '/images/paket-sot-tand.jpg', heroPos: '50% 62%',
     dates: [
       { id: '2027-08-14', label: 'Lör 14 augusti', left: 10 },
       { id: '2027-09-18', label: 'Lör 18 september', left: 12 },
