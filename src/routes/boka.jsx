@@ -28,7 +28,7 @@ export const Route = createFileRoute('/boka')({
 const stepTitles = {
   bastu: 'Fyll i dina önskemål',
   paket: 'Välj datum',
-  camping: 'När kommer ni?',
+  camping: 'Ange antal och välj datum',
   event: 'Hur många kommer?',
 }
 const origin = {
