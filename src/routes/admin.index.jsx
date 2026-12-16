@@ -236,8 +236,8 @@ function AdminOverview() {
             <p id="avboka-rubrik" className="adm-confirm__title">Avboka {first}s bokning?</p>
             <p>{label(sel)}, {rangeText(sel.date, sel.endDate, true).toLowerCase()}{sel.time ? ' kl. ' + sel.time : ''}. Kom ihåg att meddela gästen.</p>
             <div className="adm-confirm__actions">
-              <button type="button" className="adm-btn adm-btn--primary" onClick={() => setConfirm(false)}>Behåll bokningen</button>
-              <button type="button" className="adm-btn" onClick={cancel}>Ja, avboka</button>
+              <button type="button" className="adm-btn adm-btn--danger" onClick={cancel}>Ja, avboka</button>
+              <button type="button" className="adm-btn" onClick={() => setConfirm(false)}>Behåll bokningen</button>
             </div>
           </div>
         ) : (
