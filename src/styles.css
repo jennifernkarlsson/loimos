@@ -2419,3 +2419,7 @@ a.adm-name--read { font-weight: 400; }
 .bk--ljus .bk-choice:not(.is-selected) .bk-choice__sub, .bk--ljus .bk-time:not(.is-selected) .bk-choice__sub { color: var(--text-on-light-soft); }
 .bk--ljus .bk-bar__unit { color: var(--bk-accent); }
 .bk--ljus .bk__eyebrow { font-weight: 600; }
+/* Radioknapp: mörkbrun ring med punkt i mitten (ingen vit fyllning). Platser kvar i mjukbrun som övriga valrutor. */
+.bk--ljus .bk-row input[type=radio]:checked { border: 1.5px solid var(--brand); background: radial-gradient(circle, var(--brand) 0 4.5px, transparent 5px); }
+.bk--ljus .bk-row input[type=radio]:focus-visible { outline-color: var(--brand); }
+.bk--ljus .bk-row__sub { color: var(--text-on-light-soft); }
