@@ -173,7 +173,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
       ['Antal', team ? n + ' lag' : persons(n)],
       ['Pris', breakdown],
     ]
-    hero = { title: 'Boka ' + ev.title, sub: `${cap(formatDate(ev.date))} · ${ev.time} · ${ev.place}`, image: ev.image, alt: '' }
+    hero = { title: 'Boka ' + ev.title, sub: `${cap(formatDate(ev.date))} · ${ev.time}`, image: ev.heroImage || ev.image, alt: '', pos: ev.heroPos }
   } else {
     total = camping.price * choice.people * nights
     title = `Camping · ${nights} ${nights === 1 ? 'natt' : 'nätter'}`
