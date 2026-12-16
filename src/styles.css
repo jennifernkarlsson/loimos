@@ -2267,3 +2267,13 @@ a.adm-name--read { font-weight: 400; }
 }
 @media (min-width: 1101px) { .home-venue--hela { grid-template-columns: 62fr 38fr; } }
 @media (min-width: 1101px) { .home-venue--hela { grid-template-columns: 620px 1fr; } }
+/* Panel öppen: fast kolumnbredd så "Markera betald" inte får tabellen att hoppa */
+@media (min-width: 769px) {
+  .adm-split .adm-table:not(.adm-table--q):not(.adm-table--day) { table-layout: fixed; }
+  .adm-split .adm-table:not(.adm-table--q):not(.adm-table--day) :is(th, td):nth-child(1) { width: 20%; }
+  .adm-split .adm-table:not(.adm-table--q):not(.adm-table--day) :is(th, td):nth-child(2) { width: auto; }
+  .adm-split .adm-table:not(.adm-table--q):not(.adm-table--day) :is(th, td):nth-child(3) { width: 21%; }
+  .adm-split .adm-table:not(.adm-table--q):not(.adm-table--day) :is(th, td):nth-child(4) { width: 9%; }
+  .adm-split .adm-table:not(.adm-table--q):not(.adm-table--day) :is(th, td):nth-child(5) { width: 12%; }
+  .adm-split .adm-table:not(.adm-table--q):not(.adm-table--day) :is(th, td):nth-child(6) { width: 150px; padding-left: 20px; }
+}
