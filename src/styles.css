@@ -2418,3 +2418,4 @@ a.adm-name--read { font-weight: 400; }
 /* Alla valrutor: rubrik i mörk text, undertext i mjukbrun. Lägen skiljs åt med fyllning och strykning, inte färg. */
 .bk--ljus .bk-choice:not(.is-selected) .bk-choice__sub, .bk--ljus .bk-time:not(.is-selected) .bk-choice__sub { color: var(--text-on-light-soft); }
 .bk--ljus .bk-bar__unit { color: var(--bk-accent); }
+.bk--ljus .bk__eyebrow { font-weight: 600; }
