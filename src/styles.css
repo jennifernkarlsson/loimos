@@ -2370,13 +2370,13 @@ a.adm-name--read { font-weight: 400; }
 .bk--ljus .bk-bar__back { padding-left: 40px; padding-right: 40px; }
 .bk--ljus .bk-bar__note { font-size: 13px; line-height: 20px; margin-top: -8px; } .bk--ljus .bk-bar__btns { margin-top: 16px; }
 
-/* Bokning: lägre hero så att Fortsätt-knappen syns direkt (även på 1366×768). */
-.page-hero.page-hero--bk { min-height: 0; }
-.page-hero--bk .page-hero__inner { padding-bottom: 40px; }
-.page-hero--bk .page-hero__text { gap: 8px; margin-top: 0; }
-.page-hero--bk h1 { font-size: 36px; line-height: 44px; }
-.page-hero--bk .page-hero__sub { font-size: 22px; line-height: 30px; }
-.bk.bk--ljus { margin-top: 40px; }
-@media (max-width: 767px) { .page-hero--bk .page-hero__inner { padding-bottom: 28px; } .page-hero--bk h1 { font-size: 28px; line-height: 36px; } .page-hero--bk .page-hero__sub { font-size: 18px; line-height: 26px; } .bk.bk--ljus { margin-top: 28px; } }
-.page-hero--bk .page-hero__text { margin-top: 20px; } @media (max-width: 767px) { .page-hero--bk .page-hero__text { margin-top: 12px; } }
+/* Camping: lägre hero så att Fortsätt-knappen syns direkt (även på 1366×768). */
+.page-hero.page-hero--kort { min-height: 0; }
+.page-hero--kort .page-hero__inner { padding-bottom: 40px; }
+.page-hero--kort .page-hero__text { gap: 8px; margin-top: 0; }
+.page-hero--kort h1 { font-size: 36px; line-height: 44px; }
+.page-hero--kort .page-hero__sub { font-size: 22px; line-height: 30px; }
+.page-hero--kort + main.bk.bk--ljus { margin-top: 40px; }
+@media (max-width: 767px) { .page-hero--kort .page-hero__inner { padding-bottom: 28px; } .page-hero--kort h1 { font-size: 28px; line-height: 36px; } .page-hero--kort .page-hero__sub { font-size: 18px; line-height: 26px; } .page-hero--kort + main.bk.bk--ljus { margin-top: 28px; } }
+.page-hero--kort .page-hero__text { margin-top: 20px; } @media (max-width: 767px) { .page-hero--kort .page-hero__text { margin-top: 12px; } }
 .bk--ljus .bk-counter__controls button, .bk--ljus .bk-counter__controls button:hover:not(:disabled) { background: transparent; border: 0; }
