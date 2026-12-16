@@ -85,6 +85,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
   const pkg = typ === 'paket' ? getPackage(paket) : null
   const ev = typ === 'event' ? getEvent(event) : null
   const [step, setStep] = useState(1)
+  const [showIncludes, setShowIncludes] = useState(false)
   const [choice, setChoice] = useState({
     date: datum || '', time: '', kind: sort || 'gemensam', people: pkg?.fixedPeople || 2, arrive: '', leave: '',
     // Förvalt: alternativet i länken, annars det första som går att boka.
@@ -294,6 +295,15 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
           <p className="bk-bar__eyebrow">Din bokning</p>
           <p className="bk-bar__title">{sumTitle}</p>
           <p className="bk-bar__facts">{facts.filter(([k, v]) => v && !((typ === 'bastu' || typ === 'camping') && k === 'Plats') && String(v).replace(/\s/g, ' ') !== 'Loimos, Holmön').map(([, v]) => v).join(' · ')}</p>
+          {pkg && (showIncludes ? (
+            <div className="bk-inc" id="bk-inc">
+              <p className="bk-inc__label">Det här ingår</p>
+              <ul className="bk-inc__list">{pkg.includes.map((item) => <li key={item}>{item}</li>)}</ul>
+              <button type="button" className="bk-inc__toggle" aria-expanded="true" aria-controls="bk-inc" onClick={() => setShowIncludes(false)}>Visa mindre<svg width="12" height="7" viewBox="0 0 14 8" aria-hidden="true" style={{ transform: 'rotate(180deg)' }}><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg></button>
+            </div>
+          ) : (
+            <p className="bk-inc__short">{pkg.cardIncludes} · <button type="button" className="bk-inc__toggle" aria-expanded="false" aria-controls="bk-inc" onClick={() => setShowIncludes(true)}>Visa allt<svg width="12" height="7" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg></button></p>
+          ))}
         </div>
         <div className="bk-bar__right">
           <div className="bk-bar__price">
@@ -493,11 +503,6 @@ function PackageStep({ pkg, choice, set, errors }) {
       ) : (
         <div className="bk-box"><Counter label="Antal personer" value={choice.people} max={12} onChange={(v) => set('people', v)} /></div>
       )}
-      {/* Det här ingår: hopfälld ruta i samma stil som fälten, smal pil nedåt. */}
-      <details className="bk-box bk-acc">
-        <summary>Det här ingår<svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.25" /></svg></summary>
-        <ul className="bk-includes">{pkg.includes.map((item) => <li key={item}>{item}</li>)}</ul>
-      </details>
     </>
   )
 }

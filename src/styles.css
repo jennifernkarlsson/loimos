@@ -2467,3 +2467,10 @@ a.adm-name--read { font-weight: 400; }
 .bk-acc[open] summary svg { transform: rotate(180deg); }
 .bk-acc summary:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
 .bk-acc .bk-includes { list-style: none; padding: 0 16px 20px; margin: -4px 0 0; font-size: 14px; line-height: 20px; color: var(--ink); }
+/* Paket: vad som ingår i sammanfattningen, kort rad + Visa allt. */
+.bk-inc__short { margin: 4px 0 0; font: 400 14px/20px var(--sans); color: var(--text-on-light-soft); }
+.bk-inc { margin-top: 12px; font: 400 14px/20px var(--sans); color: var(--ink); }
+.bk-inc__label { margin: 0 0 6px; font: 500 12px/16px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--text-on-light-soft); }
+.bk-inc__list { margin: 0 0 10px; padding-left: 20px; display: grid; gap: 4px; }
+.bk-inc__toggle { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.bk-inc__toggle:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
