@@ -2258,3 +2258,11 @@ a.adm-name--read { font-weight: 400; }
   .adm-first .adm-mcard__link .adm-mcard { display: grid; }
 }
 @media (max-width: 768px) { .adm-table tbody tr > td.adm-first, .adm-table.adm-table--day tbody tr > td.adm-first { display: block !important; padding: 0 !important; width: auto !important; } }
+/* Startsidan: bastukortet med bilden till vänster, Hela Loimos med bilden till höger */
+@media (min-width: 761px) {
+  .home-sauna .garden-book__img { grid-column: 1; grid-row: 1; }
+  .home-sauna .garden-book__panel { grid-column: 2; grid-row: 1; }
+  .home-venue--hela .garden-book__img { grid-column: 2; grid-row: 1; }
+  .home-venue--hela .garden-book__panel { grid-column: 1; grid-row: 1; }
+}
+@media (min-width: 1101px) { .home-venue--hela { grid-template-columns: 62fr 38fr; } }
