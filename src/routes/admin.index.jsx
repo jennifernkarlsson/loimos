@@ -152,12 +152,12 @@ function AdminOverview() {
           <tbody>
             {list.map((b) => (
               <tr key={b.id} className={(b.id === selId ? 'is-selected' : '') + (b.cancelled ? ' is-cancelled' : '')} onClick={() => go({ b: b.id })}>
-                <td className="adm-mcell">
+                <td className="adm-first">
+                  <span className="adm-dtext">{when(b)}</span>
                   <MobileCard start={b.date} end={b.endDate} title={b.name}
                     badge={<>{b.isNew && <span className="adm-status adm-status--ny adm-new">Ny</span>}{b.paid && !b.cancelled && <span className="adm-mcard__paid" aria-label="Betald">✓</span>}</>}
                     sub={[b.cancelled && 'Avbokad', label(b), b.time, b.people + ' pers'].filter(Boolean).join(' · ')} />
                 </td>
-                <td>{when(b)}</td>
                 <td><Link to="/admin" search={(prev) => ({ ...prev, b: b.id })} className={'adm-name' + (b.isNew ? '' : ' adm-name--read')} onClick={(e) => e.stopPropagation()}>{b.name}</Link>{b.isNew && <span className="adm-status adm-status--ny adm-new">Ny</span>}<span className="adm-id">{b.id}</span></td>
                 <td><span className={'adm-tag adm-tag--' + b.type}>{label(b)}</span></td>
                 <td className="r">{b.people}</td>

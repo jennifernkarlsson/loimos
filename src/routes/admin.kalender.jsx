@@ -129,12 +129,12 @@ function AdminCalendar() {
               <tbody>
                 {dayList.map((b) => (
                   <tr key={b.id}>
-                    <td className="adm-mcell">
+                    <td className="adm-first">
+                      <span className="adm-dtext">{b.time || 'Hela dagen'}</span>
                       <Link to="/admin" search={{ b: b.id }} className="adm-mcard__link">
                         <MobileCard start={b.date} end={b.endDate} title={b.name} sub={[short(b), b.time || 'Hela dagen', b.people + ' pers'].join(' · ')} />
                       </Link>
                     </td>
-                    <td>{b.time || 'Hela dagen'}</td>
                     <td><Link to="/admin" search={{ b: b.id }} className="adm-name">{b.name}</Link></td>
                     <td><span className={'adm-tag adm-tag--' + b.type}>{short(b)}</span></td>
                     <td className="r">{b.people}</td>

@@ -2246,3 +2246,15 @@ a.adm-name--read { font-weight: 400; }
 }
 @keyframes adm-sheet { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .adm-panel { animation: none; } }
+/* Mobilkortet ligger i första cellen (så kolumnerna på datorn inte förskjuts) */
+.adm-first .adm-mcard, .adm-first .adm-mcard__link { display: none; }
+@media (max-width: 768px) {
+  .adm-table tbody tr > td:not(.adm-first) { display: none !important; }
+  .adm-table.adm-table--day tbody tr > td:not(.adm-first) { display: none !important; }
+  .adm-table td.adm-first { display: block !important; padding: 0 !important; width: auto !important; }
+  .adm-first .adm-dtext { display: none; }
+  .adm-first .adm-mcard { display: grid; }
+  .adm-first .adm-mcard__link { display: block; }
+  .adm-first .adm-mcard__link .adm-mcard { display: grid; }
+}
+@media (max-width: 768px) { .adm-table tbody tr > td.adm-first, .adm-table.adm-table--day tbody tr > td.adm-first { display: block !important; padding: 0 !important; width: auto !important; } }
