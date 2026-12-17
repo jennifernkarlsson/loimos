@@ -13,7 +13,7 @@ export const camping = { price: 150, unit: 'per person och dygn', maxPeople: 6 }
 export const packages = [
   {
     id: 'reset',
-    cardIncludes: 'Övernattning, middag, bastu, cykel m.m.',
+    cardIncludes: 'Övernattning, middag, bastu, cykel med mera',
     name: 'Reset',
     label: 'Återhämtning · 1 dygn',
     order: 1,
@@ -33,7 +33,7 @@ export const packages = [
   },
   {
     id: 'romantisk-getaway',
-    cardIncludes: 'Övernattning, egen bastu, middag, bubbel m.m.',
+    cardIncludes: 'Övernattning, egen bastu, middag, bubbel med mera',
     name: 'Romantisk getaway',
     label: 'För par · 1 natt',
     order: 2,
@@ -53,7 +53,7 @@ export const packages = [
   },
   {
     id: 'kalaset-mitt-pa-dan',
-    cardIncludes: 'Guidad tur, bastu, pizza, DJ m.m.',
+    cardIncludes: 'Guidad tur, bastu, pizza, DJ med mera',
     name: 'Kalaset mitt på dan',
     label: 'För grupper · dagstur',
     order: 4,
@@ -76,7 +76,7 @@ export const packages = [
   {
     id: 'sot-tand',
     cardLabel: 'Mat och kultur · dagstur',
-    cardIncludes: 'Smakstopp, picknick, middag, cykel m.m.',
+    cardIncludes: 'Smakstopp, picknick, middag, cykel med mera',
     name: 'Söt tand',
     label: 'Mat och kultur · dagstur',
     order: 3,
@@ -97,7 +97,7 @@ export const packages = [
   },
   {
     id: 'sa-mycket-battre',
-    cardIncludes: 'Mat, naturvandring, bastu, livemusik m.m.',
+    cardIncludes: 'Mat, naturvandring, bastu, livemusik med mera',
     name: 'Så mycket bättre',
     label: 'För företag · heldag',
     order: 5,

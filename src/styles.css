@@ -2609,12 +2609,10 @@ a.adm-name--read { font-weight: 400; }
 .bk-inc-row__short { font: 400 14px/20px var(--sans); color: var(--text-on-light-soft); }
 .bk-inc-row[open] .bk-inc-row__short { display: none; }
 .bk-inc-row__list { margin: 0; padding: 0 16px 16px 36px; display: grid; gap: 4px; font: 400 14px/20px var(--sans); color: var(--ink); }
-/* Paketen: raden visas bara på mobil, på dator ligger det som ingår kvar i sammanfattningen. */
-@media (min-width: 768px) { .bk-inc-row--mobil { display: none; } }
-@media (max-width: 767px) { .bk-inc--dator { display: none; } }
 
-/* Event: "Det här ingår" utan ruta, närmare rubriken (16 px) och valet under (12 px). */
-.bk-inc-row--plain { border: 0; margin: -16px 0 -20px; }
-div.bk-inc-row--plain { padding: 0; }
-/* Paket på mobil: raden närmare valet av antal (12 px). */
-.bk-inc-row--mobil { margin-top: -20px; }
+
+
+
+/* "Det här ingår" hänger ihop med valet av antal ovanför: 12 px emellan. Sammanfattningen visar det inte längre. */
+.bk-inc-row--nara { margin-top: -20px; }
+.bk-inc--dator { display: none; }
