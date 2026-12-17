@@ -26,9 +26,9 @@ export const packages = [
     price: 2400, unit: 'per person', perPerson: true, bookable: true,
     image: '/images/paket-reset.jpg', heroPos: '50% 62%',
     dates: [
-      { id: '2027-08-14', label: 'Lör 14 – sön 15 augusti', left: 4 },
-      { id: '2027-09-11', label: 'Lör 11 – sön 12 september', left: 8 },
-      { id: '2027-10-09', label: 'Lör 9 – sön 10 oktober', left: 0 },
+      { id: '2027-08-14', label: 'Lör 14 - sön 15 augusti', left: 4 },
+      { id: '2027-09-11', label: 'Lör 11 - sön 12 september', left: 8 },
+      { id: '2027-10-09', label: 'Lör 9 - sön 10 oktober', left: 0 },
     ],
   },
   {
@@ -46,9 +46,9 @@ export const packages = [
     price: 4250, unit: 'för två', perPerson: false, fixedPeople: 2, bookable: true,
     image: '/images/paket-romantik-natt.jpg', heroPos: '51% 46%', cardPos: '50% 38%',
     dates: [
-      { id: '2027-08-13', label: 'Fre 13 – lör 14 augusti', left: 2 },
-      { id: '2027-09-10', label: 'Fre 10 – lör 11 september', left: 3 },
-      { id: '2027-10-08', label: 'Fre 8 – lör 9 oktober', left: 3 },
+      { id: '2027-08-13', label: 'Fre 13 - lör 14 augusti', left: 2 },
+      { id: '2027-09-10', label: 'Fre 10 - lör 11 september', left: 3 },
+      { id: '2027-10-08', label: 'Fre 8 - lör 9 oktober', left: 3 },
     ],
   },
   {

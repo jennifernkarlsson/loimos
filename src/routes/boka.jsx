@@ -463,6 +463,13 @@ function SaunaStep({ choice, set, setChoice, errors }) {
   )
 }
 
+// "Lör 14 - sön 15 augusti" blir "14-15 aug", "Lör 21 augusti" blir "21 aug".
+function shortDateRange(label) {
+  const nums = label.match(/\d+/g) || []
+  const month = (label.match(/([a-zåäö]+)\s*$/i) || [])[1] || ''
+  return (nums.length > 1 ? nums[0] + '-' + nums[1] : nums[0] || '') + ' ' + month.slice(0, 3).toLowerCase()
+}
+
 function PackageStep({ pkg, choice, set, errors }) {
   const options = pkg.options.filter((o) => !o.request)
   return (
@@ -485,13 +492,14 @@ function PackageStep({ pkg, choice, set, errors }) {
       )}
       <fieldset className="bk-group">
         <legend className={options.length > 1 ? 'bk-label' : 'sr-only'}>Välj datum</legend>
-        <div className="bk-rows" id="f-date" tabIndex={-1}>
+        {/* Datumen som rutor, samma som tidsvalet i bastubokningen (Figma: Datumval B2 – Tre rutor på en rad). */}
+        <div className="bk-times bk-times--3" id="f-date" tabIndex={-1}>
           {pkg.dates.map((d) => (
-            <label key={d.id} className={'bk-row' + (choice.date === d.id ? ' is-selected' : '') + (d.left === 0 ? ' is-full' : '')}>
-              <input type="radio" name="date" value={d.id} disabled={d.left === 0} checked={choice.date === d.id} onChange={() => set('date', d.id)} />
-              <span className="bk-row__title">{d.label}</span>
-              <span className="bk-row__sub">{d.left === 0 ? 'Fullbokat' : `${d.left} platser kvar`}</span>
-            </label>
+            <button type="button" key={d.id} disabled={d.left === 0} className={'bk-choice bk-time' + (choice.date === d.id ? ' is-selected' : '')}
+              aria-pressed={choice.date === d.id} aria-label={d.label + (d.left === 0 ? ', fullbokat' : `, ${d.left} platser kvar`)} onClick={() => set('date', d.id)}>
+              <span className="bk-choice__title">{shortDateRange(d.label)}</span>
+              <span className="bk-choice__sub">{d.left === 0 ? 'Fullbokat' : `${d.left} platser kvar`}</span>
+            </button>
           ))}
         </div>
         <FieldError id="f-date" msg={errors.date} />
