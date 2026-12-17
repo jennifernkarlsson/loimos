@@ -411,7 +411,7 @@ function SaunaStep({ choice, set, setChoice, errors }) {
   return (
     <>
       <fieldset className="bk-group">
-        <legend className="sr-only">Typ av bokning</legend>
+        <legend className="bk-label">Alternativ</legend>
         <div className="bk-seg">
           {[sauna.shared, sauna.private].map((o) => (
             <button key={o.id} type="button" className={'bk-choice' + (choice.kind === o.id ? ' is-selected' : '')}
@@ -481,7 +481,7 @@ function PackageStep({ pkg, choice, set, errors }) {
       <IncludedRow className="bk-inc-row--topp" short={pkg.cardIncludes} items={pkg.includes} />
       {options.length > 1 && (
         <fieldset className="bk-group">
-          <legend className="bk-label">Välj alternativ</legend>
+          <legend className="bk-label">Alternativ</legend>
           {/* Alternativen som rutor, samma som datum och tider. */}
           <div className="bk-times" style={cols(options.length)}>
             {options.map((o) => (
