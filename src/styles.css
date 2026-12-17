@@ -2647,3 +2647,5 @@ a.adm-name--read { font-weight: 400; }
   .map__card p { margin: 0; font: 400 14px/20px var(--sans); color: var(--ink); }
   .map__card a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: -12px 0; font: 500 12px/16px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--text-on-light-accent); text-decoration: none; }
 }
+.map__lead-m { display: none; }
+@media (max-width: 767px) { .map__lead-d { display: none; } .map__lead-m { display: inline; } }

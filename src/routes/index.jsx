@@ -119,7 +119,7 @@ function MapSection() {
   return (
     <section className="map" id="karta" aria-labelledby="karta-rubrik">
       <h2 id="karta-rubrik">Utforska gården</h2>
-      <p className="map__lead">Följ med på en runda över Loimos, från de japaninspirerade basturna till dansbanan i paviljongen. Peka på en plats, så berättar vi mer.</p>
+      <p className="map__lead">Följ med på en runda över Loimos, från de japaninspirerade basturna till dansbanan i paviljongen. <span className="map__lead-d">Peka</span><span className="map__lead-m">Tryck</span> på en plats, så berättar vi mer.</p>
       <div className="map__frame">
         <picture>
           <source media="(max-width: 767px)" srcSet="/images/karta-mobil.jpg" />
