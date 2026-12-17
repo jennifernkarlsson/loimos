@@ -562,14 +562,14 @@ function CampingStep({ choice, set, errors }) {
         <legend className="sr-only">Datum</legend>
         <div className="bk-two">
           <div className="bk-field">
-            <label htmlFor="f-arrive">Ankomst</label>
+            <label className="bk-label" htmlFor="f-arrive">Ankomst</label>
             <DatePicker id="f-arrive" label="Ankomst" value={choice.arrive} min={today} rangeStart={choice.arrive} rangeEnd={choice.leave}
               invalid={errors.arrive} describedBy="f-arrive-fel"
               onChange={(v) => { set('arrive', v); if (choice.leave && choice.leave <= v) set('leave', '') }} />
             <FieldError id="f-arrive" msg={errors.arrive} />
           </div>
           <div className="bk-field">
-            <label htmlFor="f-leave">Avresa</label>
+            <label className="bk-label" htmlFor="f-leave">Avresa</label>
             <DatePicker id="f-leave" label="Avresa" value={choice.leave} min={addDays(choice.arrive || today, 1)} rangeStart={choice.arrive} rangeEnd={choice.leave}
               invalid={errors.leave} describedBy="f-leave-fel" onChange={(v) => set('leave', v)} />
             <FieldError id="f-leave" msg={errors.leave} />
