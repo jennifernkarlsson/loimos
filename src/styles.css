@@ -2587,3 +2587,30 @@ a.adm-name--read { font-weight: 400; }
 .footer__admin-m a { color: inherit; text-decoration: none; }
 @media (min-width: 768px) { .footer__admin-m { display: none; } }
 @media (max-width: 767px) { .footer__admin-d { display: none; } }
+
+/* Footern: copyright på en rad och Admin på raden under, med en pil så att man ser att den går att klicka på. */
+.footer__meta { display: grid; gap: 8px; justify-items: start; }
+.footer__meta p { margin: 0; white-space: nowrap; }
+.footer__admin { display: inline-flex; align-items: center; gap: 4px; color: inherit; text-decoration: none; }
+.footer__admin span { transition: transform .2s; }
+.footer__admin:hover { color: var(--cream); }
+.footer__admin:hover span { transform: translateX(3px); }
+.footer__admin:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+@media (max-width: 767px) { .footer__bottom > .footer__meta { margin: 0; } }
+
+/* "Det här ingår" som egen rad (Figma: 2A). */
+.bk-inc-row { border: 1px solid #D1C4B6; color: var(--ink); }
+.bk-inc-row > summary, div.bk-inc-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; }
+.bk-inc-row > summary { list-style: none; cursor: pointer; }
+.bk-inc-row > summary::-webkit-details-marker { display: none; }
+.bk-inc-row > summary svg { flex: 0 0 auto; transition: transform .2s; }
+.bk-inc-row[open] > summary svg { transform: rotate(180deg); }
+.bk-inc-row > summary:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
+.bk-inc-row__text { display: grid; gap: 4px; }
+.bk-inc-row__label { font: 500 12px/16px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+.bk-inc-row__short { font: 400 14px/20px var(--sans); color: var(--text-on-light-soft); }
+.bk-inc-row[open] .bk-inc-row__short { display: none; }
+.bk-inc-row__list { margin: 0; padding: 0 16px 16px 36px; display: grid; gap: 4px; font: 400 14px/20px var(--sans); color: var(--ink); }
+/* Paketen: raden visas bara på mobil, på dator ligger det som ingår kvar i sammanfattningen. */
+@media (min-width: 768px) { .bk-inc-row--mobil { display: none; } }
+@media (max-width: 767px) { .bk-inc--dator { display: none; } }

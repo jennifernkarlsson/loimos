@@ -298,13 +298,13 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
           <p className="bk-bar__title">{sumTitle}</p>
           <FactLine className="bk-bar__facts" items={facts.filter(([k, v]) => v && !((typ === 'bastu' || typ === 'camping' || typ === 'event') && k === 'Plats') && String(v).replace(/\s/g, ' ') !== 'Loimos, Holmön').map(([, v]) => v)} />
           {pkg && (showIncludes ? (
-            <div className="bk-inc" id="bk-inc">
+            <div className="bk-inc bk-inc--dator" id="bk-inc">
               <p className="bk-inc__label">Det här ingår</p>
               <ul className="bk-inc__list">{pkg.includes.map((item) => <li key={item}>{item}</li>)}</ul>
               <button type="button" className="bk-inc__toggle" aria-expanded="true" aria-controls="bk-inc" onClick={() => setShowIncludes(false)}>Visa mindre<svg width="12" height="7" viewBox="0 0 14 8" aria-hidden="true" style={{ transform: 'rotate(180deg)' }}><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg></button>
             </div>
           ) : (
-            <p className="bk-inc__short">{pkg.cardIncludes} · <button type="button" className="bk-inc__toggle" aria-expanded="false" aria-controls="bk-inc" onClick={() => setShowIncludes(true)}>Visa allt<svg width="12" height="7" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg></button></p>
+            <p className="bk-inc__short bk-inc--dator">{pkg.cardIncludes} · <button type="button" className="bk-inc__toggle" aria-expanded="false" aria-controls="bk-inc" onClick={() => setShowIncludes(true)}>Visa allt<svg width="12" height="7" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg></button></p>
           ))}
         </div>
         <div className="bk-bar__right">
@@ -507,7 +507,27 @@ function PackageStep({ pkg, choice, set, errors }) {
       ) : (
         <div className="bk-box"><Counter label="Antal personer" hint={pkg.minPeople ? `Minst ${pkg.minPeople} personer` : undefined} value={choice.people} min={pkg.minPeople || 1} max={12} onChange={(v) => set('people', v)} /></div>
       )}
+      {/* Mobil (Figma: 2A): det som ingår på en egen rad som går att fälla ut. På dator ligger det i sammanfattningen. */}
+      <IncludedRow className="bk-inc-row--mobil" short={pkg.cardIncludes.replace(/ ingår$/, '')} items={pkg.includes} />
     </>
+  )
+}
+
+// "Det här ingår": en rad med kort text. Med items går den att fälla ut och visar hela listan.
+function IncludedRow({ short, items, className }) {
+  const cls = 'bk-inc-row' + (className ? ' ' + className : '')
+  const text = (
+    <span className="bk-inc-row__text">
+      <span className="bk-inc-row__label">Det här ingår</span>
+      <span className="bk-inc-row__short">{short}</span>
+    </span>
+  )
+  if (!items) return <div className={cls}>{text}</div>
+  return (
+    <details className={cls}>
+      <summary>{text}<svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg></summary>
+      <ul className="bk-inc-row__list">{items.map((item) => <li key={item}>{item}</li>)}</ul>
+    </details>
   )
 }
 
@@ -515,7 +535,7 @@ function EventStep({ ev, choice, set }) {
   const team = ev.unit === 'per lag'
   return (
     <>
-      <p className="bk-lead">{ev.text}</p>
+      {ev.includes && <IncludedRow short={ev.includes} />}
       <div className="bk-box"><Counter label={team ? 'Antal lag' : 'Antal personer'} hint={team ? 'Två personer per lag' : undefined}
         value={choice.people} max={team ? 8 : 12} unit={team ? 'lag' : 'person'} onChange={(v) => set('people', v)} /></div>
     </>
