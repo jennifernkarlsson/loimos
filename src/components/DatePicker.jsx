@@ -19,7 +19,7 @@ function fieldText(iso) {
 }
 
 // rangeStart/rangeEnd markerar hela vistelsen mellan ankomst och avresa.
-export function DatePicker({ id, label, value, min, rangeStart, rangeEnd, invalid, describedBy, onChange }) {
+export function DatePicker({ id, label, value, min, rangeStart, rangeEnd, invalid, describedBy, onChange, placeholder = 'Välj datum' }) {
   const [open, setOpen] = useState(false)
   const [focusDay, setFocusDay] = useState(value || min)
   const ref = useRef(null)
@@ -84,7 +84,7 @@ export function DatePicker({ id, label, value, min, rangeStart, rangeEnd, invali
       onBlur={(e) => { if (e.relatedTarget && !ref.current?.contains(e.relatedTarget)) setOpen(false) }}>
       <button type="button" id={id} ref={button} className={'bk-date__field' + (value ? '' : ' is-empty')} aria-haspopup="dialog" aria-expanded={open}
         aria-label={`${label}: ${value ? formatDate(value) : 'välj datum'}`} aria-invalid={!!invalid} aria-describedby={invalid ? describedBy : undefined} onClick={toggle}>
-        {value ? fieldText(value) : 'Välj datum'}
+        {value ? fieldText(value) : placeholder}
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true"><path d="M2.5 4h13v11.5h-13zM2.5 7.5h13M6 2v3.5M12 2v3.5" /></svg>
       </button>
       {open && (
