@@ -2495,3 +2495,11 @@ a.adm-name--read { font-weight: 400; }
 /* Startsidan, Nu tänds elden: lite bredare textkolumn och mindre bild så att texten ryms på tre rader. */
 @media (min-width: 1241px) { .split--intro { grid-template-columns: minmax(624px, 1fr) minmax(0, 560px); } .split--intro .split__text { padding-left: 56px; padding-right: 56px; } }
 .split__lead { max-width: 424px; }
+
+/* Eventkort: samma struktur som upplevelsepaketen – skiljelinje, pris (orange), vad som ingår, knapp. */
+.event-slide__book { padding-top: 24px; border-top: 1px solid rgba(250, 241, 232, .35); }
+.event-slide__book p { margin: 0; }
+.event-slide__book .event-slide__price { margin: 0 0 4px; font-size: 20px; line-height: 28px; color: var(--text-on-dark-accent); }
+.event-slide__incl { font-size: 16px; line-height: 24px; color: var(--text-on-dark); }
+.event-slide__book .event-slide__btn { margin-top: 24px; width: auto; min-width: 196px; padding-left: 24px; padding-right: 24px; }
+@media (max-width: 760px) { .event-slide__book .event-slide__btn { width: 100%; } }

@@ -119,14 +119,12 @@ function EventPage() {
               <article key={e.id} id={e.id} className={'event-slide' + (i % 2 ? ' event-slide--flip' : '')} aria-labelledby={'rubrik-' + e.id}>
                 <img className="event-slide__img" src={e.sketch} alt={e.sketchAlt} width="1000" height="900" loading={i < 2 ? 'eager' : 'lazy'} />
                 <div className="event-slide__panel">
-                  <p className="event-slide__date">{days[ed.getDay()]} {ed.getDate()} {monthsLong[ed.getMonth()]}</p>
+                  <p className="event-slide__date">{days[ed.getDay()]} {ed.getDate()} {monthsLong[ed.getMonth()]} • {e.time}</p>
                   <h2 id={'rubrik-' + e.id}>{e.title}</h2>
                   <p className="event-slide__text">{e.text}</p>
-                  <div className="event-slide__row">
-                    <div>
-                      <p className="event-slide__meta">{e.time} · {e.place}</p>
-                      <p className="event-slide__price">{priceText(e)}</p>
-                    </div>
+                  <div className="event-slide__book">
+                    <p className="event-slide__price">{priceText(e)}</p>
+                    <p className="event-slide__incl">{e.includes}</p>
                     <Action e={e} className="btn event-slide__btn">{e.cta}</Action>
                   </div>
                 </div>
