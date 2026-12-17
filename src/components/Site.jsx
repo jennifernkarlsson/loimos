@@ -136,8 +136,8 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="footer__bottom">
-        <p>© 2026 Loimos · Holmön</p>
-        <p className="footer__legal"><Link to="/kontakt" hash="vanliga-fragor">Vanliga frågor</Link><a href="#kontakt">Bokningsvillkor</a><a href="#kontakt">Integritetspolicy</a><a href="#kontakt">Cookies</a><Link to="/admin">Admin</Link></p>
+        <p className="footer__copy">© 2026 Loimos · Holmön<span className="footer__admin-m"> · <Link to="/admin">Admin</Link></span></p>
+        <p className="footer__legal"><Link to="/kontakt" hash="vanliga-fragor">Vanliga frågor</Link><a href="#kontakt">Bokningsvillkor</a><a href="#kontakt">Integritetspolicy</a><a href="#kontakt">Cookies</a><Link to="/admin" className="footer__admin-d">Admin</Link></p>
       </div>
     </footer>
   )

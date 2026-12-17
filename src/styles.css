@@ -2582,3 +2582,8 @@ a.adm-name--read { font-weight: 400; }
   .section.three-cards { padding-top: 24px; padding-bottom: 24px; }
   .three-cards .card-grid { gap: 24px; }
 }
+
+/* Admin: på mobil sist på copyright-raden, i samma diskreta färg. På dator kvar bland länkarna. */
+.footer__admin-m a { color: inherit; text-decoration: none; }
+@media (min-width: 768px) { .footer__admin-m { display: none; } }
+@media (max-width: 767px) { .footer__admin-d { display: none; } }
