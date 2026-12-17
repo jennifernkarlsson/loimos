@@ -58,7 +58,7 @@ function Home() {
         <section className="section section--cream three-cards" id="bastu" aria-label="Det här kan du boka">
           <div className="container card-grid">
             <article className="card">
-              <img src="/images/kort-upplevelser.jpg" alt="Badtunna på ett trädäck i skogen, upplyst av ljusslingor och lyktor" />
+              <img src="/images/kort-upplevelser-v2.jpg" alt="Badtunna på ett trädäck i skogen, upplyst av ljusslingor och lyktor" />
               <div className="card__body">
                 <h3>Upplevelser</h3>
                 <p className="card__text">Färdiga paket med bastu, mat och tid i naturen på Holmön.</p>
@@ -74,10 +74,10 @@ function Home() {
               </div>
             </article>
             <article className="card">
-              <img src="/images/event-musik-pa-sanden.jpg" alt="Sanddyner med strandråg vid havet i kvällsljus" />
+              <img src="/images/kort-event.jpg" alt="Discokula under draperat tyg i varmt bärnstensljus" />
               <div className="card__body">
                 <h3>Event</h3>
-                <p className="card__text">Musik, mat och dans året runt. Se vad som händer på gården.</p>
+                <p className="card__text">Året runt bjuder vi in till livemusik, god mat, fest och härliga kvällar. Upptäck våra kommande evenemang på gården.</p>
                 <Link to="/event" className="btn btn--outline-light">Se alla event</Link>
               </div>
             </article>
