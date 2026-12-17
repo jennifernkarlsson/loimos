@@ -433,6 +433,7 @@ function SaunaStep({ choice, set, setChoice, errors }) {
 
       {/* Datumfält med kalender (Figma: Boka bastu – steg 7). */}
       <div className="bk-group bk-group--date">
+        <label className="bk-label" htmlFor="f-date">Datum</label>
         <DatePicker id="f-date" label="Datum" value={choice.date} min={upcomingDays(1)[0]} invalid={errors.date} describedBy="f-date-fel"
           onChange={(d) => { set('date', d); setChoice((c) => ({ ...c, time: '' })) }} />
         <FieldError id="f-date" msg={errors.date} />
