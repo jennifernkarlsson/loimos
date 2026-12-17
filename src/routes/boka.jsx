@@ -470,6 +470,9 @@ function shortDateRange(label) {
   return (nums.length > 1 ? nums[0] + '-' + nums[1] : nums[0] || '') + ' ' + month.slice(0, 3).toLowerCase()
 }
 
+// Rutorna fyller bredden: 2 val blir 2 kolumner, 3 eller fler blir 3.
+const cols = (n) => ({ gridTemplateColumns: `repeat(${Math.min(Math.max(n, 1), 3)}, 1fr)` })
+
 function PackageStep({ pkg, choice, set, errors }) {
   const options = pkg.options.filter((o) => !o.request)
   return (
@@ -479,21 +482,22 @@ function PackageStep({ pkg, choice, set, errors }) {
       {options.length > 1 && (
         <fieldset className="bk-group">
           <legend className="bk-label">Välj alternativ</legend>
-          <div className="bk-rows">
+          {/* Alternativen som rutor, samma som datum och tider. */}
+          <div className="bk-times" style={cols(options.length)}>
             {options.map((o) => (
-              <label key={o.id} className={'bk-row' + (choice.opt === o.id ? ' is-selected' : '')}>
-                <input type="radio" name="alternativ" value={o.id} checked={choice.opt === o.id} onChange={() => set('opt', o.id)} />
-                <span className="bk-row__title">{o.name}</span>
-                <span className="bk-row__sub">{kr(o.price)} {o.unit}</span>
-              </label>
+              <button type="button" key={o.id} className={'bk-choice bk-time' + (choice.opt === o.id ? ' is-selected' : '')}
+                aria-pressed={choice.opt === o.id} onClick={() => set('opt', o.id)}>
+                <span className="bk-choice__title">{o.name}</span>
+                <span className="bk-choice__sub">{kr(o.price)} {o.unit}</span>
+              </button>
             ))}
           </div>
         </fieldset>
       )}
       <fieldset className="bk-group">
-        <legend className={options.length > 1 ? 'bk-label' : 'sr-only'}>Välj datum</legend>
+        <legend className="bk-label">Välj datum</legend>
         {/* Datumen som rutor, samma som tidsvalet i bastubokningen (Figma: Datumval B2 – Tre rutor på en rad). */}
-        <div className="bk-times bk-times--3" id="f-date" tabIndex={-1}>
+        <div className="bk-times" style={cols(pkg.dates.length)} id="f-date" tabIndex={-1}>
           {pkg.dates.map((d) => (
             <button type="button" key={d.id} disabled={d.left === 0} className={'bk-choice bk-time' + (choice.date === d.id ? ' is-selected' : '')}
               aria-pressed={choice.date === d.id} aria-label={d.label + (d.left === 0 ? ', fullbokat' : `, ${d.left} platser kvar`)} onClick={() => set('date', d.id)}>
