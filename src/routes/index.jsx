@@ -61,7 +61,7 @@ function Home() {
               <img src="/images/kort-upplevelser-v2.jpg" alt="Badtunna på ett trädäck i skogen, upplyst av ljusslingor och lyktor" />
               <div className="card__body">
                 <h3>Upplevelser</h3>
-                <p className="card__text">Färdiga paket med bastu, mat och tid i naturen på Holmön.</p>
+                <p className="card__text">Färdiga upplevelsepaket med bastubad, god mat och avkopplande stunder i vacker natur.</p>
                 <Link to="/upplevelser" className="btn btn--outline-light">Se paketen</Link>
               </div>
             </article>
