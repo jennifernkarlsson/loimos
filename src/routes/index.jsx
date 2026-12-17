@@ -66,19 +66,19 @@ function Home() {
               </div>
             </article>
             <article className="card">
-              <img src="/images/kort-camping.jpg" alt="Tält i skogen under ljusslingor, med en lägereld framför" />
-              <div className="card__body">
-                <h3>Camping</h3>
-                <p className="card__text">Tälta på gården nära bastun och havet. Dusch, utekök och grillplats ingår.</p>
-                <Link to="/camping" className="btn btn--outline-light">Läs mer om camping</Link>
-              </div>
-            </article>
-            <article className="card">
               <img src="/images/kort-event.jpg" alt="Discokula under draperat tyg i varmt bärnstensljus" />
               <div className="card__body">
                 <h3>Event</h3>
-                <p className="card__text">Året runt bjuder vi in till livemusik, god mat, fest och härliga kvällar. Upptäck våra kommande evenemang på gården.</p>
+                <p className="card__text">Året runt bjuder vi in till livemusik, god mat, fest och härliga kvällar.</p>
                 <Link to="/event" className="btn btn--outline-light">Se alla event</Link>
+              </div>
+            </article>
+            <article className="card">
+              <img src="/images/kort-camping.jpg" alt="Tält i skogen under ljusslingor, med en lägereld framför" />
+              <div className="card__body">
+                <h3>Camping</h3>
+                <p className="card__text">Tälta under stjärnorna nära bastun och havet. Dusch, utekök och grillplats ingår.</p>
+                <Link to="/camping" className="btn btn--outline-light">Läs mer om camping</Link>
               </div>
             </article>
           </div>

@@ -32,7 +32,7 @@ function Camping() {
           <div className="garden-book__panel">
             <div className="garden-book__blur" style={{ backgroundImage: "url('/images/camping-talt.jpg')" }} aria-hidden="true" />
             <div className="garden-book__text">
-              <p className="garden-book__eyebrow">Tältplats</p>
+              <p className="garden-book__eyebrow">Övernattning</p>
               <h2 id="taltplats">Tältplats under bar himmel</h2>
               <p className="pkg-panel__summary">Slå upp tältet på gräset mellan träden, några steg från bastun, tjärnen och stranden. Upp till sex personer per tältplats.</p>
               <div className="pkg-panel__book">
