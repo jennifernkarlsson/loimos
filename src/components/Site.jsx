@@ -322,3 +322,29 @@ export function Highlights({ items }) {
     </section>
   )
 }
+
+// Faktarad med "·" mellan delarna. Om en del hamnar först på en ny rad döljs punkten framför den,
+// så att raden aldrig börjar eller slutar med en punkt.
+export function FactLine({ items, className }) {
+  const ref = useRef(null)
+  const list = items.filter(Boolean)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const mark = () => {
+      const parts = [...el.children]
+      parts.forEach((p) => p.classList.remove('is-line-start'))
+      parts.forEach((p, i) => { if (i > 0 && p.offsetTop > parts[i - 1].offsetTop) p.classList.add('is-line-start') })
+    }
+    mark()
+    let w = el.offsetWidth
+    const ro = new ResizeObserver(() => { if (el.offsetWidth !== w) { w = el.offsetWidth; mark() } })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [list.join('|')])
+  return (
+    <p className={'fact-line' + (className ? ' ' + className : '')} ref={ref}>
+      {list.map((t, i) => <span key={i} className="fact-line__item">{t}</span>)}
+    </p>
+  )
+}

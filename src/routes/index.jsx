@@ -125,7 +125,7 @@ function MapSection() {
           {places.map((p, i) => (
             <li key={p.name} className={'pin' + (open === i ? ' is-open' : '') + (p.x > 70 ? ' pin--right' : '') + (p.y > 50 ? ' pin--up' : '')}
               style={{ left: p.x + '%', top: p.y + '%' }}
-              onMouseEnter={() => show(i)} onMouseLeave={hide}>
+              onMouseEnter={() => { if (window.matchMedia('(min-width: 768px)').matches) show(i) }} onMouseLeave={() => { if (window.matchMedia('(min-width: 768px)').matches) hide() }}>
               <button type="button" aria-expanded={open === i} aria-controls={'pin-' + i}
                 onFocus={() => show(i)} onClick={() => setOpen(open === i ? null : i)}>
                 <span className="pin__dot" aria-hidden="true" />

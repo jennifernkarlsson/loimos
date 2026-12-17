@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { BookingShell, BookingSummary } from '../components/Site'
+import { BookingShell } from '../components/Site'
 import { getBooking } from '../data/bookingStore'
 import { kr } from '../data/loimos'
 
 // Förnamnet med stor första bokstav, även om gästen skrev med små bokstäver (t.ex. jennifer → Jennifer, anna-lena → Anna-Lena).
 const firstName = (name) => (name.trim().split(/\s+/)[0] || '').toLowerCase().replace(/(^|-)(\p{L})/gu, (m, a, b) => a + b.toUpperCase())
+const typeLabel = { bastu: 'Bastu', paket: 'Paket', event: 'Event', camping: 'Camping' }
 
 export const Route = createFileRoute('/bekraftelse')({
   component: Confirmation,
@@ -12,7 +13,7 @@ export const Route = createFileRoute('/bekraftelse')({
   head: () => ({ meta: [{ title: 'Tack för din bokning · Loimos' }] }),
 })
 
-// Samma panel som bokningen (Figma: Booking page A), med kvittot i samma sammanfattning.
+// Figma: Bekräftelse A – Centrerad bock. Samma ljusa sida som bokningsflödet.
 function Confirmation() {
   const { id } = Route.useSearch()
   const booking = id && getBooking(id)
@@ -22,26 +23,46 @@ function Confirmation() {
     facts: (booking.rows || []).filter(([k]) => k !== 'Pris').slice(0, 4),
     breakdown: (booking.rows || []).find(([k]) => k === 'Pris')?.[1],
   })
+  const rows = sum ? [[typeLabel[booking.type] || 'Bokning', sum.title], ...(sum.facts || []).filter(([, v]) => v)] : []
 
   return (
-    <BookingShell eyebrow={{ bastu: 'Bastuträdgård', paket: 'Upplevelsepaket', event: 'Event', camping: 'Camping' }[booking?.type] || 'Boka'} title="Tack för din bokning" sub="Vi ses på Holmön." image={booking?.image || '/images/bastu-stuga.jpg'} imageAlt={booking?.imageAlt || ''}>
+    <BookingShell variant="ljus" compact eyebrow={{ bastu: 'Bastuträdgård', paket: 'Upplevelsepaket', event: 'Event', camping: 'Camping' }[booking?.type] || 'Boka'} title="Tack för din bokning" sub="Vi ses på Holmön." image={booking?.image || '/images/bastu-stuga.jpg'} imageAlt={booking?.imageAlt || ''}>
       {booking ? (
-        <>
-          <div className="bk__head">
-            <p className="bk__eyebrow">Bokning {booking.id}</p>
-            <h2>Tack {firstName(booking.name)}, bokningen är klar!</h2>
+        <div className="bk-done">
+          <div className="bk-done__head">
+            <span className="bk-done__badge" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none"><path d="M6.5 12.5l3.5 3.5 7.5-8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </span>
+            <div className="bk-done__text">
+              <p className="bk__eyebrow">Bokning {booking.id}</p>
+              <h2>Tack {firstName(booking.name)}, bokningen är klar!</h2>
+              <p className="bk-done__mail">Vi har skickat en bekräftelse till {booking.email}</p>
+            </div>
           </div>
-          <p className="bk-lead bk-lead--tight">Vi har skickat en bekräftelse till {booking.email}</p>
-          <BookingSummary title={sum.title} total={kr(booking.total)} facts={sum.facts} breakdown={sum.breakdown} />
-          <div className="bk-info">
-            <p className="bk-label">Inför besöket</p>
+
+          <section className="bk-done__box" aria-label="Din bokning">
+            <p className="bk-done__label">Din bokning</p>
+            <dl className="bk-done__rows">
+              {rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+            <div className="bk-done__total">
+              <p className="bk-done__total-label">Totalt, betalas på plats</p>
+              <div className="bk-done__price">
+                <p className="bk-done__sum">{kr(booking.total)}</p>
+                {sum.breakdown && <p className="bk-done__unit">{sum.breakdown}</p>}
+              </div>
+            </div>
+          </section>
+
+          <div className="bk-done__info">
+            <p className="bk-done__label bk-done__label--ink">Inför besöket</p>
             <ul>
               <li>Färjan går från Norrfjärden och tar ca 45 minuter.</li>
               <li>Ta med badkläder, handduk och oömma skor.</li>
               <li>Du betalar på plats. Avboka kostnadsfritt fram till 24 timmar innan.</li>
             </ul>
           </div>
-        </>
+        </div>
       ) : (
         <div className="bk__head">
           <h2>Vi hittar ingen bokning</h2>

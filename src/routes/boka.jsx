@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
-import { BookingShell, BookingSummary, BookingSummaryLine, SiteFooter, SiteHeader } from '../components/Site'
+import { BookingShell, BookingSummary, BookingSummaryLine, FactLine, SiteFooter, SiteHeader } from '../components/Site'
 import { addDays, DatePicker } from '../components/DatePicker'
 import { camping, formatDate, getEvent, getOption, getPackage, isFull, kr, sauna, shortDate, upcomingDays } from '../data/loimos'
 import { saveBooking } from '../data/bookingStore'
@@ -224,7 +224,9 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
       return
     }
     setStep(next)
-    document.getElementById('innehall')?.scrollIntoView({ block: 'start' })
+    // Mobil: börja nästa steg högst upp på sidan. Dator: hoppa till bokningen.
+    if (window.matchMedia('(max-width: 767px)').matches) requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    else document.getElementById('innehall')?.scrollIntoView({ block: 'start' })
   }
   function confirm() {
     const booking = saveBooking({
@@ -294,7 +296,7 @@ function BookingFlow({ typ, paket, datum, sort, val, event, variant }) {
         <div className="bk-bar__info">
           <p className="bk-bar__eyebrow">Din bokning</p>
           <p className="bk-bar__title">{sumTitle}</p>
-          <p className="bk-bar__facts">{facts.filter(([k, v]) => v && !((typ === 'bastu' || typ === 'camping') && k === 'Plats') && String(v).replace(/\s/g, ' ') !== 'Loimos, Holmön').map(([, v]) => v).join(' · ')}</p>
+          <FactLine className="bk-bar__facts" items={facts.filter(([k, v]) => v && !((typ === 'bastu' || typ === 'camping') && k === 'Plats') && String(v).replace(/\s/g, ' ') !== 'Loimos, Holmön').map(([, v]) => v)} />
           {pkg && (showIncludes ? (
             <div className="bk-inc" id="bk-inc">
               <p className="bk-inc__label">Det här ingår</p>
