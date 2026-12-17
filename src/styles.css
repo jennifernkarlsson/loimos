@@ -2680,3 +2680,6 @@ a.adm-name--read { font-weight: 400; }
 }
 /* Startsidan på mobil: samma 24 px mellan Hela Loimos-kortet och Utforska gården som mellan de andra korten. */
 @media (max-width: 767px) { .garden-book.home-venue--hela { padding-bottom: 24px; } }
+/* Nu tänds elden: textrutan centrerad i den bruna ytan, texten fortfarande vänsterställd. */
+.split--intro .split__text { align-items: center; }
+.split--intro .split__text > * { width: 100%; max-width: 480px; text-align: left; }
