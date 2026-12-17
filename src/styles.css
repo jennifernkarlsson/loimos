@@ -2562,9 +2562,9 @@ a.adm-name--read { font-weight: 400; }
   .bk-done__unit { white-space: nowrap; }
 }
 
-/* Bokningsflödet på dator: primärknappen till vänster (dubbelt så bred), sekundärknappen till höger. */
+/* Bokningsflödet på dator: bakåtknappen till vänster, primärknappen till höger (dubbelt så bred). */
 @media (min-width: 768px) {
-  .bk--ljus .bk-bar__btns, .bk--ljus .bk__actions { flex-direction: row-reverse; gap: 16px; }
+  .bk--ljus .bk-bar__btns, .bk--ljus .bk__actions { flex-direction: row; gap: 16px; }
   .bk--ljus .bk-bar__btns > *, .bk--ljus .bk__actions .btn { width: auto; flex: 1 1 0; }
   .bk--ljus .bk-bar__next, .bk--ljus .bk__actions .bk__next { flex-grow: 2; }
 }
