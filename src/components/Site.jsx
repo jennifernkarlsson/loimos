@@ -323,8 +323,8 @@ export function Highlights({ items }) {
   )
 }
 
-// Faktarad med "·" mellan delarna. Om en del hamnar först på en ny rad döljs punkten framför den,
-// så att raden aldrig börjar eller slutar med en punkt.
+// Faktarad med "·" mellan delarna. Hamnar en del först på en ny rad döljs punkten framför den
+// (den tar fortfarande samma plats, så att raden inte hoppar tillbaka) och delen flyttas ut till vänsterkanten.
 export function FactLine({ items, className }) {
   const ref = useRef(null)
   const list = items.filter(Boolean)
@@ -333,18 +333,29 @@ export function FactLine({ items, className }) {
     if (!el) return
     const mark = () => {
       const parts = [...el.children]
-      parts.forEach((p) => p.classList.remove('is-line-start'))
-      parts.forEach((p, i) => { if (i > 0 && p.offsetTop > parts[i - 1].offsetTop) p.classList.add('is-line-start') })
+      parts.forEach((p) => { p.classList.remove('is-line-start'); p.style.left = '' })
+      const tops = parts.map((p) => p.offsetTop)
+      const left = el.getBoundingClientRect().left
+      let shift = 0
+      parts.forEach((p, i) => {
+        if (i > 0 && tops[i] > tops[i - 1]) {
+          // Ny rad: dölj punkten och flytta hela raden så att texten börjar i vänsterkanten.
+          p.classList.add('is-line-start')
+          const sep = p.querySelector('.fact-line__sep')
+          shift = p.getBoundingClientRect().left - left + (sep ? sep.getBoundingClientRect().width : 0)
+        } else if (i > 0 && tops[i] < tops[i - 1]) shift = 0
+        if (shift) p.style.left = -shift + 'px'
+      })
     }
     mark()
-    let w = el.offsetWidth
-    const ro = new ResizeObserver(() => { if (el.offsetWidth !== w) { w = el.offsetWidth; mark() } })
+    document.fonts?.ready.then(mark)
+    const ro = new ResizeObserver(mark)
     ro.observe(el)
     return () => ro.disconnect()
   }, [list.join('|')])
   return (
     <p className={'fact-line' + (className ? ' ' + className : '')} ref={ref}>
-      {list.map((t, i) => <span key={i} className="fact-line__item">{t}</span>)}
+      {list.map((t, i) => <span key={i} className="fact-line__item">{i > 0 && <span className="fact-line__sep" aria-hidden="true">·&nbsp;</span>}{t}</span>)}
     </p>
   )
 }

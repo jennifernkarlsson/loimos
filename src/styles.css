@@ -342,7 +342,7 @@ button { font: inherit; color: inherit; }
 }
 
 /* Mobil */
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   :root { --px: 20px; }
   h1 { font-size: 32px; line-height: 40px; }
   h2 { font-size: 28px; line-height: 36px; }
@@ -397,7 +397,7 @@ button { font: inherit; color: inherit; }
 .three-cards .card img { aspect-ratio: 379 / 240; }
 .three-cards .card__body { gap: 16px; padding: 24px 32px 32px; }
 @media (max-width: 1100px) { .split--intro { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 760px) { .split--intro { grid-template-columns: 1fr; grid-template-rows: auto; } .split--intro .split__img { height: auto; } }
+@media (max-width: 767px) { .split--intro { grid-template-columns: 1fr; grid-template-rows: auto; } .split--intro .split__img { height: auto; } }
 
 /* Kartpunkter: bara en punkt tills man hovrar, klickar eller tabbar dit */
 .pin { transform: translate(-50%, -50%); z-index: 2; }
@@ -461,7 +461,7 @@ button { font: inherit; color: inherit; }
   .garden-intro__img { width: 100%; }
   .garden-book__panel { padding: 64px 48px; }
 }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .page-hero__inner { padding: 0 24px 48px; }
   .page-hero h1 { font-size: 32px; line-height: 40px; }
   .page-hero__sub { font-size: 22px; line-height: 30px; }
@@ -479,7 +479,7 @@ button { font: inherit; color: inherit; }
 .page-hero__text { margin-top: 0; }
 .garden-book { scroll-margin-top: 24px; }
 .garden-book__blur { background-image: url('/images/bastu-inne.jpg'); }
-@media (max-width: 760px) { .page-hero__back { margin-left: 0; } }
+@media (max-width: 767px) { .page-hero__back { margin-left: 0; } }
 
 /* Kartpopup enligt Figma-komponenten "Kartpopup" */
 .pin__card { width: 240px; padding: 16px; gap: 16px; }
@@ -502,12 +502,12 @@ button { font: inherit; color: inherit; }
 .garden-book__list .btn:hover { background: var(--cream); }
 .pin__card { padding: 24px 16px; }
 @media (max-width: 1100px) { .garden-intro { grid-template-columns: 1fr 1fr; } .garden-intro__img { width: 100%; } }
-@media (max-width: 760px) { .garden-intro { grid-template-columns: 1fr; } }
+@media (max-width: 767px) { .garden-intro { grid-template-columns: 1fr; } }
 
 /* Taglinen enligt Figma: 36 px */
 .tagline { padding: 48px 24px; }
 .tagline p { margin: 0; font-size: 36px; line-height: 64px; }
-@media (max-width: 760px) { .tagline p { font-size: 28px; line-height: 40px; } }
+@media (max-width: 767px) { .tagline p { font-size: 28px; line-height: 40px; } }
 
 /* Upplevelser enligt Figma-ramen "Upplevelser" (2026-12-08):
    en panel per paket i samma stil som "Boka bastu", bilden byter sida varannan gång. */
@@ -515,7 +515,7 @@ button { font: inherit; color: inherit; }
 .pkg-panel.garden-book { padding: 0; }
 .pkg-panel--flip .garden-book__img { order: 2; }
 .pkg-panel .garden-book__blur { background-position: center; background-size: cover; }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .pkg-panels { gap: 32px; padding-bottom: 64px; }
   .pkg-panel--flip .garden-book__img { order: 0; }
 }
@@ -523,13 +523,13 @@ button { font: inherit; color: inherit; }
 
 /* Sidor i huvudmenyn har ingen tillbaka-länk (den aktiva menypunkten visar var man är).
    Lite luft mellan sidhuvud och rubrik på mobil när länken inte längre ligger där. */
-@media (max-width: 760px) { .page-hero__text { margin-top: 16px; } }
+@media (max-width: 767px) { .page-hero__text { margin-top: 16px; } }
 
 
 /* Sidfot (Figma 2026-12-08): Loimos till vänster, övrig info samlad till höger med 72 px mellanrum. */
 .footer__info { display: flex; gap: 72px; align-items: flex-start; }
 @media (max-width: 1000px) { .footer__info { gap: 48px; } }
-@media (max-width: 760px) { .footer__info { flex-direction: column; gap: 24px; } }
+@media (max-width: 767px) { .footer__info { flex-direction: column; gap: 24px; } }
 
 /* Sidfot: märket lika högt som de två raderna bredvid (LOIMOS + underrubrik = 60 px). */
 .footer--slim .footer__brand { display: flex; align-items: center; gap: 16px; }
@@ -556,8 +556,8 @@ button { font: inherit; color: inherit; }
   .event-item__price { grid-column: 2; }
   .event-item__link { grid-column: 2; justify-self: start; padding: 8px 0; }
 }
-@media (max-width: 760px) { .event-next.garden-book { padding: 48px 0 0; } .event-upcoming { padding: 64px 0 80px; } }
-@media (max-width: 760px) {
+@media (max-width: 767px) { .event-next.garden-book { padding: 48px 0 0; } .event-upcoming { padding: 64px 0 80px; } }
+@media (max-width: 767px) {
   .event-next .garden-book__list li { flex-direction: column; align-items: stretch; gap: 12px; }
   .event-next .garden-book__list .btn { width: 100%; }
   .event-item { align-items: start; }
@@ -588,14 +588,14 @@ button { font: inherit; color: inherit; }
 .pkg-panel .garden-book__panel, .event-next .garden-book__panel { padding: 112px 96px; align-items: flex-start; }
 .pkg-panel .garden-book__img, .event-next .garden-book__img { height: 0; min-height: 100%; }
 @media (max-width: 1100px) { .pkg-panel .garden-book__panel, .event-next .garden-book__panel { padding: 96px 48px; } }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .pkg-panel .garden-book__panel, .event-next .garden-book__panel { padding: 64px 24px; }
   .pkg-panel .garden-book__img, .event-next .garden-book__img { height: auto; min-height: 320px; }
 }
 
 /* Sidfoten följer toppmenyns kanter: 64 px på dator, 20 px på mobil (samma som .header). */
 .footer, .footer--slim { padding-left: 64px; padding-right: 64px; }
-@media (max-width: 760px) { .footer, .footer--slim { padding-left: 20px; padding-right: 20px; } }
+@media (max-width: 767px) { .footer, .footer--slim { padding-left: 20px; padding-right: 20px; } }
 
 /* Startsidan: Hela Loimos-panelen före kartan, samma regler som paket- och eventpanelerna. */
 .home-venue.garden-book { padding: 0 0 96px; }
@@ -606,7 +606,7 @@ button { font: inherit; color: inherit; }
 .home-venue h2 { margin: 0 0 16px; }
 .home-venue .garden-book__list .btn { width: 196px; }
 @media (max-width: 1100px) { .home-venue .garden-book__panel { padding: 96px 48px; } }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .home-venue.garden-book { padding-bottom: 64px; }
   .home-venue .garden-book__panel { padding: 64px 24px; }
   .home-venue .garden-book__img { height: auto; min-height: 320px; }
@@ -621,7 +621,7 @@ button { font: inherit; color: inherit; }
 .section.three-cards { padding-block: 64px; }
 .home-venue.garden-book { padding: 0 0 64px; }
 .map { padding-top: 64px; padding-bottom: 64px; }
-@media (max-width: 760px) { .tagline, .section.three-cards { padding-block: 48px; } .home-venue.garden-book { padding-bottom: 48px; } .map { padding-block: 48px; } }
+@media (max-width: 767px) { .tagline, .section.three-cards { padding-block: 48px; } .home-venue.garden-book { padding-bottom: 48px; } .map { padding-block: 48px; } }
 
 /* Undermeny för Upplevelser (Paket, Camping, Hela Loimos). */
 .submenu { position: relative; }
@@ -631,12 +631,12 @@ button { font: inherit; color: inherit; }
 .submenu__toggle:hover, .submenu.is-active .submenu__toggle { color: var(--text-on-dark-accent); }
 .submenu__list { display: none; }
 .submenu.is-open .submenu__list { display: flex; flex-direction: column; }
-@media (min-width: 761px) {
+@media (min-width: 768px) {
   .submenu__list { position: absolute; top: 100%; left: -24px; min-width: 200px; padding: 8px 24px; background: var(--dark); box-shadow: 0 12px 24px rgba(0,0,0,.3); z-index: 30; }
   .submenu__list a { padding: 12px 0 !important; border-bottom: 1px solid #3A2E24; }
   .submenu__list a:last-child { border-bottom: 0; }
 }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .submenu__toggle { width: 100%; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #3A2E24; }
   .submenu__list a { padding-left: 16px !important; }
 }
@@ -650,7 +650,7 @@ button { font: inherit; color: inherit; }
 .camping-panel .garden-book__text > p:not(.garden-book__eyebrow) { margin: 0 0 32px; line-height: 24px; }
 .camping-panel .garden-book__list .btn { padding-left: 24px; padding-right: 24px; white-space: nowrap; }
 @media (max-width: 1100px) { .camping-panel .garden-book__panel { padding: 96px 48px; } }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .camping-panel.garden-book { padding: 48px 0; }
   .camping-panel .garden-book__panel { padding: 64px 24px; }
   .camping-panel .garden-book__img { height: auto; min-height: 320px; }
@@ -668,7 +668,7 @@ button { font: inherit; color: inherit; }
 .venue-panel .garden-book__list .btn { padding-left: 24px; padding-right: 24px; white-space: nowrap; }
 .venue-form { width: min(100% - 2 * var(--px), 720px); margin: 0 auto; padding: 0 0 96px; scroll-margin-top: 24px; }
 @media (max-width: 1100px) { .venue-panel .garden-book__panel { padding: 96px 48px; } }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .venue-panel.garden-book { padding-bottom: 48px; }
   .venue-panel .garden-book__panel { padding: 64px 24px; }
   .venue-panel .garden-book__img { height: auto; min-height: 320px; }
@@ -688,7 +688,7 @@ button { font: inherit; color: inherit; }
 .venue-tabs__panel[hidden] { display: none; }
 .venue-tabs__panel li { display: grid; grid-template-columns: 15px 1fr; gap: 8px; font-size: 14px; line-height: 28px; color: var(--text-on-dark); white-space: nowrap; }
 .venue-tabs__panel li::before { content: '•'; color: var(--text-on-dark-accent); }
-@media (max-width: 760px) { .venue-tabs__panel { height: auto; grid-template-columns: 1fr; } }
+@media (max-width: 767px) { .venue-tabs__panel { height: auto; grid-template-columns: 1fr; } }
 .venue-tabs__list button { white-space: nowrap; }
 /* Lokal och Mat: en kolumn. Aktiviteter (fler än 9): två kolumner. Höjden är densamma. */
 .venue-tabs__panel { grid-template-columns: 1fr; }
@@ -699,26 +699,26 @@ button { font: inherit; color: inherit; }
 .event-next .garden-book__panel { padding-left: 64px; padding-right: 64px; }
 .event-item { grid-template-columns: 96px 1fr 160px 180px; gap: 32px; }
 @media (max-width: 900px) { .event-item { grid-template-columns: 96px 1fr; gap: 8px 24px; } }
-@media (max-width: 760px) { .event-next .garden-book__panel { padding-left: 24px; padding-right: 24px; } }
+@media (max-width: 767px) { .event-next .garden-book__panel { padding-left: 24px; padding-right: 24px; } }
 .event-next .garden-book__list h3, .event-next .garden-book__list .btn { white-space: nowrap; }
 .event-next .garden-book__list .btn { padding-left: 24px; padding-right: 24px; }
 
 /* Boka-knapp längst till höger i menyn, med en meny över vad man kan boka. */
 .submenu--cta .submenu__toggle { padding: 14px 24px; border: 1px solid var(--light); color: var(--light); }
 .submenu--cta .submenu__toggle:hover, .submenu--cta.is-open .submenu__toggle { background: var(--light); color: var(--dark); }
-@media (min-width: 761px) { .submenu--cta .submenu__list { left: auto; right: 0; } }
-@media (max-width: 760px) {
+@media (min-width: 768px) { .submenu--cta .submenu__list { left: auto; right: 0; } }
+@media (max-width: 767px) {
   .submenu--cta { margin-top: 16px; }
   .submenu--cta .submenu__toggle { justify-content: space-between; border-bottom: 1px solid var(--light); }
 }
 /* Mobilmenyn får inte klippas av startsidans bild: hero klipper bara på bredden. */
 .hero { overflow: visible; overflow-x: clip; }
-@media (max-width: 760px) { .header__nav { max-height: calc(100vh - 96px); overflow-y: auto; } }
+@media (max-width: 767px) { .header__nav { max-height: calc(100vh - 96px); overflow-y: auto; } }
 
 /* Startsidan: Bastuträdgård-panelen ovanför småkorten, bilden till höger. */
 .home-sauna.garden-book { padding: 64px 0 0; }
 .home-sauna .garden-book__img { order: 2; }
-@media (max-width: 760px) { .home-sauna.garden-book { padding-top: 48px; } .home-sauna .garden-book__img { order: 0; } }
+@media (max-width: 767px) { .home-sauna.garden-book { padding-top: 48px; } .home-sauna .garden-book__img { order: 0; } }
 
 /* Boka i menyn: samma beiga kontrastfärg som de andra knapparna när man hovrar eller öppnar den. */
 .submenu--cta .submenu__toggle:hover, .submenu--cta.is-open .submenu__toggle { background: var(--cream); border-color: var(--cream); color: var(--text-on-action); }
@@ -746,7 +746,7 @@ button { font: inherit; color: inherit; }
 /* Avslutande ELD · BASTU · HAV före sidfoten, samma 64 px som övriga sektioner. */
 .tagline--end { padding-top: 64px; padding-bottom: 64px; }
 @media (max-width: 1100px) { .split--intro { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .hero { min-height: 480px; }
   .hero h1 { font-size: 28px; line-height: 36px; }
   .hero__text p { font-size: 18px; line-height: 28px; }
@@ -760,7 +760,7 @@ button { font: inherit; color: inherit; }
 .map__cta-btn, .home-venue .garden-book__list .btn { background: #E78F3C; color: var(--text-on-action); }
 .map__cta-btn { padding: 16px 24px; }
 .map__cta-btn:hover, .home-venue .garden-book__list .btn:hover { background: #EFC395; color: var(--text-on-action); }
-@media (max-width: 760px) { .map__cta { margin-top: 48px; } .map__cta p { font-size: 24px; line-height: 32px; } }
+@media (max-width: 767px) { .map__cta { margin-top: 48px; } .map__cta p { font-size: 24px; line-height: 32px; } }
 
 /* ===== Event – karusell med skisskort (Figma: Event – karusell + Event-kort C1) ===== */
 .event-carousel { width: min(100% - 2 * var(--px), 1000px); margin: 0 auto; padding: 64px 0 120px; }
@@ -806,7 +806,7 @@ button { font: inherit; color: inherit; }
   .event-carousel__arrow:disabled { background: #FAF1E8; opacity: .6; }
 }
 @media (max-width: 1100px) { .event-slide__panel { padding: 48px 32px; } }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .event-carousel { padding: 48px 0 80px; }
   .event-slide { grid-template-columns: 1fr; }
   .event-slide__panel { padding: 48px 24px; }
@@ -838,7 +838,7 @@ button { font: inherit; color: inherit; }
   .event-carousel__arrow--prev { left: 16px; }
   .event-carousel__arrow--next { right: auto; left: 72px; }
 }
-@media (max-width: 760px) { .event-carousel__tabs { margin-top: 24px; } }
+@media (max-width: 767px) { .event-carousel__tabs { margin-top: 24px; } }
 .event-slide__btn { white-space: nowrap; padding-left: 16px; padding-right: 16px; }
 /* C3 med foto: eventets foto suddas bakom texten (mindre suddigt = mer liv).
    Tonen är 72 % som i Figma; Musik på sanden har ljusast foto och får 80 % för att klara AA. */
@@ -867,7 +867,7 @@ button { font: inherit; color: inherit; }
 /* Strokefärg enligt Figma (Bild: 4 px inside, #5E3526) */
 .event-slide__img { outline-color: var(--brand-top); }
 @media (prefers-reduced-motion: no-preference) { html:has(.event-page) { scroll-behavior: smooth; } }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .event-page { padding: 48px 0 80px; }
   .event-dates ul { margin-bottom: 32px; grid-template-columns: repeat(5, minmax(112px, 1fr)); overflow-x: auto; scrollbar-width: none; }
   .event-dates ul::-webkit-scrollbar { display: none; }
@@ -1105,7 +1105,7 @@ button { font: inherit; color: inherit; }
 .pkg-panel__btn { margin-top: 24px; min-width: 196px; background: #E78F3C; color: var(--text-on-action); white-space: nowrap; }
 .pkg-panel__btn:hover { background: #EFC395; color: var(--text-on-action); }
 @media (max-width: 1100px) { .pkg-panel .garden-book__panel { padding: 64px 48px; } }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .pkg-panel .garden-book__panel { min-height: 0; padding: 48px 24px; }
   .pkg-panel.garden-book h2 { font-size: 32px; line-height: 40px; }
   .pkg-panel__btn { width: 100%; }
@@ -1146,11 +1146,11 @@ button { font: inherit; color: inherit; }
 /* ===== Startsidans bild: svag rödbrun ton bakom texten så att den går att läsa, resten av glöden får vara kvar ===== */
 .hero::after { background: radial-gradient(ellipse 34% 42% at 50% 52%, rgba(59, 25, 15, .36) 0%, rgba(59, 25, 15, .36) 55%, rgba(59, 25, 15, 0) 100%), linear-gradient(rgba(32, 23, 15, .6), rgba(32, 23, 15, 0) 30%, rgba(32, 23, 15, .2)); }
 @media (max-width: 1100px) { .hero::after { background: radial-gradient(ellipse 48% 42% at 50% 52%, rgba(59, 25, 15, .4) 0%, rgba(59, 25, 15, .4) 60%, rgba(59, 25, 15, 0) 100%), linear-gradient(rgba(32, 23, 15, .6), rgba(32, 23, 15, 0) 30%, rgba(32, 23, 15, .2)); } }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .hero::after { background: linear-gradient(rgba(32, 23, 15, .6), rgba(32, 23, 15, 0) 30%, rgba(32, 23, 15, .2)); }
   .hero__bg { object-position: 74% center; }
 }
-@media (min-width: 431px) and (max-width: 760px) { .hero__bg { object-position: 95% center; } }
+@media (min-width: 431px) and (max-width: 767px) { .hero__bg { object-position: 95% center; } }
 
 /* ===== Toppmenyn ligger kvar när man scrollar ===== */
 html { scroll-padding-top: 88px; }
@@ -1159,7 +1159,7 @@ html { scroll-padding-top: 88px; }
 .hero > .header-space { z-index: 50; }
 .header, .hero .header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background-color .2s, padding .2s; }
 .header.is-stuck, .page-hero .header.is-stuck { padding-top: 12px; padding-bottom: 12px; background: var(--brand); box-shadow: 0 1px 0 rgba(250, 241, 232, .15); }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   html { scroll-padding-top: 80px; }
   .header-space { height: 80px; }
   .page-hero .header-space { height: 64px; }
@@ -1184,7 +1184,7 @@ html:has(.event-page) { scroll-padding-top: 184px; }
 .event-dates a[aria-current] .event-dates__title { font-weight: 500; color: var(--text-on-light); }
 .event-dates a:focus-visible { outline-offset: -2px; }
 @media (max-width: 1000px) { .event-dates__title { font-size: 14px; line-height: 20px; } }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   html:has(.event-page) { scroll-padding-top: 160px; }
   .event-page { padding-top: 32px; }
   .event-dates { top: 64px; margin-bottom: 24px; padding-top: 8px; }
@@ -1194,13 +1194,13 @@ html:has(.event-page) { scroll-padding-top: 184px; }
 /* Låga skärmar (mobil på längden): raden följer inte med, så att korten får plats. */
 @media (max-height: 500px) { .event-dates { position: static; } html:has(.event-page) { scroll-padding-top: 88px; } }
 /* Surfplatta: toppmenyn är lite högre där, så raden lägger sig längre ner. */
-@media (min-width: 761px) and (max-width: 979px) and (min-height: 501px) { .event-dates { top: 84px; } html:has(.event-page) { scroll-padding-top: 196px; } }
+@media (min-width: 768px) and (max-width: 979px) and (min-height: 501px) { .event-dates { top: 84px; } html:has(.event-page) { scroll-padding-top: 196px; } }
 
 /* ===== Samma kort överallt: Bastu, Camping och Hela Loimos följer upplevelsekorten ===== */
 .pkg-panel.garden-book h2 { text-wrap: balance; }
 .sauna-panel.garden-book { padding: 24px 0 120px; }
 .venue-panel .venue-tabs { margin: 32px 0 0; }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .sauna-panel.garden-book { padding-bottom: 64px; }
 }
 /* Ljusa foton: tätare ton så att texten klarar WCAG AA. */
@@ -1217,16 +1217,16 @@ html:has(.event-page) { scroll-padding-top: 184px; }
 p, li, dd { text-wrap: pretty; }
 h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead, .card__text { text-wrap: balance; }
 @media (min-width: 1001px) { .event-slide__row { gap: 12px; } .event-slide__btn { width: 172px; padding-left: 8px; padding-right: 8px; } .event-slide__meta { white-space: nowrap; } }
-@media (min-width: 761px) and (max-width: 880px) { .event-slide__row { flex-direction: column; align-items: stretch; gap: 16px; } .event-slide__btn { width: 100%; } }
+@media (min-width: 768px) and (max-width: 880px) { .event-slide__row { flex-direction: column; align-items: stretch; gap: 16px; } .event-slide__btn { width: 100%; } }
 
 /* Hela Loimos: fyra menyer med sex val var, så höjden följer innehållet. */
 .venue-tabs__panel { height: auto; }
 @media (max-width: 400px) { .venue-tabs__list { gap: 0; justify-content: space-between; } }
-@media (min-width: 761px) and (max-width: 960px) { .venue-tabs__list { gap: 0; justify-content: space-between; } .venue-tabs__list button { letter-spacing: .04em; } }
+@media (min-width: 768px) and (max-width: 960px) { .venue-tabs__list { gap: 0; justify-content: space-between; } .venue-tabs__list button { letter-spacing: .04em; } }
 
 /* Bastubokningen: samma beskärning av skopan som i Figma. */
 .bk__img[src*="boka-bastu"] { object-position: 76% 50%; }
-@media (max-width: 760px) { .bk__img[src*="boka-bastu"] { object-position: 50% 62%; } }
+@media (max-width: 767px) { .bk__img[src*="boka-bastu"] { object-position: 50% 62%; } }
 
 /* Valrutor: när grannen blir högre hålls texten ihop i mitten, i stället för att ett glapp uppstår mellan raderna. */
 .bk-choice { align-content: center; }
@@ -1240,7 +1240,7 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .inquiry__choices { display: flex; flex-wrap: wrap; gap: 8px; }
 .inquiry__choices .bk-choice { flex: 1 1 auto; }
 .inquiry__two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .inquiry.bk { margin-bottom: 64px; }
   .inquiry .bk__panel { padding: 48px 24px; }
   .inquiry__two { grid-template-columns: 1fr; gap: 32px; }
@@ -1269,7 +1269,7 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .highlights h2 { margin: 0 0 4px; font: 400 32px/40px var(--serif); color: var(--text-on-light-accent); }
 .highlights p { margin: 0; line-height: 24px; color: var(--text-on-light-soft); text-wrap: balance; }
 .sauna-panel.garden-book, .camping-panel.garden-book { padding: 0 0 96px; }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .page-hero--photo { --text: 1; height: 400px; background-size: auto, auto, auto, cover; }
   .page-hero--event { --text: 1; }
   .page-hero--upplevelser { --topp: 1; --text: 1; --meny: .4; }
@@ -1284,12 +1284,12 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 
 /* Bildheadern anpassar höjden efter skärmen, så att symbolerna under syns helt utan att man scrollar.
    264 px = symbolradens höjd inklusive luft. */
-@media (min-width: 761px) {
+@media (min-width: 768px) {
   .page-hero--photo { height: clamp(340px, 100svh - 264px, 640px); }
   .page-hero--photo .page-hero__inner { padding-bottom: 32px; }
   .highlights { padding: 48px 0; }
 }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .page-hero--photo { height: clamp(300px, 100svh - 304px, 400px); }
   .highlights { padding: 40px 0; gap: 16px; }
 }
@@ -1299,32 +1299,32 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .hero__btns .hero__btn { width: 100%; margin: 0; justify-content: center; }
 .hero .eyebrow { margin: 0 0 16px; }
 @media (max-width: 560px) { .hero__btns { grid-template-columns: 1fr; width: 100%; max-width: 320px; margin: 0 auto; gap: 16px; } }
-.hero__text .hero__sub { font: italic 400 28px/36px var(--serif); letter-spacing: 0; color: var(--cream); max-width: 760px; margin-inline: auto; }
+.hero__text .hero__sub { font: italic 400 28px/36px var(--serif); letter-spacing: 0; color: var(--cream); max-width: 767px; margin-inline: auto; }
 .hero__btn.btn--outline-light { background: none; border: 1px solid var(--cream); color: var(--cream); }
 .hero__btn.btn--outline-light:hover { background: var(--cream); color: var(--text-on-action); }
-@media (max-width: 760px) { .hero__text .hero__sub { font-size: 22px; line-height: 30px; } }
+@media (max-width: 767px) { .hero__text .hero__sub { font-size: 22px; line-height: 30px; } }
 .hero__text .eyebrow { font: 500 12px/16px var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--text-on-dark-soft); }
-@media (min-width: 761px) { .hero__text .hero__sub { max-width: 880px; } }
+@media (min-width: 768px) { .hero__text .hero__sub { max-width: 880px; } }
 
 /* Knapp i undersidornas header (Figma: Knapp/Fylld, 240 px). */
 .page-hero__btn { width: 240px; margin: 32px auto 0; justify-content: center; }
-@media (max-width: 760px) { .page-hero__btn { width: 100%; max-width: 320px; margin-top: 24px; } }
+@media (max-width: 767px) { .page-hero__btn { width: 100%; max-width: 320px; margin-top: 24px; } }
 #paket { scroll-margin-top: 96px; }
 .page-hero__btn { background: #E78F3C; color: var(--text-on-action); border: 0; }
 .page-hero__btn:hover { background: #F0A55E; }
-@media (max-width: 760px) { .page-hero--photo:has(.page-hero__btn) { height: clamp(390px, 100svh - 280px, 440px); } }
+@media (max-width: 767px) { .page-hero--photo:has(.page-hero__btn) { height: clamp(390px, 100svh - 280px, 440px); } }
 
 /* Samma system som startsidan: header, symbolraden och en glimt av nästa sektion syns direkt. */
-@media (min-width: 761px) { .page-hero--photo { height: clamp(340px, 100svh - 344px, 640px); } }
-@media (max-width: 760px) { .page-hero--photo, .page-hero--photo:has(.page-hero__btn) { height: clamp(380px, 100svh - 360px, 440px); } }
+@media (min-width: 768px) { .page-hero--photo { height: clamp(340px, 100svh - 344px, 640px); } }
+@media (max-width: 767px) { .page-hero--photo, .page-hero--photo:has(.page-hero__btn) { height: clamp(380px, 100svh - 360px, 440px); } }
 
 /* Samma mått som startsidans header: 550 px på dator, och på mobil lika luft runt texten som startsidan. */
-@media (min-width: 761px) { .page-hero--photo { height: 550px; } }
-@media (max-width: 760px) {
+@media (min-width: 768px) { .page-hero--photo { height: 550px; } }
+@media (max-width: 767px) {
   .page-hero--photo, .page-hero--photo:has(.page-hero__btn) { height: auto; min-height: 480px; }
   .page-hero--photo .page-hero__inner { padding: 64px 24px 120px; }
 }
-@media (max-width: 760px) { .page-hero--photo, .page-hero--photo:has(.page-hero__btn) { min-height: 584px; } }
+@media (max-width: 767px) { .page-hero--photo, .page-hero--photo:has(.page-hero__btn) { min-height: 584px; } }
 .header__nav > a:hover, .submenu__toggle:hover, .submenu a:hover { color: #E78F3C; }
 /* Toppmenyn: samma hover i #E78F3C på alla länkar, Boka och alla undermenyer. */
 .header .header__nav :is(a, button):hover, .header .submenu__list a:hover, .header .submenu__list a:focus-visible { color: #E78F3C; }
@@ -1339,10 +1339,10 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 /* "Nu tänds elden": samma sidpadding som korten under. */
 .split--intro .split__text { padding-left: 80px; padding-right: 80px; }
 @media (max-width: 1100px) { .split--intro .split__text { padding-left: 48px; padding-right: 48px; } }
-@media (max-width: 760px) { .split--intro .split__text { padding-left: 24px; padding-right: 24px; } }
+@media (max-width: 767px) { .split--intro .split__text { padding-left: 24px; padding-right: 24px; } }
 /* "Nu tänds elden på Holmön": samma rubrikstil som korten (Cormorant Regular 40/48). */
 .split--intro h2 { font: 400 40px/48px var(--serif); font-style: normal; letter-spacing: 0; text-transform: none; }
-@media (max-width: 760px) { .split--intro h2 { font-size: 32px; line-height: 40px; } }
+@media (max-width: 767px) { .split--intro h2 { font-size: 32px; line-height: 40px; } }
 
 /* Kontaktsidan */
 .page-hero--kontakt { --img: url('/images/header-kontakt.jpg'); --pos: 50% 52%; }
@@ -1351,7 +1351,7 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 /* Siffror i bokningen i Jost, lättare att läsa än serifens siffror. */
 .bk-sum__total, .bkg-sum__total { font: 500 32px/40px var(--sans); letter-spacing: .02em; font-variant-numeric: tabular-nums lining-nums; }
 .bk-day__num { font: 400 18px/28px var(--sans); letter-spacing: .02em; font-variant-numeric: tabular-nums lining-nums; }
-@media (max-width: 760px) { .bk-sum__total, .bkg-sum__total { font-size: 28px; line-height: 36px; } .bk-day__num { font-size: 16px; line-height: 24px; } }
+@media (max-width: 767px) { .bk-sum__total, .bkg-sum__total { font-size: 28px; line-height: 36px; } .bk-day__num { font-size: 16px; line-height: 24px; } }
 /* Datum i bokningen och kalendern i Jost. Serifen används bara till förklarande rubriker. */
 .bk-week__range, .bk-cal__head p { font: 500 18px/28px var(--sans); letter-spacing: .02em; font-variant-numeric: lining-nums; }
 .bkg-day__num { font: 400 18px/28px var(--sans); letter-spacing: .02em; font-variant-numeric: tabular-nums lining-nums; }
@@ -1376,7 +1376,7 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .bk-sum__unit { margin: 2px 0 0; font-size: 14px; line-height: 20px; color: var(--text-on-dark-accent); white-space: nowrap; }
 .bk--ljus .bk-sum__unit { color: var(--text-on-light-accent); }
 @media (max-width: 480px) { .bk-sum__unit { white-space: normal; } }
-@media (max-width: 760px) { .bk-sum__price { text-align: left; } }
+@media (max-width: 767px) { .bk-sum__price { text-align: left; } }
 /* Header och footer: samma sidmarginal som innehållet (120 px på dator). */
 .header { padding-left: var(--px); padding-right: var(--px); }
 .footer { padding-left: var(--px); padding-right: var(--px); }
@@ -1530,7 +1530,7 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 /* Bekräftelsen: meningen om mejlet hör ihop med rubriken, 12 px i stället för 32 px. */
 .bk-lead--tight { margin-top: -20px; }
 /* Desktop: undermenyerna (Upplevelser, Boka) fälls ut när man hovrar, klick fungerar fortfarande. */
-@media (min-width: 761px) and (hover: hover) {
+@media (min-width: 768px) and (hover: hover) {
   .submenu:hover .submenu__list { display: flex; flex-direction: column; }
   .submenu:hover .submenu__toggle svg { transform: rotate(180deg); }
   .submenu--cta:hover .submenu__toggle { background: #EFC395; border-color: #EFC395; color: var(--dark); }
@@ -1569,7 +1569,7 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .sent__btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
 .sent__btn { border-color: var(--ink); color: var(--ink); }
 .sent__btn:hover { background: var(--ink); color: var(--cream); }
-@media (max-width: 760px) { .sent { padding-top: 56px; } .sent__head h2 { font-size: 32px; line-height: 40px; } .sent__steps { grid-template-columns: 1fr; } .sent__btns .btn { width: 100%; } }
+@media (max-width: 767px) { .sent { padding-top: 56px; } .sent__head h2 { font-size: 32px; line-height: 40px; } .sent__steps { grid-template-columns: 1fr; } .sent__btns .btn { width: 100%; } }
 /* Tack-vyn: aktivt steg 3 px orange, som markeringen i eventkalendern. */
 .sent__steps li.is-now { border-top-width: 3px; padding-top: 14px; }
 /* 404: vägar vidare som rader med tunna linjer */
@@ -1592,7 +1592,7 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .faq__item.is-open .faq__icon { color: #E78F3C; }
 .faq__item button:hover span:first-child { color: #EFC395; }
 .faq__item p { margin: 0; font: 400 16px/24px var(--sans); letter-spacing: .02em; color: #EBDCC9; }
-@media (max-width: 760px) { .faq { padding: 64px var(--px) 80px; } .faq__head h2 { font-size: 32px; line-height: 40px; } }
+@media (max-width: 767px) { .faq { padding: 64px var(--px) 80px; } .faq__head h2 { font-size: 32px; line-height: 40px; } }
 .faq__item p a { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
 .faq__item p a:hover { color: #EFC395; }
 .faq { scroll-margin-top: 70px; }
@@ -1648,7 +1648,7 @@ h1, h2, h3, .page-hero__sub, .garden-book__eyebrow, .bk-choice__sub, .map__lead,
 .adm-paid { font-size: 13px; color: #6B5444; }
 .adm-unpaid { font-size: 13px; font-weight: 500; color: #B5651D; }
 .adm-empty { padding: 32px; text-align: center; color: #6B5444; }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .adm-nav { gap: 12px 24px; }
   .adm-stats { gap: 20px 32px; }
   .adm-stats__line { display: none; }
@@ -1786,7 +1786,7 @@ a.adm-panel__close { text-decoration: none; }
 .adm-cal__day { border-color: #F0EBE4; }
 .adm-cal__wd { border-bottom-color: #F0EBE4; }
 .adm-split .adm-table:not(.adm-table--q) :is(th, td):last-child { width: 130px; }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .adm-info { flex-direction: column; gap: 16px; }
   .adm-info__part + .adm-info__part { border-left: 0; margin-left: 0; padding-left: 0; border-top: 1px solid #E6DED4; padding-top: 16px; }
   .adm-select, .adm-select select { width: 100%; }
@@ -1989,7 +1989,7 @@ a.adm-name--read { font-weight: 400; }
 /* Toppmenyn ligger alltid kvar överst; panelens rubrik fastnar precis under den */
 .adm-header { position: sticky; top: 0; z-index: 40; }
 .adm-panel__head { top: 96px; }
-@media (max-width: 760px) { .adm-header { position: static; } .adm-panel__head { top: 0; } }
+@media (max-width: 767px) { .adm-header { position: static; } .adm-panel__head { top: 0; } }
 /* Linjen under panelens rubrik går bara så långt som innehållet */
 .adm-panel__head { border-bottom: 0; }
 .adm-panel__head::after { content: ''; position: absolute; left: 36px; right: 36px; bottom: 0; height: 1px; background: #F0EBE4; }
@@ -2013,7 +2013,7 @@ a.adm-name--read { font-weight: 400; }
 
 /* ===== Admin mobil (≤ 768 px) ===== */
 .adm-toggle { display: none; }
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   :root { --px: 20px; }
   /* Toppmeny med hamburgare */
   .adm-header { position: sticky; top: 0; flex-wrap: nowrap; padding: 16px var(--px); }
@@ -2097,7 +2097,7 @@ a.adm-name--read { font-weight: 400; }
   .adm-footer__links { gap: 20px; flex-wrap: wrap; }
 }
 .adm-info__subdate { display: none; }
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .adm-info__labeldate { display: none; }
   .adm-info__subdate { display: inline; }
   .adm-filters:has(.adm-search) { grid-template-columns: 1.25fr 1fr 1fr; }
@@ -2105,19 +2105,19 @@ a.adm-name--read { font-weight: 400; }
 }
 .adm-main { grid-template-columns: minmax(0, 1fr); }
 .adm-split__main, .adm-solo__main { grid-template-columns: minmax(0, 1fr); }
-@media (max-width: 768px) { .adm-split .adm-filters:has(.adm-search) { grid-template-columns: 1.25fr 1fr 1fr; } }
+@media (max-width: 767px) { .adm-split .adm-filters:has(.adm-search) { grid-template-columns: 1.25fr 1fr 1fr; } }
 /* Mobil: hover/vald/avbokad färgar hela kortet, inte varje cell */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .adm-table tbody tr td, .adm-table tbody tr:hover td, .adm-table tbody tr.is-selected td, .adm-table tr.is-cancelled td, .adm-table tr.is-cancelled:hover td { background: transparent; }
   .adm-table tbody tr:hover, .adm-table tbody tr.is-selected { background: #FDF9F4; }
   .adm-table tbody tr.is-cancelled { background: #FAF8F5; }
 }
-@media (max-width: 768px) { .adm-main:has(.adm-cal) { padding-top: 28px; gap: 20px; } }
-@media (max-width: 768px) { .adm-search input { font-size: 16px; } }
+@media (max-width: 767px) { .adm-main:has(.adm-cal) { padding-top: 28px; gap: 20px; } }
+@media (max-width: 767px) { .adm-search input { font-size: 16px; } }
 
 /* Mobilkort (bara under 768 px) */
 .adm-table td.adm-mcell { display: none; }
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .adm-table tbody tr { display: block; padding: 0; }
   .adm-table tbody tr > td:not(.adm-mcell) { display: none !important; }
   .adm-table td.adm-mcell { display: block; padding: 0 !important; }
@@ -2135,20 +2135,20 @@ a.adm-name--read { font-weight: 400; }
   .adm-mcard__arrow { font-size: 26px; line-height: 1; color: #6B5444; padding-left: 4px; }
   .adm-table tr.is-cancelled .adm-mcard__title { text-decoration: line-through; color: #7A6A5C; font-weight: 400; }
 }
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .adm-mcard { grid-template-columns: 56px minmax(0, 1fr) auto; }
   .adm-mcard__date b { font-size: 20px; letter-spacing: -.01em; }
   .adm-mcard__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .adm-mcard__title .adm-status { flex: none; font-size: 11px; padding: 2px 8px; }
 }
-@media (max-width: 768px) { .adm-mcard__dash { font-style: normal; font-size: 11px; font-weight: 400; margin: 0 1px; vertical-align: 4px; } }
+@media (max-width: 767px) { .adm-mcard__dash { font-style: normal; font-size: 11px; font-weight: 400; margin: 0 1px; vertical-align: 4px; } }
 /* Bocken ritas som en centrerad SVG i stället för tecknet ✓ */
 .adm-check.is-paid .adm-check__ring, .adm-mcard__paid {
   font-size: 0; color: transparent;
   background: #4F7A4A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3l2.3 2.2 4.5-4.9' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px 11px no-repeat;
 }
 /* Mobil: detaljvyn som ett popup-kort ovanpå en dämpad bakgrund */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .adm-split::before, .adm-solo:has(.adm-panel)::before { content: ''; position: fixed; inset: 0; z-index: 55; background: rgba(42, 31, 23, .45); }
   .adm-panel { inset: 16px 12px; border-radius: 16px; padding: 0 24px 28px; box-shadow: 0 20px 48px rgba(42, 31, 23, .25); }
   .adm-panel__head { margin: 0 -24px; padding: 22px 24px 16px; border-radius: 16px 16px 0 0; }
@@ -2156,14 +2156,14 @@ a.adm-name--read { font-weight: 400; }
 }
 @media (hover: none) { .adm-btn:not(.adm-btn--primary):not(.adm-btn--dark):hover, button.adm-btn:not(.adm-btn--primary):not(.adm-btn--dark):hover { background: #fff; color: #2A1F17; } }
 /* Mobil: ingen hover-effekt på knappar, så de aldrig fastnar i mörkt läge */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .adm .adm-btn:hover, .adm button.adm-btn:not(.adm-btn--primary):not(.adm-btn--dark):hover { background: #fff; color: #2A1F17; }
   .adm .adm-btn--primary:hover { background: #E78F3C; border-color: #E78F3C; color: #20170F; }
   .adm .adm-btn--dark:hover { background: #2A1F17; color: #FAF1E8; }
   .adm .adm-pay:hover, .adm .adm-round:hover { background: #fff; color: #2A1F17; }
 }
 /* Mobil: inga hover-effekter alls i admin */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .adm .adm-table tbody tr:hover { background: transparent; }
   .adm .adm-table tbody tr.is-selected:hover { background: #FDF9F4; }
   .adm .adm-table tbody tr.is-cancelled:hover { background: #FAF8F5; }
@@ -2183,47 +2183,47 @@ a.adm-name--read { font-weight: 400; }
   .adm .adm-search:focus-within { border-color: #E6DED4; }
 }
 /* Bindestrecket som ett kort streck (ca hälften så långt) */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .adm-mcard__dash { display: inline-block; width: 5px; height: 1.5px; margin: 0 2px; background: currentColor; font-size: 0; vertical-align: middle; }
 }
 /* Mobil: Avboka direkt under länkarna, utan linje, så allt får plats i kortet */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .adm-panel__danger { border-top: 0; padding-top: 0; margin-top: -12px; }
   .adm-panel { gap: 20px; }
 }
 /* Mobil: Avboka på samma rad som "Visa i kalendern", till höger */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .adm-panel__danger { display: flex; justify-content: flex-end; margin-top: -46px; pointer-events: none; }
   .adm-panel__danger .adm-cancel { pointer-events: auto; }
 }
-@media (max-width: 768px) { .adm-table.adm-table--day tbody tr > td:not(.adm-mcell) { display: block !important; } }
+@media (max-width: 767px) { .adm-table.adm-table--day tbody tr > td:not(.adm-mcell) { display: block !important; } }
 /* Mobil: dagens bokningar i kalendern som samma kort som i bokningslistan */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .adm-table.adm-table--day tbody tr { display: block; padding: 0; }
   .adm-table.adm-table--day tbody tr > td:not(.adm-mcell) { display: none !important; }
   .adm-mcard__link { display: block; color: inherit; text-decoration: none; }
 }
 /* Mobil: status sist på raden, litet och sekundärt */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .adm-mstatus { display: inline-flex; align-items: center; gap: 5px; margin-left: 10px; font-size: 12px; color: #7A6A5C; }
   .adm-mstatus::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #B9AA9C; }
   .adm-mstatus--bokad::before { background: #4F7A4A; }
   .adm-mstatus--avbojd::before { background: #B03A2E; }
 }
 /* Mobil: status på egen rad med liten prick (förslag 4) */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .adm-mstatus { margin-left: 0; margin-top: 1px; }
   .adm-mstatus--ny::before { background: #E78F3C; }
   .adm-table--q .adm-mcard { padding-top: 16px; padding-bottom: 16px; }
   .adm-table--q .adm-mcard__main { gap: 5px; }
 }
 /* Bredare datumkloss så två tvåsiffriga datum (t.ex. 28-29) får plats med luft */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .adm-mcard { grid-template-columns: 68px minmax(0, 1fr) auto; }
   .adm-mcard__date { padding-right: 12px; }
 }
-@media (max-width: 768px) { .adm-mcard { grid-template-columns: 80px minmax(0, 1fr) auto; } }
-@media (max-width: 768px) { .adm-mcard { grid-template-columns: 74px minmax(0, 1fr) auto; } }
+@media (max-width: 767px) { .adm-mcard { grid-template-columns: 80px minmax(0, 1fr) auto; } }
+@media (max-width: 767px) { .adm-mcard { grid-template-columns: 74px minmax(0, 1fr) auto; } }
 /* Detaljvyn: på mobil en rad "Bokning ● Hela bastun" i stället för etikett + Vad */
 .adm-kv .adm-mob { display: none; }
 .adm-typedot { display: inline-flex; align-items: center; gap: 7px; }
@@ -2233,13 +2233,13 @@ a.adm-name--read { font-weight: 400; }
 .adm-typedot--event::before { background: #6E5FA0; }
 .adm-typedot--camping::before { background: #7A6A5C; }
 .adm-typedot--forfragan::before { background: #3D261B; }
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .adm-kv .adm-desk { display: none; }
   .adm-kv .adm-mob { display: block; }
 }
-@media (max-width: 768px) { .adm-mcard { grid-template-columns: 70px minmax(0, 1fr) auto; } }
+@media (max-width: 767px) { .adm-mcard { grid-template-columns: 70px minmax(0, 1fr) auto; } }
 /* Mobil: detaljvyn som bottenark – lika högt som innehållet, max 90 % av skärmen */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .adm-panel { inset: auto 0 0 0; max-height: 90vh; max-height: 90dvh; border-radius: 20px 20px 0 0; padding-bottom: calc(28px + env(safe-area-inset-bottom)); box-shadow: 0 -12px 40px rgba(42, 31, 23, .2); animation: adm-sheet .25s ease-out; }
   .adm-panel__head { border-radius: 20px 20px 0 0; padding-top: 26px; }
   .adm-panel__head::before { content: ''; position: absolute; top: 9px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: #DDD3C8; }
@@ -2248,7 +2248,7 @@ a.adm-name--read { font-weight: 400; }
 @media (prefers-reduced-motion: reduce) { .adm-panel { animation: none; } }
 /* Mobilkortet ligger i första cellen (så kolumnerna på datorn inte förskjuts) */
 .adm-first .adm-mcard, .adm-first .adm-mcard__link { display: none; }
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .adm-table tbody tr > td:not(.adm-first) { display: none !important; }
   .adm-table.adm-table--day tbody tr > td:not(.adm-first) { display: none !important; }
   .adm-table td.adm-first { display: block !important; padding: 0 !important; width: auto !important; }
@@ -2257,9 +2257,9 @@ a.adm-name--read { font-weight: 400; }
   .adm-first .adm-mcard__link { display: block; }
   .adm-first .adm-mcard__link .adm-mcard { display: grid; }
 }
-@media (max-width: 768px) { .adm-table tbody tr > td.adm-first, .adm-table.adm-table--day tbody tr > td.adm-first { display: block !important; padding: 0 !important; width: auto !important; } }
+@media (max-width: 767px) { .adm-table tbody tr > td.adm-first, .adm-table.adm-table--day tbody tr > td.adm-first { display: block !important; padding: 0 !important; width: auto !important; } }
 /* Startsidan: bastukortet med bilden till vänster, Hela Loimos med bilden till höger */
-@media (min-width: 761px) {
+@media (min-width: 768px) {
   .home-sauna .garden-book__img { grid-column: 1; grid-row: 1; }
   .home-sauna .garden-book__panel { grid-column: 2; grid-row: 1; }
   .home-venue--hela .garden-book__img { grid-column: 2; grid-row: 1; }
@@ -2268,7 +2268,7 @@ a.adm-name--read { font-weight: 400; }
 @media (min-width: 1101px) { .home-venue--hela { grid-template-columns: 62fr 38fr; } }
 @media (min-width: 1101px) { .home-venue--hela { grid-template-columns: 620px 1fr; } }
 /* Panel öppen: fast kolumnbredd så "Markera betald" inte får tabellen att hoppa */
-@media (min-width: 769px) {
+@media (min-width: 768px) {
   .adm-split .adm-table:not(.adm-table--q):not(.adm-table--day) { table-layout: fixed; }
   .adm-split .adm-table:not(.adm-table--q):not(.adm-table--day) :is(th, td):nth-child(1) { width: 20%; }
   .adm-split .adm-table:not(.adm-table--q):not(.adm-table--day) :is(th, td):nth-child(2) { width: auto; }
@@ -2279,18 +2279,18 @@ a.adm-name--read { font-weight: 400; }
 }
 /* Avboka: varm röd i samma ton som den orange knappen */
 .adm .adm-btn--danger, .adm .adm-btn--danger:hover { background: #D9573B; border-color: #D9573B; color: #20170F; }
-@media (hover: hover) and (min-width: 769px) { .adm .adm-btn--danger:hover { background: #E37B62; border-color: #E37B62; } }
+@media (hover: hover) and (min-width: 768px) { .adm .adm-btn--danger:hover { background: #E37B62; border-color: #E37B62; } }
 .adm button.adm-btn.adm-btn--danger:not(.adm-btn--primary), .adm button.adm-btn.adm-btn--danger:not(.adm-btn--primary):hover { background: #D9573B; border-color: #D9573B; color: #20170F; }
-@media (hover: hover) and (min-width: 769px) { .adm button.adm-btn.adm-btn--danger:not(.adm-btn--primary):hover { background: #E37B62; border-color: #E37B62; } }
+@media (hover: hover) and (min-width: 768px) { .adm button.adm-btn.adm-btn--danger:not(.adm-btn--primary):hover { background: #E37B62; border-color: #E37B62; } }
 /* Avboka i vinröd */
 .adm button.adm-btn.adm-btn--danger:not(.adm-btn--primary), .adm button.adm-btn.adm-btn--danger:not(.adm-btn--primary):hover { background: #7A2531; border-color: #7A2531; color: #FAF1E8; }
-@media (hover: hover) and (min-width: 769px) { .adm button.adm-btn.adm-btn--danger:not(.adm-btn--primary):hover { background: #8E3240; border-color: #8E3240; } }
+@media (hover: hover) and (min-width: 768px) { .adm button.adm-btn.adm-btn--danger:not(.adm-btn--primary):hover { background: #8E3240; border-color: #8E3240; } }
 /* Avboka i #973317 */
 .adm button.adm-btn.adm-btn--danger:not(.adm-btn--primary), .adm button.adm-btn.adm-btn--danger:not(.adm-btn--primary):hover { background: #973317; border-color: #973317; color: #FAF1E8; }
-@media (hover: hover) and (min-width: 769px) { .adm button.adm-btn.adm-btn--danger:not(.adm-btn--primary):hover { background: #A8452A; border-color: #A8452A; } }
+@media (hover: hover) and (min-width: 768px) { .adm button.adm-btn.adm-btn--danger:not(.adm-btn--primary):hover { background: #A8452A; border-color: #A8452A; } }
 .adm-panel__links .adm-cancel { margin-left: auto; }
 /* Mobil: lite mer luft i menyerna, kolumnerna anpassar sig efter texten */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .adm-filters:has(.adm-search), .adm-split .adm-filters:has(.adm-search) { grid-template-columns: auto auto auto; }
   .adm .adm-select select, .adm .adm-filters:has(.adm-search) .adm-select select { padding: 12px 26px 12px 12px; background-position: right 11px center; }
 }
@@ -2315,7 +2315,7 @@ a.adm-name--read { font-weight: 400; }
 .adm-tag--camping, .adm-table tr .adm-tag--camping { background: rgba(140, 90, 43, .23); color: #56371A; box-shadow: inset 0 0 0 1px rgba(140, 90, 43, .33); }
 .adm-typedot--camping::before { background: #8C5A2B; }
 /* Mobil: menyerna sitter närmare listan/kalendern de hör till */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .adm-split__main, .adm-solo__main { gap: 20px; }
   .adm-filters { margin-bottom: -8px; }
   .adm-main:has(.adm-cal) .adm-top .adm-filters { margin-bottom: 0; }
@@ -2502,7 +2502,7 @@ a.adm-name--read { font-weight: 400; }
 .event-slide__book .event-slide__price { margin: 0 0 4px; font-size: 20px; line-height: 28px; color: var(--text-on-dark-accent); }
 .event-slide__incl { font-size: 16px; line-height: 24px; color: var(--text-on-dark); }
 .event-slide__book .event-slide__btn { margin-top: 24px; width: auto; min-width: 196px; padding-left: 24px; padding-right: 24px; }
-@media (max-width: 760px) { .event-slide__book .event-slide__btn { width: 100%; } }
+@media (max-width: 767px) { .event-slide__book .event-slide__btn { width: 100%; } }
 
 /* ===== Bokningsbekräftelse (Figma: Bekräftelse A – Centrerad bock) ===== */
 .bk-done { display: grid; gap: 32px; }
@@ -2536,11 +2536,9 @@ a.adm-name--read { font-weight: 400; }
 .bk--ljus .bk__actions .btn { width: 100%; flex: none; }
 
 /* ===== Faktarad: punkten döljs när en del hamnar först på en ny rad ===== */
-.fact-line__item { white-space: nowrap; }
-.fact-line__item + .fact-line__item::before { content: '· '; }
+.fact-line__item { position: relative; white-space: nowrap; }
 .fact-line__item + .fact-line__item { margin-left: .3em; }
-.fact-line__item.is-line-start { margin-left: 0; }
-.fact-line__item.is-line-start::before { content: none; }
+.fact-line__item.is-line-start .fact-line__sep { visibility: hidden; }
 .fact-line { display: flex; flex-wrap: wrap; }
 
 /* ===== Kontaktformulären på mobil: samma täta avstånd som bokningsformuläret ===== */
@@ -2552,3 +2550,35 @@ a.adm-name--read { font-weight: 400; }
 }
 .bk--ljus .bk-bar__info { min-width: 0; }
 .bk--ljus .fact-line, .fact-line { display: flex; flex-wrap: wrap; }
+
+/* Bekräftelsen: på dator står "Totalt, betalas på plats" till vänster. På mobil: TOTALT ovanför priset,
+   sedan "Betalas på plats" och uträkningen på en rad. */
+.bk-done__eyebrow, .bk-done__pay { display: none; }
+@media (max-width: 767px) {
+  .bk-done__total-label { display: none; }
+  .bk-done__total { justify-content: flex-end; }
+  .bk-done__eyebrow { display: block; margin: 0 0 4px; font: 500 12px/16px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--text-on-light-soft); }
+  .bk-done__pay { display: block; margin-top: 4px; font: 500 14px/20px var(--sans); color: var(--ink); }
+  .bk-done__unit { white-space: nowrap; }
+}
+
+/* Bokningsflödet på dator: primärknappen till vänster (dubbelt så bred), sekundärknappen till höger. */
+@media (min-width: 768px) {
+  .bk--ljus .bk-bar__btns, .bk--ljus .bk__actions { flex-direction: row-reverse; gap: 16px; }
+  .bk--ljus .bk-bar__btns > *, .bk--ljus .bk__actions .btn { width: auto; flex: 1 1 0; }
+  .bk--ljus .bk-bar__next, .bk--ljus .bk__actions .bk__next { flex-grow: 2; }
+}
+
+/* Footern på mobil: copyright på en rad, länkarna under. */
+@media (max-width: 767px) {
+  .footer__bottom { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .footer__bottom > p:first-child { margin: 0; white-space: nowrap; }
+  .footer__legal { margin: 0; gap: 8px 24px; }
+}
+
+/* Startsidan på mobil: samma avstånd (24 px) mellan alla kort. */
+@media (max-width: 767px) {
+  .garden-book.home-sauna { padding-top: 24px; }
+  .section.three-cards { padding-top: 24px; padding-bottom: 24px; }
+  .three-cards .card-grid { gap: 24px; }
+}

@@ -48,7 +48,9 @@ function Confirmation() {
             <div className="bk-done__total">
               <p className="bk-done__total-label">Totalt, betalas på plats</p>
               <div className="bk-done__price">
-                <p className="bk-done__sum">{kr(booking.total)}</p>
+                <p className="bk-done__eyebrow" aria-hidden="true">Totalt</p>
+                <p className="bk-done__sum"><span className="sr-only">Totalt </span>{kr(booking.total)}</p>
+                <p className="bk-done__pay">Betalas på plats</p>
                 {sum.breakdown && <p className="bk-done__unit">{sum.breakdown}</p>}
               </div>
             </div>
