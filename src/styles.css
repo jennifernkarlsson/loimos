@@ -2613,6 +2613,6 @@ a.adm-name--read { font-weight: 400; }
 
 
 
-/* "Det här ingår" hänger ihop med valet av antal ovanför: 12 px emellan. Sammanfattningen visar det inte längre. */
-.bk-inc-row--nara { margin-top: -20px; }
+/* "Det här ingår" överst: 16 px under rubriken och 24 px till valen under. Sammanfattningen visar det inte längre. */
+.bk-inc-row--topp { margin: -16px 0 -8px; }
 .bk-inc--dator { display: none; }

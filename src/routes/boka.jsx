@@ -467,6 +467,8 @@ function PackageStep({ pkg, choice, set, errors }) {
   const options = pkg.options.filter((o) => !o.request)
   return (
     <>
+      {/* Det som ingår överst, direkt under rubriken, och går att fälla ut (Figma: Paket – Det här ingår överst). */}
+      <IncludedRow className="bk-inc-row--topp" short={pkg.cardIncludes} items={pkg.includes} />
       {options.length > 1 && (
         <fieldset className="bk-group">
           <legend className="bk-label">Välj alternativ</legend>
@@ -507,8 +509,6 @@ function PackageStep({ pkg, choice, set, errors }) {
       ) : (
         <div className="bk-box"><Counter label="Antal personer" hint={pkg.minPeople ? `Minst ${pkg.minPeople} personer` : undefined} value={choice.people} min={pkg.minPeople || 1} max={12} onChange={(v) => set('people', v)} /></div>
       )}
-      {/* Figma: 2A – det som ingår på en egen rad som går att fälla ut, direkt under valet av antal. */}
-      <IncludedRow className="bk-inc-row--nara" short={pkg.cardIncludes.replace(/ ingår$/, '')} items={pkg.includes} />
     </>
   )
 }
@@ -535,9 +535,9 @@ function EventStep({ ev, choice, set }) {
   const team = ev.unit === 'per lag'
   return (
     <>
+      {ev.includes && <IncludedRow className="bk-inc-row--topp" short={ev.includes} />}
       <div className="bk-box"><Counter label={team ? 'Antal lag' : 'Antal personer'} hint={team ? 'Två personer per lag' : undefined}
         value={choice.people} max={team ? 8 : 12} unit={team ? 'lag' : 'person'} onChange={(v) => set('people', v)} /></div>
-      {ev.includes && <IncludedRow className="bk-inc-row--nara" short={ev.includes} />}
     </>
   )
 }
