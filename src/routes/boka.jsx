@@ -535,7 +535,7 @@ function EventStep({ ev, choice, set }) {
   const team = ev.unit === 'per lag'
   return (
     <>
-      {ev.includes && <IncludedRow className="bk-inc-row--topp" short={ev.includes} />}
+      {ev.includes && <IncludedRow className="bk-inc-row--topp bk-inc-row--tat" short={ev.includes} />}
       <div className="bk-box"><Counter label={team ? 'Antal lag' : 'Antal personer'} hint={team ? 'Två personer per lag' : undefined}
         value={choice.people} max={team ? 8 : 12} unit={team ? 'lag' : 'person'} onChange={(v) => set('people', v)} /></div>
     </>

@@ -111,6 +111,7 @@ function Home() {
 
 function MapSection() {
   const [open, setOpen] = useState(null)
+  const [listOpen, setListOpen] = useState(null)
   const timer = useRef(null)
   // Liten fördröjning så att man hinner flytta pekaren från punkten ner till rutan.
   const show = (i) => { clearTimeout(timer.current); setOpen(i) }
@@ -120,7 +121,10 @@ function MapSection() {
       <h2 id="karta-rubrik">Utforska gården</h2>
       <p className="map__lead">Följ med på en runda över Loimos, från de japaninspirerade basturna till dansbanan i paviljongen. Peka på en plats, så berättar vi mer.</p>
       <div className="map__frame">
-        <img src="/images/karta.jpg" alt="Tecknad karta över Loimos med stranden, logen, bastun, tjärnen och grillplatsen" />
+        <picture>
+          <source media="(max-width: 767px)" srcSet="/images/karta-mobil.jpg" />
+          <img src="/images/karta.jpg" alt="Tecknad karta över Loimos med stranden, logen, bastun, tjärnen och grillplatsen" />
+        </picture>
         <ul className="map__pins">
           {places.map((p, i) => (
             <li key={p.name} className={'pin' + (open === i ? ' is-open' : '') + (p.x > 70 ? ' pin--right' : '') + (p.y > 50 ? ' pin--up' : '')}
@@ -142,12 +146,31 @@ function MapSection() {
             </li>
           ))}
         </ul>
+        <ol className="map__nums" aria-hidden="true">
+          {places.map((p, i) => (
+            <li key={p.name} style={{ left: p.mx + '%', top: p.my + '%' }}>
+              <button type="button" tabIndex={-1} className={listOpen === i ? 'is-open' : ''} onClick={() => { setListOpen(i); document.getElementById('plats-' + i)?.scrollIntoView({ block: 'center', behavior: 'smooth' }) }}>{i + 1}</button>
+            </li>
+          ))}
+        </ol>
       </div>
-      <ul className="map__list" aria-label="Platser på gården">
-        {places.map((p) => (
-          <li key={p.name}><Link to={p.to} search={p.search}>{p.name}</Link></li>
+      {/* Mobil: numrerade platser på kartan och en lista som fälls ut med samma kort som på datorn. */}
+      <ol className="map__acc" aria-label="Platser på gården">
+        {places.map((p, i) => (
+          <li key={p.name} className={'map__item' + (listOpen === i ? ' is-open' : '')} id={'plats-' + i}>
+            <button type="button" className="map__row" aria-expanded={listOpen === i} aria-controls={'plats-kort-' + i} onClick={() => setListOpen(listOpen === i ? null : i)}>
+              <span className="map__num" aria-hidden="true">{i + 1}</span>
+              <span className="map__name">{p.name}</span>
+              <svg className="map__chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
+            </button>
+            <div className="map__card" id={'plats-kort-' + i} hidden={listOpen !== i}>
+              <img src={'/images/' + p.img} alt="" loading="lazy" />
+              <p>{p.text}</p>
+              {p.cta && <Link to={p.to} search={p.search}>{p.cta} <span aria-hidden="true">→</span></Link>}
+            </div>
+          </li>
         ))}
-      </ul>
+      </ol>
       {/* Lugn påminnelse om att boka (Figma: Påminnelse – Boka bastu). */}
       <div className="map__cta">
         <p>Hitta en ledig tid, så tänder vi elden.</p>
