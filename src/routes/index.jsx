@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { Highlights, SiteFooter, SiteHeader } from '../components/Site'
 import { places } from '../data/loimos'
@@ -111,7 +111,7 @@ function Home() {
 
 function MapSection() {
   const [open, setOpen] = useState(null)
-  const [listOpen, setListOpen] = useState(null)
+  const [active, goTo] = usePlaceCarousel()
   const timer = useRef(null)
   // Liten fördröjning så att man hinner flytta pekaren från punkten ner till rutan.
   const show = (i) => { clearTimeout(timer.current); setOpen(i) }
@@ -149,33 +149,97 @@ function MapSection() {
         <ol className="map__nums" aria-hidden="true">
           {places.map((p, i) => (
             <li key={p.name} style={{ left: p.mx + '%', top: p.my + '%' }}>
-              <button type="button" tabIndex={-1} className={listOpen === i ? 'is-open' : ''} onClick={() => { setListOpen(i); document.getElementById('plats-' + i)?.scrollIntoView({ block: 'center', behavior: 'smooth' }) }}>{i + 1}</button>
+              <button type="button" tabIndex={-1} className={active === i ? 'is-open' : ''} onClick={() => goTo(i, true)}>{i + 1}</button>
             </li>
           ))}
         </ol>
       </div>
-      {/* Mobil: numrerade platser på kartan och en lista som fälls ut med samma kort som på datorn. */}
-      <ol className="map__acc" aria-label="Platser på gården">
-        {places.map((p, i) => (
-          <li key={p.name} className={'map__item' + (listOpen === i ? ' is-open' : '')} id={'plats-' + i}>
-            <button type="button" className="map__row" aria-expanded={listOpen === i} aria-controls={'plats-kort-' + i} onClick={() => setListOpen(listOpen === i ? null : i)}>
-              <span className="map__num" aria-hidden="true">{i + 1}</span>
-              <span className="map__name">{p.name}</span>
-              <svg className="map__chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
-            </button>
-            <div className="map__card" id={'plats-kort-' + i} hidden={listOpen !== i}>
-              <img src={'/images/' + p.img} alt="" loading="lazy" />
-              <p>{p.text}</p>
-              {p.cta && <Link to={p.to} search={p.search}>{p.cta} <span aria-hidden="true">→</span></Link>}
-            </div>
-          </li>
-        ))}
-      </ol>
+      {/* Mobil (Figma: Karta mobil – B Bildkarusell): kort med bild som sveps i sidled och går runt i en loop. */}
+      <PlaceCarousel active={active} />
       {/* Lugn påminnelse om att boka (Figma: Påminnelse – Boka bastu). */}
       <div className="map__cta">
         <p>Hitta en ledig tid, så tänder vi elden.</p>
         <Link to="/boka" search={{ typ: 'bastu' }} className="btn map__cta-btn">Boka bastu</Link>
       </div>
     </section>
+  )
+}
+
+// Karusellen på mobil. Två kopior i varje ände gör att man kan svepa från plats 11 till plats 1 och tillbaka:
+// när man stannar på en kopia hoppar karusellen osynligt till samma plats bland de riktiga korten.
+const LOOP = 2
+const carouselRef = { current: null }
+
+function usePlaceCarousel() {
+  const [active, setActive] = useState(0)
+  const N = places.length
+  useEffect(() => {
+    const track = carouselRef.current
+    if (!track) return
+    const center = (k, behavior = 'instant') => {
+      const el = track.children[k]
+      if (el) track.scrollTo({ left: el.offsetLeft - (track.clientWidth - el.offsetWidth) / 2, behavior })
+    }
+    track.goTo = center
+    center(LOOP)
+    const nearest = () => {
+      const mid = track.scrollLeft + track.clientWidth / 2
+      let best = 0, dist = Infinity
+      ;[...track.children].forEach((el, k) => { const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (d < dist) { dist = d; best = k } })
+      return best
+    }
+    let t
+    const settle = () => {
+      const k = nearest()
+      if (k < LOOP) center(k + N)
+      else if (k >= N + LOOP) center(k - N)
+    }
+    const onScroll = () => {
+      setActive((nearest() - LOOP + N) % N)
+      clearTimeout(t); t = setTimeout(settle, 140)
+    }
+    const onResize = () => center(nearest())
+    track.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onResize)
+    return () => { track.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onResize); clearTimeout(t) }
+  }, [N])
+  const goTo = (i, fromMap) => {
+    const track = carouselRef.current
+    if (!track) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    setActive(i)
+    track.goTo?.(i + LOOP, reduce ? 'instant' : 'smooth')
+    if (fromMap) track.closest('.map__carousel')?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' })
+  }
+  return [active, goTo]
+}
+
+function PlaceCarousel({ active }) {
+  const N = places.length
+  const items = [...places.slice(-LOOP), ...places, ...places.slice(0, LOOP)]
+  return (
+    <div className="map__carousel">
+      <ul className="map__track" ref={(el) => { carouselRef.current = el }} aria-label="Platser på gården">
+        {items.map((p, k) => {
+          const i = (k - LOOP + N) % N
+          const copy = k < LOOP || k >= N + LOOP
+          return (
+            <li key={k} className="map__slide" aria-hidden={copy || undefined} inert={copy || undefined}>
+              <img src={'/images/' + p.img} alt="" loading="lazy" />
+              <div className="map__slide-text">
+                <p className="map__slide-num">{String(i + 1).padStart(2, '0')}</p>
+                <h3>{p.name}</h3>
+                <p>{p.text}</p>
+                {p.cta && <Link to={p.to} search={p.search}>{p.cta} <span aria-hidden="true">→</span></Link>}
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+      <div className="map__progress" aria-live="polite">
+        <p>{String(active + 1).padStart(2, '0')} / {N}</p>
+        <span className="map__bar" aria-hidden="true"><span style={{ width: ((active + 1) / N) * 100 + '%' }} /></span>
+      </div>
+    </div>
   )
 }
