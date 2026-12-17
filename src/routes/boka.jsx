@@ -433,7 +433,7 @@ function SaunaStep({ choice, set, setChoice, errors }) {
 
       {/* Datumfält med kalender (Figma: Boka bastu – steg 7). */}
       <div className="bk-group bk-group--date">
-        <DatePicker id="f-date" label="Välj datum" value={choice.date} min={upcomingDays(1)[0]} invalid={errors.date} describedBy="f-date-fel"
+        <DatePicker id="f-date" label="Datum" value={choice.date} min={upcomingDays(1)[0]} invalid={errors.date} describedBy="f-date-fel"
           onChange={(d) => { set('date', d); setChoice((c) => ({ ...c, time: '' })) }} />
         <FieldError id="f-date" msg={errors.date} />
       </div>
@@ -495,7 +495,7 @@ function PackageStep({ pkg, choice, set, errors }) {
         </fieldset>
       )}
       <fieldset className="bk-group">
-        <legend className="bk-label">Välj datum</legend>
+        <legend className="bk-label">Datum</legend>
         {/* Datumen som rutor, samma som tidsvalet i bastubokningen (Figma: Datumval B2 – Tre rutor på en rad). */}
         <div className="bk-times" style={cols(pkg.dates.length)} id="f-date" tabIndex={-1}>
           {pkg.dates.map((d) => (
@@ -559,7 +559,7 @@ function CampingStep({ choice, set, errors }) {
   return (
     <>
       <fieldset className="bk-group">
-        <legend className="sr-only">Välj datum</legend>
+        <legend className="sr-only">Datum</legend>
         <div className="bk-two">
           <div className="bk-field">
             <label htmlFor="f-arrive">Ankomst</label>
