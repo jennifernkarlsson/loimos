@@ -2678,3 +2678,5 @@ a.adm-name--read { font-weight: 400; }
   .map__bar { flex: 1; height: 2px; background: rgba(250, 241, 232, .15); }
   .map__bar span { display: block; height: 100%; background: rgba(250, 241, 232, .8); transition: width .3s; }
 }
+/* Startsidan på mobil: samma 24 px mellan Hela Loimos-kortet och Utforska gården som mellan de andra korten. */
+@media (max-width: 767px) { .garden-book.home-venue--hela { padding-bottom: 24px; } }
